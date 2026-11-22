@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "macro-cal"
+version = "0.1.0"
+description = "Calibration, Murphy Brier decomposition, and provenance auditing for public macro market catalysts."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "Samuel Webber", email = "70870645+SamuelJWebber@users.noreply.github.com" },
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+macro-cal = "macro_cal.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = [
+    "repo_hygiene: check git commit metadata and tracked file hygiene",
+]

@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Samuel Webber">
+  <meta name="description" content="Macro Market Calibration: Murphy Brier score decomposition, Wilson 95% reliability intervals, and provenance auditing across FOMC, Core CPI, Labor, and Fed G.19 consumer credit catalysts.">
+  <title>Macro Market Calibration · FOMC, CPI, Labor &amp; Fed G.19 Scorecards</title>
+  <style>
+    :root {
+      --ink: #162946;
+      --muted: #53657d;
+      --line: #dce3e8;
+      --blue: #265dba;
+      --teal: #076f62;
+      --amber: #b45309;
+      --pale: #eef4fc;
+      --white: #ffffff;
+      --base: #f5f7fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--base);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+    .head, main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .head {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #192e50;
+      text-decoration: none;
+      font-weight: 730;
+      letter-spacing: -0.45px;
+      font-size: 18px;
+    }
+    .page-nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .page-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 4px 2px;
+    }
+    .page-nav a:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+    .intro {
+      padding: 36px 0 20px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 1.4px;
+      color: var(--teal);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+    .dot {
+      height: 7px;
+      width: 7px;
+      display: inline-block;
+      background: #258574;
+      border-radius: 99px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      font-size: clamp(32px, 4.2vw, 52px);
+      line-height: 1.1;
+      letter-spacing: -1.6px;
+      margin: 10px 0 10px;
+    }
+    h2 {
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -0.6px;
+      margin: 0 0 6px;
+    }
+    h3 {
+      font-size: 16px;
+      font-weight: 650;
+      margin: 0 0 6px;
+    }
+    .lede {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 78ch;
+      margin: 0 0 12px;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+      align-items: center;
+    }
+    .reading-note {
+      background: #eef4fc;
+      border: 1px solid #c8d7e9;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin: 12px 0 18px;
+      font-size: 13.5px;
+      color: #213a5c;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      background: var(--white);
+      border-radius: 12px;
+      margin: 18px 0;
+      overflow: hidden;
+    }
+    .kpi {
+      padding: 16px 20px;
+      border-left: 1px solid var(--line);
+    }
+    .kpi:first-child { border-left: 0; }
+    .kpi label {
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--muted);
+      display: block;
+    }
+    .kpi strong {
+      display: block;
+      font-variant-numeric: tabular-nums;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -1.1px;
+      font-weight: 650;
+      margin: 2px 0;
+    }
+    .kpi small {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 18px 0;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      background: var(--white);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin: 18px 0;
+    }
+    .charts .panel { margin: 0; }
+    .sectionhead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 12px;
+    }
+    .cal-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-tick { font-size: 11px; fill: #53657d; font-variant-numeric: tabular-nums; }
+    .svg-axis-title { font-size: 11.5px; font-weight: 650; fill: #2c4362; }
+    .svg-annot { font-size: 11px; fill: #4e6680; font-style: italic; }
+    .svg-sample-tag { font-size: 10.5px; font-weight: 650; fill: #162946; font-variant-numeric: tabular-nums; }
+    .svg-cat-label { font-size: 12px; font-weight: 700; fill: #162946; }
+    .svg-legend-note { font-size: 10.5px; fill: #53657d; }
+    .scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 10px 9px;
+      text-align: right;
+      border-bottom: 1px solid #e4e9ef;
+      vertical-align: top;
+    }
+    th {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      background: #f5f7fa;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child,
+    th:nth-child(2), td:nth-child(2),
+    th:nth-child(3), td:nth-child(3) {
+      text-align: left;
+    }
+    tbody tr:hover { background: #f8fafd; }
+    .total-row td {
+      background: #f2f6fc;
+      border-top: 2px solid #c8d7e9;
+    }
+    .rollup-drift-row td {
+      background: #f8fbff;
+      font-weight: 600;
+    }
+    .rates { font-weight: 650; color: var(--ink); }
+    .diff { color: #2b4c7e; }
+    .dim { color: #64758b; }
+    .series-code {
+      font-size: 11.5px;
+      background: #f0f4f8;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #1e3a5f;
+    }
+    .prov-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 650;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .badge-fixture {
+      background: #e6f4ea;
+      color: #0d652d;
+      border: 1px solid #b7e1cd;
+    }
+    .badge-data {
+      background: #e8f0fe;
+      color: #1a73e8;
+      border: 1px solid #c6dafc;
+    }
+    .badge-live {
+      background: #fef7e0;
+      color: #b06000;
+      border: 1px solid #fde293;
+    }
+    .cat-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #eef4fc;
+      color: #265dba;
+      border: 1px solid #c8d7e9;
+    }
+    .outcome-yes {
+      color: #076f62;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .outcome-no {
+      color: #64758b;
+      font-weight: 650;
+      font-size: 12px;
+    }
+    .controls {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: #f8fafd;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .controls label {
+      font-size: 12px;
+      font-weight: 650;
+      color: #3f536f;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .controls select {
+      padding: 5px 9px;
+      border: 1px solid #c6d1df;
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .notice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .notice-card {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 14px 16px;
+      background: #fbfcfe;
+    }
+    .notice-card p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .notice-link a {
+      color: var(--blue);
+      font-size: 12px;
+      text-decoration: underline;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 32px;
+      padding: 20px 0 36px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--blue); }
+    @media (max-width: 920px) {
+      .charts, .notice-grid { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .head, main { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head">
+      <a class="brand" href="index.html">
+        <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" fill="#1d3d74" rx="8"/>
+          <line x1="8" y1="32" x2="32" y2="8" stroke="#8ab4f8" stroke-width="2" stroke-dasharray="3,3"/>
+          <path d="M8 29 L16 21 L24 23 L32 10" stroke="#a9e6c9" stroke-width="3.2" fill="none"/>
+        </svg>
+        <span>Macro Market Calibration</span>
+      </a>
+      <nav class="page-nav" aria-label="Page sections">
+        <a href="#reliability-section">Reliability &amp; Murphy Decomposition</a>
+        <a href="#scorecard-section">Catalyst Scorecards</a>
+        <a href="#drift-section">Calibration Drift</a>
+        <a href="#calendar-section">Upcoming Macro Calendar</a>
+        <a href="#registry-section">52-Event Audit Registry</a>
+        <a href="#notices-section">FRED &amp; Provenance Notices</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow"><span class="dot"></span> PUBLIC MACRO CATALYST CALIBRATION · BRIDGING MARKET-CALIBRATION-ATLAS &amp; CREDIT-CARD-DATA</p>
+      <h1>How well do macro probabilities calibrate against official releases?</h1>
+      <p class="lede">
+        Exact Murphy (1973) Brier score decomposition, Expected Calibration Error (ECE), and Wilson 95% reliability intervals
+        across four public macroeconomic catalyst families: <strong>FOMC Rate Decisions</strong>, <strong>BLS Core CPI Surprises</strong>,
+        <strong>BLS Labor / Unemployment Ticks</strong>, and <strong>Federal Reserve G.19 Revolving Consumer Credit &amp; Bank Card Performance</strong>.
+      </p>
+      <div class="meta-strip">
+        <span>Dataset: <strong>US Macro Catalyst Calibration Benchmark (v0.1)</strong></span>
+        <span>As of: <strong>2026-11-22</strong></span>
+        <span>Evaluated Catalysts: <strong>52 binary threshold events</strong></span>
+        <span>Default Provenance Tier: <span class="prov-badge badge-fixture">fixture-proven</span></span>
+        <span><a href="summary.json" download>Download summary.json ↓</a></span>
+      </div>
+      <div class="reading-note">
+        <strong>Provenance &amp; Data Hygiene Contract:</strong> Every outcome resolves strictly against an official federal release
+        (Federal Reserve Board H.15/FOMC &amp; G.19, U.S. Bureau of Labor Statistics CPI &amp; Employment Situation).
+        Series redistributed by FRED credit their originating agency directly. In compliance with <code>market-calibration-atlas</code> R2-7,
+        no raw Kalshi parquet price files (<code>downloads/forward-kalshi-*.parquet</code>) or unlicensed third-party feeds are redistributed.
+      </div>
+    </section>
+
+    <section class="kpis" aria-label="Portfolio calibration headline metrics">
+      <div class="kpi">
+        <label>Portfolio Brier Score (BS)</label>
+        <strong>0.1426</strong>
+        <small>Exact Murphy identity error: 2.8e-17</small>
+      </div>
+      <div class="kpi">
+        <label>Reliability Penalty (REL ↓)</label>
+        <strong>0.0165</strong>
+        <small>Calibration error component (lower is better)</small>
+      </div>
+      <div class="kpi">
+        <label>Resolution Reward (RES ↑)</label>
+        <strong>0.1058</strong>
+        <small>Forecast discrimination above base rate (63.5%)</small>
+      </div>
+      <div class="kpi">
+        <label>Brier Skill Score (BSS)</label>
+        <strong>+38.5%</strong>
+        <small>(RES − REL) / UNC · Uncertainty = 0.2319</small>
+      </div>
+      <div class="kpi">
+        <label>Expected Calibration Error &amp; Log-Loss</label>
+        <strong>0.1169</strong>
+        <small>10-bin ECE · Binary Log-Loss = 0.4402</small>
+      </div>
+    </section>
+
+    <section id="reliability-section" class="charts" aria-label="Calibration charts">
+      <div class="panel">
+        <div class="sectionhead">
+          <h2>Reliability Diagram &amp; Wilson 95% CIs</h2>
+          <span class="prov-badge badge-fixture">fixture-proven</span>
+        </div>
+        <p class="hint">
+          Predicted probability (7-day horizon) vs. realized release frequency across 10 uniform bins.
+          Vertical intervals denote two-sided 95% Wilson score confidence bounds; marker radius scales with √n.
+        </p>
+        <svg viewBox="0 0 560 430" role="img" aria-label="Reliability Diagram (10-Bin Partition)" class="cal-svg">
+  <title>Reliability Diagram (10-Bin Partition)</title>
+  <desc>Predicted probability versus realized frequency with 45-degree perfect calibration diagonal, Wilson 95% confidence interval error bars, and sample size markers.</desc>
+  <rect x="64" y="34" width="468" height="320" fill="#fbfcfe" stroke="#dce3e8" stroke-width="1"/>
+  <line x1="64.0" y1="34" x2="64.0" y2="354" stroke="#e9eef3" stroke-width="1"/>
+  <line x1="64" y1="354.0" x2="532" y2="354.0" stroke="#e9eef3" stroke-width="1"/>
+  <text x="64.0" y="372" text-anchor="middle" class="svg-tick">0%</text>
+  <text x="54" y="358.0" text-anchor="end" class="svg-tick">0%</text>
+  <line x1="157.6" y1="34" x2="157.6" y2="354" stroke="#e9eef3" stroke-width="1"/>
+  <line x1="64" y1="290.0" x2="532" y2="290.0" stroke="#e9eef3" stroke-width="1"/>
+  <text x="157.6" y="372" text-anchor="middle" class="svg-tick">20%</text>
+  <text x="54" y="294.0" text-anchor="end" class="svg-tick">20%</text>
+  <line x1="251.2" y1="34" x2="251.2" y2="354" stroke="#e9eef3" stroke-width="1"/>
+  <line x1="64" y1="226.0" x2="532" y2="226.0" stroke="#e9eef3" stroke-width="1"/>
+  <text x="251.2" y="372" text-anchor="middle" class="svg-tick">40%</text>
+  <text x="54" y="230.0" text-anchor="end" class="svg-tick">40%</text>
+  <line x1="344.8" y1="34" x2="344.8" y2="354" stroke="#e9eef3" stroke-width="1"/>
+  <line x1="64" y1="162.0" x2="532" y2="162.0" stroke="#e9eef3" stroke-width="1"/>
+  <text x="344.8" y="372" text-anchor="middle" class="svg-tick">60%</text>
+  <text x="54" y="166.0" text-anchor="end" class="svg-tick">60%</text>
+  <line x1="438.4" y1="34" x2="438.4" y2="354" stroke="#e9eef3" stroke-width="1"/>
+  <line x1="64" y1="98.0" x2="532" y2="98.0" stroke="#e9eef3" stroke-width="1"/>
+  <text x="438.4" y="372" text-anchor="middle" class="svg-tick">80%</text>
+  <text x="54" y="102.0" text-anchor="end" class="svg-tick">80%</text>
+  <line x1="532.0" y1="34" x2="532.0" y2="354" stroke="#e9eef3" stroke-width="1"/>
+  <line x1="64" y1="34.0" x2="532" y2="34.0" stroke="#e9eef3" stroke-width="1"/>
+  <text x="532.0" y="372" text-anchor="middle" class="svg-tick">100%</text>
+  <text x="54" y="38.0" text-anchor="end" class="svg-tick">100%</text>
+  <line x1="64.0" y1="354.0" x2="532.0" y2="34.0" stroke="#6b7d93" stroke-width="1.75" stroke-dasharray="6,5" class="perfect-diagonal"/>
+  <text x="410.3" y="94.8" class="svg-annot">45° Perfect calibration (y = x)</text>
+  <polyline points="98.6,354.0 134.2,290.0 181.0,226.0 227.8,194.0 274.6,140.7 321.4,162.0 368.2,87.3 415.0,79.7 461.8,34.0 503.0,34.0" fill="none" stroke="#265dba" stroke-width="2" stroke-opacity="0.55"/>
+  <line x1="98.6" y1="354.0" x2="98.6" y2="330.3" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2,2" stroke-opacity="0.7"/>
+  <g class="wilson-ci-bar" data-bin="0" data-count="5"><line x1="98.6" y1="215.0" x2="98.6" y2="354.0" stroke="#162946" stroke-width="1.75" stroke-opacity="0.78"/><line x1="94.1" y1="215.0" x2="103.1" y2="215.0" stroke="#162946" stroke-width="1.75"/><line x1="94.1" y1="354.0" x2="103.1" y2="354.0" stroke="#162946" stroke-width="1.75"/></g>
+  <circle cx="98.6" cy="354.0" r="6.0" fill="#265dba" stroke="#ffffff" stroke-width="1.75" class="sample-marker" data-predicted="0.074" data-realized="0.000" data-wilson="[0.000, 0.434]" data-n="5"><title>Bin [0.0, 0.1]: n=5, pred=7.4%, realized=0.0%, Wilson 95% CI=[0.0%, 43.4%]</title></circle>
+  <text x="98.6" y="342.0" text-anchor="middle" class="svg-sample-tag">n=5</text>
+  <line x1="134.2" y1="290.0" x2="134.2" y2="306.0" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2,2" stroke-opacity="0.7"/>
+  <g class="wilson-ci-bar" data-bin="1" data-count="5"><line x1="134.2" y1="154.2" x2="134.2" y2="342.4" stroke="#162946" stroke-width="1.75" stroke-opacity="0.78"/><line x1="129.7" y1="154.2" x2="138.7" y2="154.2" stroke="#162946" stroke-width="1.75"/><line x1="129.7" y1="342.4" x2="138.7" y2="342.4" stroke="#162946" stroke-width="1.75"/></g>
+  <circle cx="134.2" cy="290.0" r="6.0" fill="#265dba" stroke="#ffffff" stroke-width="1.75" class="sample-marker" data-predicted="0.150" data-realized="0.200" data-wilson="[0.036, 0.624]" data-n="5"><title>Bin [0.1, 0.2]: n=5, pred=15.0%, realized=20.0%, Wilson 95% CI=[3.6%, 62.4%]</title></circle>
+  <text x="134.2" y="278.0" text-anchor="middle" class="svg-sample-tag">n=5</text>
+  <line x1="181.0" y1="226.0" x2="181.0" y2="274.0" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2,2" stroke-opacity="0.7"/>
+  <g class="wilson-ci-bar" data-bin="2" data-count="5"><line x1="181.0" y1="107.8" x2="181.0" y2="316.4" stroke="#162946" stroke-width="1.75" stroke-opacity="0.78"/><line x1="176.5" y1="107.8" x2="185.5" y2="107.8" stroke="#162946" stroke-width="1.75"/><line x1="176.5" y1="316.4" x2="185.5" y2="316.4" stroke="#162946" stroke-width="1.75"/></g>
+  <circle cx="181.0" cy="226.0" r="6.0" fill="#265dba" stroke="#ffffff" stroke-width="1.75" class="sample-marker" data-predicted="0.250" data-realized="0.400" data-wilson="[0.118, 0.769]" data-n="5"><title>Bin [0.2, 0.3]: n=5, pred=25.0%, realized=40.0%, Wilson 95% CI=[11.8%, 76.9%]</title></circle>
+  <text x="181.0" y="214.0" text-anchor="middle" class="svg-sample-tag">n=5</text>
+  <line x1="227.8" y1="194.0" x2="227.8" y2="242.0" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2,2" stroke-opacity="0.7"/>
+  <g class="wilson-ci-bar" data-bin="3" data-count="4"><line x1="227.8" y1="82.0" x2="227.8" y2="306.0" stroke="#162946" stroke-width="1.75" stroke-opacity="0.78"/><line x1="223.3" y1="82.0" x2="232.3" y2="82.0" stroke="#162946" stroke-width="1.75"/><line x1="223.3" y1="306.0" x2="232.3" y2="306.0" stroke="#162946" stroke-width="1.75"/></g>
+  <circle cx="227.8" cy="194.0" r="5.7" fill="#265dba" stroke="#ffffff" stroke-width="1.75" class="sample-marker" data-predicted="0.350" data-realized="0.500" data-wilson="[0.150, 0.850]" data-n="4"><title>Bin [0.3, 0.4]: n=4, pred=35.0%, realized=50.0%, Wilson 95% CI=[15.0%, 85.0%]</title></circle>
+  <text x="227.8" y="182.3" text-anchor="middle" class="svg-sample-tag">n=4</text>
+  <line x1="274.6" y1="140.7" x2="274.6" y2="210.0" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2,2" stroke-opacity="0.7"/>
+  <g class="wilson-ci-bar" data-bin="4" data-count="3"><line x1="274.6" y1="53.7" x2="274.6" y2="287.5" stroke="#162946" stroke-width="1.75" stroke-opacity="0.78"/><line x1="270.1" y1="53.7" x2="279.1" y2="53.7" stroke="#162946" stroke-width="1.75"/><line x1="270.1" y1="287.5" x2="279.1" y2="287.5" stroke="#162946" stroke-width="1.75"/></g>
+  <circle cx="274.6" cy="140.7" r="5.3" fill="#265dba" stroke="#ffffff" stroke-width="1.75" class="sample-marker" data-predicted="0.450" data-realized="0.667" data-wilson="[0.208, 0.939]" data-n="3"><title>Bin [0.4, 0.5]: n=3, pred=45.0%, realized=66.7%, Wilson 95% CI=[20.8%, 93.9%]</title></circle>
+  <text x="274.6" y="129.3" text-anchor="middle" class="svg-sample-tag">n=3</text>
+  <line x1="321.4" y1="162.0" x2="321.4" y2="178.0" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2,2" stroke-opacity="0.7"/>
+  <g class="wilson-ci-bar" data-bin="5" data-count="5"><line x1="321.4" y1="71.6" x2="321.4" y2="280.2" stroke="#162946" stroke-width="1.75" stroke-opacity="0.78"/><line x1="316.9" y1="71.6" x2="325.9" y2="71.6" stroke="#162946" stroke-width="1.75"/><line x1="316.9" y1="280.2" x2="325.9" y2="280.2" stroke="#162946" stroke-width="1.75"/></g>
+  <circle cx="321.4" cy="162.0" r="6.0" fill="#265dba" stroke="#ffffff" stroke-width="1.75" class="sample-marker" data-predicted="0.550" data-realized="0.600" data-wilson="[0.231, 0.882]" data-n="5"><title>Bin [0.5, 0.6]: n=5, pred=55.0%, realized=60.0%, Wilson 95% CI=[23.1%, 88.2%]</title></circle>
+  <text x="321.4" y="150.0" text-anchor="middle" class="svg-sample-tag">n=5</text>
+  <line x1="368.2" y1="87.3" x2="368.2" y2="146.0" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2,2" stroke-opacity="0.7"/>
+  <g class="wilson-ci-bar" data-bin="6" data-count="6"><line x1="368.2" y1="43.6" x2="368.2" y2="214.3" stroke="#162946" stroke-width="1.75" stroke-opacity="0.78"/><line x1="363.7" y1="43.6" x2="372.7" y2="43.6" stroke="#162946" stroke-width="1.75"/><line x1="363.7" y1="214.3" x2="372.7" y2="214.3" stroke="#162946" stroke-width="1.75"/></g>
+  <circle cx="368.2" cy="87.3" r="6.3" fill="#265dba" stroke="#ffffff" stroke-width="1.75" class="sample-marker" data-predicted="0.650" data-realized="0.833" data-wilson="[0.436, 0.970]" data-n="6"><title>Bin [0.6, 0.7]: n=6, pred=65.0%, realized=83.3%, Wilson 95% CI=[43.6%, 97.0%]</title></circle>
+  <text x="368.2" y="75.0" text-anchor="middle" class="svg-sample-tag">n=6</text>
+  <line x1="415.0" y1="79.7" x2="415.0" y2="114.0" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2,2" stroke-opacity="0.7"/>
+  <g class="wilson-ci-bar" data-bin="7" data-count="7"><line x1="415.0" y1="42.2" x2="415.0" y2="198.2" stroke="#162946" stroke-width="1.75" stroke-opacity="0.78"/><line x1="410.5" y1="42.2" x2="419.5" y2="42.2" stroke="#162946" stroke-width="1.75"/><line x1="410.5" y1="198.2" x2="419.5" y2="198.2" stroke="#162946" stroke-width="1.75"/></g>
+  <circle cx="415.0" cy="79.7" r="6.6" fill="#265dba" stroke="#ffffff" stroke-width="1.75" class="sample-marker" data-predicted="0.750" data-realized="0.857" data-wilson="[0.487, 0.974]" data-n="7"><title>Bin [0.7, 0.8]: n=7, pred=75.0%, realized=85.7%, Wilson 95% CI=[48.7%, 97.4%]</title></circle>
+  <text x="415.0" y="67.1" text-anchor="middle" class="svg-sample-tag">n=7</text>
+  <line x1="461.8" y1="34.0" x2="461.8" y2="82.0" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2,2" stroke-opacity="0.7"/>
+  <g class="wilson-ci-bar" data-bin="8" data-count="7"><line x1="461.8" y1="34.0" x2="461.8" y2="147.4" stroke="#162946" stroke-width="1.75" stroke-opacity="0.78"/><line x1="457.3" y1="34.0" x2="466.3" y2="34.0" stroke="#162946" stroke-width="1.75"/><line x1="457.3" y1="147.4" x2="466.3" y2="147.4" stroke="#162946" stroke-width="1.75"/></g>
+  <circle cx="461.8" cy="34.0" r="6.6" fill="#265dba" stroke="#ffffff" stroke-width="1.75" class="sample-marker" data-predicted="0.850" data-realized="1.000" data-wilson="[0.646, 1.000]" data-n="7"><title>Bin [0.8, 0.9]: n=7, pred=85.0%, realized=100.0%, Wilson 95% CI=[64.6%, 100.0%]</title></circle>
+  <text x="461.8" y="53.6" text-anchor="middle" class="svg-sample-tag">n=7</text>
+  <line x1="503.0" y1="34.0" x2="503.0" y2="53.8" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2,2" stroke-opacity="0.7"/>
+  <g class="wilson-ci-bar" data-bin="9" data-count="5"><line x1="503.0" y1="34.0" x2="503.0" y2="173.0" stroke="#162946" stroke-width="1.75" stroke-opacity="0.78"/><line x1="498.5" y1="34.0" x2="507.5" y2="34.0" stroke="#162946" stroke-width="1.75"/><line x1="498.5" y1="173.0" x2="507.5" y2="173.0" stroke="#162946" stroke-width="1.75"/></g>
+  <circle cx="503.0" cy="34.0" r="6.0" fill="#265dba" stroke="#ffffff" stroke-width="1.75" class="sample-marker" data-predicted="0.938" data-realized="1.000" data-wilson="[0.566, 1.000]" data-n="5"><title>Bin [0.9, 1.0]: n=5, pred=93.8%, realized=100.0%, Wilson 95% CI=[56.6%, 100.0%]</title></circle>
+  <text x="503.0" y="53.0" text-anchor="middle" class="svg-sample-tag">n=5</text>
+  <text x="298.0" y="396" text-anchor="middle" class="svg-axis-title">Predicted Probability (7-Day Pre-Release Consensus / Market Midpoint)</text>
+  <text x="18" y="194.0" text-anchor="middle" transform="rotate(-90 18 194.0)" class="svg-axis-title">Realized Outcome Frequency (Official Release)</text>
+  <text x="64" y="418" class="svg-legend-note">● Circle area scaled by sample size (n)   |   Vertical bars: Wilson 95% confidence interval   |   Amber dotted: calibration gap |p̄ − ȳ|</text>
+</svg>
+      </div>
+
+      <div class="panel">
+        <div class="sectionhead">
+          <h2>Murphy Brier Decomposition by Catalyst</h2>
+          <span class="prov-badge badge-fixture">fixture-proven</span>
+        </div>
+        <p class="hint">
+          Partition of Brier Score into Reliability penalty (REL), Resolution discrimination (RES), and Climatological Uncertainty (UNC):
+          <code>BS = REL − RES + UNC</code>.
+        </p>
+        <svg viewBox="0 0 560 430" role="img" aria-label="Murphy Brier Score Decomposition by Catalyst Family" class="cal-svg">
+  <title>Murphy Brier Score Decomposition by Catalyst Family</title>
+  <desc>Grouped horizontal bars comparing Brier Score, Reliability penalty, Resolution reward, and Uncertainty across FOMC, CPI, Labor, and Fed G.19 Consumer Credit.</desc>
+  <rect x="148" y="38" width="378" height="324" fill="#fbfcfe" stroke="#dce3e8" stroke-width="1"/>
+  <line x1="148.0" y1="38" x2="148.0" y2="362" stroke="#e9eef3" stroke-width="1"/>
+  <text x="148.0" y="380" text-anchor="middle" class="svg-tick">0.00</text>
+  <line x1="211.0" y1="38" x2="211.0" y2="362" stroke="#e9eef3" stroke-width="1"/>
+  <text x="211.0" y="380" text-anchor="middle" class="svg-tick">0.05</text>
+  <line x1="274.0" y1="38" x2="274.0" y2="362" stroke="#e9eef3" stroke-width="1"/>
+  <text x="274.0" y="380" text-anchor="middle" class="svg-tick">0.10</text>
+  <line x1="337.0" y1="38" x2="337.0" y2="362" stroke="#e9eef3" stroke-width="1"/>
+  <text x="337.0" y="380" text-anchor="middle" class="svg-tick">0.15</text>
+  <line x1="400.0" y1="38" x2="400.0" y2="362" stroke="#e9eef3" stroke-width="1"/>
+  <text x="400.0" y="380" text-anchor="middle" class="svg-tick">0.20</text>
+  <line x1="463.0" y1="38" x2="463.0" y2="362" stroke="#e9eef3" stroke-width="1"/>
+  <text x="463.0" y="380" text-anchor="middle" class="svg-tick">0.25</text>
+  <line x1="526.0" y1="38" x2="526.0" y2="362" stroke="#e9eef3" stroke-width="1"/>
+  <text x="526.0" y="380" text-anchor="middle" class="svg-tick">0.30</text>
+  <text x="136" y="74.5" text-anchor="end" class="svg-cat-label">FOMC</text>
+  <text x="136" y="89.5" text-anchor="end" class="svg-tick">n=13 · BSS=+72.7%</text>
+  <rect x="148" y="48.0" width="81.4" height="13.0" fill="#265dba" rx="2"><title>FOMC Rate Decisions — Net Brier (BS): 0.0646</title></rect>
+  <text x="234.4" y="58.0" class="svg-sample-tag">0.065</text>
+  <rect x="148" y="64.0" width="33.0" height="13.0" fill="#d97706" rx="2"><title>FOMC Rate Decisions — Reliability (REL ↓): 0.0262</title></rect>
+  <text x="186.0" y="74.0" class="svg-sample-tag">0.026</text>
+  <rect x="148" y="80.0" width="249.8" height="13.0" fill="#076f62" rx="2"><title>FOMC Rate Decisions — Resolution (RES ↑): 0.1982</title></rect>
+  <text x="402.8" y="90.0" class="svg-sample-tag">0.198</text>
+  <rect x="148" y="96.0" width="298.2" height="13.0" fill="#7c8ea6" rx="2"><title>FOMC Rate Decisions — Uncertainty (UNC): 0.2367</title></rect>
+  <text x="451.2" y="106.0" class="svg-sample-tag">0.237</text>
+  <text x="136" y="155.5" text-anchor="end" class="svg-cat-label">CPI</text>
+  <text x="136" y="170.5" text-anchor="end" class="svg-tick">n=13 · BSS=+24.3%</text>
+  <line x1="148" y1="119.0" x2="526" y2="119.0" stroke="#e4e9ef" stroke-width="1"/>
+  <rect x="148" y="129.0" width="203.2" height="13.0" fill="#265dba" rx="2"><title>Core CPI Inflation Surprises — Net Brier (BS): 0.1613</title></rect>
+  <text x="356.2" y="139.0" class="svg-sample-tag">0.161</text>
+  <rect x="148" y="145.0" width="106.3" height="13.0" fill="#d97706" rx="2"><title>Core CPI Inflation Surprises — Reliability (REL ↓): 0.0843</title></rect>
+  <text x="259.3" y="155.0" class="svg-sample-tag">0.084</text>
+  <rect x="148" y="161.0" width="171.5" height="13.0" fill="#076f62" rx="2"><title>Core CPI Inflation Surprises — Resolution (RES ↑): 0.1361</title></rect>
+  <text x="324.5" y="171.0" class="svg-sample-tag">0.136</text>
+  <rect x="148" y="177.0" width="268.4" height="13.0" fill="#7c8ea6" rx="2"><title>Core CPI Inflation Surprises — Uncertainty (UNC): 0.2130</title></rect>
+  <text x="421.4" y="187.0" class="svg-sample-tag">0.213</text>
+  <text x="136" y="236.5" text-anchor="end" class="svg-cat-label">LABOR</text>
+  <text x="136" y="251.5" text-anchor="end" class="svg-tick">n=13 · BSS=+12.4%</text>
+  <line x1="148" y1="200.0" x2="526" y2="200.0" stroke="#e4e9ef" stroke-width="1"/>
+  <rect x="148" y="210.0" width="261.3" height="13.0" fill="#265dba" rx="2"><title>Labor Market &amp; Unemployment Ticks — Net Brier (BS): 0.2074</title></rect>
+  <text x="414.3" y="220.0" class="svg-sample-tag">0.207</text>
+  <rect x="148" y="226.0" width="27.1" height="13.0" fill="#d97706" rx="2"><title>Labor Market &amp; Unemployment Ticks — Reliability (REL ↓): 0.0215</title></rect>
+  <text x="180.1" y="236.0" class="svg-sample-tag">0.022</text>
+  <rect x="148" y="242.0" width="64.0" height="13.0" fill="#076f62" rx="2"><title>Labor Market &amp; Unemployment Ticks — Resolution (RES ↑): 0.0508</title></rect>
+  <text x="217.0" y="252.0" class="svg-sample-tag">0.051</text>
+  <rect x="148" y="258.0" width="298.2" height="13.0" fill="#7c8ea6" rx="2"><title>Labor Market &amp; Unemployment Ticks — Uncertainty (UNC): 0.2367</title></rect>
+  <text x="451.2" y="268.0" class="svg-sample-tag">0.237</text>
+  <text x="136" y="317.5" text-anchor="end" class="svg-cat-label">CREDIT_G19</text>
+  <text x="136" y="332.5" text-anchor="end" class="svg-tick">n=13 · BSS=+42.1%</text>
+  <line x1="148" y1="281.0" x2="526" y2="281.0" stroke="#e4e9ef" stroke-width="1"/>
+  <rect x="148" y="291.0" width="172.6" height="13.0" fill="#265dba" rx="2"><title>Fed G.19 Revolving Credit &amp; Card Stress — Net Brier (BS): 0.1369</title></rect>
+  <text x="325.6" y="301.0" class="svg-sample-tag">0.137</text>
+  <rect x="148" y="307.0" width="59.5" height="13.0" fill="#d97706" rx="2"><title>Fed G.19 Revolving Credit &amp; Card Stress — Reliability (REL ↓): 0.0472</title></rect>
+  <text x="212.5" y="317.0" class="svg-sample-tag">0.047</text>
+  <rect x="148" y="323.0" width="185.1" height="13.0" fill="#076f62" rx="2"><title>Fed G.19 Revolving Credit &amp; Card Stress — Resolution (RES ↑): 0.1469</title></rect>
+  <text x="338.1" y="333.0" class="svg-sample-tag">0.147</text>
+  <rect x="148" y="339.0" width="298.2" height="13.0" fill="#7c8ea6" rx="2"><title>Fed G.19 Revolving Credit &amp; Card Stress — Uncertainty (UNC): 0.2367</title></rect>
+  <text x="451.2" y="349.0" class="svg-sample-tag">0.237</text>
+  <rect x="148" y="406" width="10" height="10" fill="#265dba" rx="2"/>
+  <text x="162" y="415" class="svg-legend-note">Net Brier (BS)</text>
+  <rect x="246" y="406" width="10" height="10" fill="#d97706" rx="2"/>
+  <text x="260" y="415" class="svg-legend-note">Reliability (REL ↓)</text>
+  <rect x="344" y="406" width="10" height="10" fill="#076f62" rx="2"/>
+  <text x="358" y="415" class="svg-legend-note">Resolution (RES ↑)</text>
+  <rect x="442" y="406" width="10" height="10" fill="#7c8ea6" rx="2"/>
+  <text x="456" y="415" class="svg-legend-note">Uncertainty (UNC)</text>
+  <text x="337.0" y="394" text-anchor="middle" class="svg-axis-title">Murphy (1973) Identity: Brier (BS) = Reliability (REL) − Resolution (RES) + Uncertainty (UNC)</text>
+</svg>
+      </div>
+    </section>
+
+    <section id="scorecard-section" class="panel" aria-labelledby="scorecard-heading">
+      <div class="sectionhead">
+        <div>
+          <h2 id="scorecard-heading">Brier Score Decomposition &amp; Catalyst Family Comparison</h2>
+          <p class="hint">
+            Side-by-side comparison across FOMC rate decisions, BLS Core CPI releases, BLS Employment Situation (U-3 &amp; NFP),
+            and Federal Reserve G.19 consumer credit / commercial bank card stress releases.
+          </p>
+        </div>
+        <span class="prov-badge badge-fixture">fixture-proven</span>
+      </div>
+      <div class="scroll">
+        <table id="catalyst-scorecard-table">
+          <thead>
+            <tr>
+              <th>Catalyst Family</th>
+              <th>Originating Publisher &amp; FRED Series</th>
+              <th>Events (N)</th>
+              <th>Mean Pred (p̄)</th>
+              <th>Realized (ȳ)</th>
+              <th>Signed Bias</th>
+              <th>Brier (BS)</th>
+              <th>Reliability (REL)</th>
+              <th>Resolution (RES)</th>
+              <th>Uncertainty (UNC)</th>
+              <th>Skill (BSS)</th>
+              <th>Log-Loss</th>
+              <th>ECE</th>
+              <th>Provenance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-family="FOMC"><td><strong>FOMC Rate Decisions</strong><br><small class="dim">FOMC</small></td><td>Board of Governors of the Federal Reserve System<br><code class="series-code">DFEDTARU, DFEDTARL, EFFR</code></td><td>13</td><td>61.2%</td><td>61.5%</td><td class="diff">-0.4%</td><td class="rates">0.0646</td><td>0.0262</td><td>0.1982</td><td>0.2367</td><td>+72.7%</td><td>0.2371</td><td>0.1469</td><td><span class="prov-badge badge-fixture">fixture-proven</span> <small>(13)</small></td></tr><tr data-family="CPI"><td><strong>Core CPI Inflation Surprises</strong><br><small class="dim">CPI</small></td><td>U.S. Bureau of Labor Statistics (credited directly; redistributed via FRED)<br><code class="series-code">CPILFESL, CPIAUCSL</code></td><td>13</td><td>46.8%</td><td>69.2%</td><td class="diff">-22.5%</td><td class="rates">0.1613</td><td>0.0843</td><td>0.1361</td><td>0.2130</td><td>+24.3%</td><td>0.4920</td><td>0.2600</td><td><span class="prov-badge badge-fixture">fixture-proven</span> <small>(13)</small></td></tr><tr data-family="LABOR"><td><strong>Labor Market &amp; Unemployment Ticks</strong><br><small class="dim">LABOR</small></td><td>U.S. Bureau of Labor Statistics (credited directly; redistributed via FRED)<br><code class="series-code">UNRATE, PAYEMS</code></td><td>13</td><td>50.6%</td><td>61.5%</td><td class="diff">-10.9%</td><td class="rates">0.2074</td><td>0.0215</td><td>0.0508</td><td>0.2367</td><td>+12.4%</td><td>0.5996</td><td>0.1092</td><td><span class="prov-badge badge-fixture">fixture-proven</span> <small>(13)</small></td></tr><tr data-family="CREDIT_G19"><td><strong>Fed G.19 Revolving Credit &amp; Card Stress</strong><br><small class="dim">CREDIT_G19</small></td><td>Board of Governors of the Federal Reserve System / FFIEC Call Reports<br><code class="series-code">REVOLSL, CORCCACBS, DRCCLACBS</code></td><td>13</td><td>54.2%</td><td>61.5%</td><td class="diff">-7.3%</td><td class="rates">0.1369</td><td>0.0472</td><td>0.1469</td><td>0.2367</td><td>+42.1%</td><td>0.4319</td><td>0.1931</td><td><span class="prov-badge badge-fixture">fixture-proven</span> <small>(13)</small></td></tr><tr class="total-row" data-family="ALL"><td><strong>All Macro Catalysts (Portfolio Rollup)</strong><br><small class="dim">ALL (4 families)</small></td><td>Federal Reserve Board &amp; U.S. Bureau of Labor Statistics<br><code class="series-code">DFEDTARU, CPILFESL, UNRATE, REVOLSL</code></td><td><strong>52</strong></td><td><strong>53.2%</strong></td><td><strong>63.5%</strong></td><td class="diff"><strong>-10.3%</strong></td><td class="rates"><strong>0.1426</strong></td><td><strong>0.0165</strong></td><td><strong>0.1058</strong></td><td><strong>0.2319</strong></td><td><strong>+38.5%</strong></td><td><strong>0.4402</strong></td><td><strong>0.1169</strong></td><td><span class="prov-badge badge-fixture">fixture-proven</span> <small>(52)</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="bins-heading">
+      <div class="sectionhead">
+        <div>
+          <h2 id="bins-heading">Reliability Bin Aggregation &amp; Wilson 95% Confidence Intervals</h2>
+          <p class="hint">Exact bin statistics underlying the SVG Reliability Diagram above.</p>
+        </div>
+      </div>
+      <div class="scroll">
+        <table id="reliability-bin-table">
+          <thead>
+            <tr>
+              <th>Probability Bin</th>
+              <th>Count (n)</th>
+              <th>Realized Yes (k)</th>
+              <th>Mean Forecast (p̄)</th>
+              <th>Realized Freq (ȳ)</th>
+              <th>Wilson 95% CI</th>
+              <th>Abs Gap |p̄ − ȳ|</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>[0.0, 0.1]</code></td><td>5</td><td>0</td><td>7.4%</td><td>0.0%</td><td>[0.0%, 43.4%]</td><td>7.4%</td></tr><tr><td><code>[0.1, 0.2]</code></td><td>5</td><td>1</td><td>15.0%</td><td>20.0%</td><td>[3.6%, 62.4%]</td><td>5.0%</td></tr><tr><td><code>[0.2, 0.3]</code></td><td>5</td><td>2</td><td>25.0%</td><td>40.0%</td><td>[11.8%, 76.9%]</td><td>15.0%</td></tr><tr><td><code>[0.3, 0.4]</code></td><td>4</td><td>2</td><td>35.0%</td><td>50.0%</td><td>[15.0%, 85.0%]</td><td>15.0%</td></tr><tr><td><code>[0.4, 0.5]</code></td><td>3</td><td>2</td><td>45.0%</td><td>66.7%</td><td>[20.8%, 93.9%]</td><td>21.7%</td></tr><tr><td><code>[0.5, 0.6]</code></td><td>5</td><td>3</td><td>55.0%</td><td>60.0%</td><td>[23.1%, 88.2%]</td><td>5.0%</td></tr><tr><td><code>[0.6, 0.7]</code></td><td>6</td><td>5</td><td>65.0%</td><td>83.3%</td><td>[43.6%, 97.0%]</td><td>18.3%</td></tr><tr><td><code>[0.7, 0.8]</code></td><td>7</td><td>6</td><td>75.0%</td><td>85.7%</td><td>[48.7%, 97.4%]</td><td>10.7%</td></tr><tr><td><code>[0.8, 0.9]</code></td><td>7</td><td>7</td><td>85.0%</td><td>100.0%</td><td>[64.6%, 100.0%]</td><td>15.0%</td></tr><tr><td><code>[0.9, 1.0]</code></td><td>5</td><td>5</td><td>93.8%</td><td>100.0%</td><td>[56.6%, 100.0%]</td><td>6.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="drift-section" class="panel" aria-labelledby="drift-heading">
+      <div class="sectionhead">
+        <div>
+          <h2 id="drift-heading">Calibration Drift by Half-Year Window &amp; Catalyst Family</h2>
+          <p class="hint">
+            Tracks regime shifts in Brier score, signed over/under-prediction bias (p̄ − ȳ), and Expected Calibration Error across half-year windows from 2024-H1 through 2026-H2.
+          </p>
+        </div>
+      </div>
+      <div class="controls">
+        <label for="drift-family-filter">Filter catalyst family:
+          <select id="drift-family-filter">
+            <option value="ALL_ROWS">All families + Portfolio Rollup</option>
+            <option value="ALL">Portfolio Rollup (ALL) only</option>
+            <option value="FOMC">FOMC Rate Decisions</option>
+            <option value="CPI">Core CPI Surprises</option>
+            <option value="LABOR">Labor Market (U-3 / NFP)</option>
+            <option value="CREDIT_G19">Consumer Credit (Fed G.19)</option>
+          </select>
+        </label>
+      </div>
+      <div class="scroll">
+        <table id="calibration-drift-table">
+          <thead>
+            <tr>
+              <th>Time Window</th>
+              <th>Catalyst Family</th>
+              <th>Events (N)</th>
+              <th>Mean Pred (p̄)</th>
+              <th>Realized (ȳ)</th>
+              <th>Signed Bias (p̄ − ȳ)</th>
+              <th>Brier (BS)</th>
+              <th>Reliability</th>
+              <th>Resolution</th>
+              <th>ECE</th>
+              <th>Δ Brier vs Prior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-drift-family="CPI"><td><strong>2024-H1</strong></td><td><code>CPI</code></td><td>2</td><td>55.0%</td><td>100.0%</td><td>-45.0%</td><td class="rates">0.2125</td><td>0.2125</td><td>0.0000</td><td>0.4500</td><td>—</td></tr><tr data-drift-family="CPI"><td><strong>2024-H2</strong></td><td><code>CPI</code></td><td>3</td><td>58.3%</td><td>66.7%</td><td>-8.3%</td><td class="rates">0.0358</td><td>0.0358</td><td>0.2222</td><td>0.1833</td><td>-0.1767</td></tr><tr data-drift-family="CPI"><td><strong>2025-H1</strong></td><td><code>CPI</code></td><td>3</td><td>41.7%</td><td>66.7%</td><td>-25.0%</td><td class="rates">0.2492</td><td>0.0825</td><td>0.0556</td><td>0.2500</td><td>+0.2133</td></tr><tr data-drift-family="CPI"><td><strong>2025-H2</strong></td><td><code>CPI</code></td><td>2</td><td>50.0%</td><td>50.0%</td><td>+0.0%</td><td class="rates">0.0625</td><td>0.0625</td><td>0.2500</td><td>0.2500</td><td>-0.1867</td></tr><tr data-drift-family="CPI"><td><strong>2026-H1</strong></td><td><code>CPI</code></td><td>2</td><td>36.5%</td><td>50.0%</td><td>-13.5%</td><td class="rates">0.0644</td><td>0.0644</td><td>0.2500</td><td>0.2150</td><td>+0.0019</td></tr><tr data-drift-family="CPI"><td><strong>2026-H2</strong></td><td><code>CPI</code></td><td>1</td><td>25.0%</td><td>100.0%</td><td>-75.0%</td><td class="rates">0.5625</td><td>0.5625</td><td>0.0000</td><td>0.7500</td><td>+0.4980</td></tr><tr data-drift-family="CREDIT_G19"><td><strong>2024-H1</strong></td><td><code>CREDIT_G19</code></td><td>2</td><td>75.0%</td><td>100.0%</td><td>-25.0%</td><td class="rates">0.0725</td><td>0.0725</td><td>0.0000</td><td>0.2500</td><td>—</td></tr><tr data-drift-family="CREDIT_G19"><td><strong>2024-H2</strong></td><td><code>CREDIT_G19</code></td><td>3</td><td>35.0%</td><td>33.3%</td><td>+1.7%</td><td class="rates">0.1158</td><td>0.1158</td><td>0.2222</td><td>0.3167</td><td>+0.0433</td></tr><tr data-drift-family="CREDIT_G19"><td><strong>2025-H1</strong></td><td><code>CREDIT_G19</code></td><td>3</td><td>55.0%</td><td>100.0%</td><td>-45.0%</td><td class="rates">0.2492</td><td>0.2492</td><td>0.0000</td><td>0.4500</td><td>+0.1333</td></tr><tr data-drift-family="CREDIT_G19"><td><strong>2025-H2</strong></td><td><code>CREDIT_G19</code></td><td>2</td><td>31.5%</td><td>0.0%</td><td>+31.5%</td><td class="rates">0.1545</td><td>0.1545</td><td>0.0000</td><td>0.3150</td><td>-0.0947</td></tr><tr data-drift-family="CREDIT_G19"><td><strong>2026-H1</strong></td><td><code>CREDIT_G19</code></td><td>2</td><td>68.5%</td><td>50.0%</td><td>+18.5%</td><td class="rates">0.1045</td><td>0.1045</td><td>0.2500</td><td>0.2650</td><td>-0.0500</td></tr><tr data-drift-family="CREDIT_G19"><td><strong>2026-H2</strong></td><td><code>CREDIT_G19</code></td><td>1</td><td>85.0%</td><td>100.0%</td><td>-15.0%</td><td class="rates">0.0225</td><td>0.0225</td><td>0.0000</td><td>0.1500</td><td>-0.0819</td></tr><tr data-drift-family="FOMC"><td><strong>2024-H1</strong></td><td><code>FOMC</code></td><td>3</td><td>65.0%</td><td>66.7%</td><td>-1.7%</td><td class="rates">0.0025</td><td>0.0025</td><td>0.2222</td><td>0.0500</td><td>—</td></tr><tr data-drift-family="FOMC"><td><strong>2024-H2</strong></td><td><code>FOMC</code></td><td>4</td><td>60.0%</td><td>75.0%</td><td>-15.0%</td><td class="rates">0.0594</td><td>0.0594</td><td>0.1875</td><td>0.1900</td><td>+0.0569</td></tr><tr data-drift-family="FOMC"><td><strong>2025-H1</strong></td><td><code>FOMC</code></td><td>3</td><td>45.0%</td><td>33.3%</td><td>+11.7%</td><td class="rates">0.0292</td><td>0.0292</td><td>0.2222</td><td>0.1500</td><td>-0.0303</td></tr><tr data-drift-family="FOMC"><td><strong>2025-H2</strong></td><td><code>FOMC</code></td><td>1</td><td>85.0%</td><td>100.0%</td><td>-15.0%</td><td class="rates">0.0225</td><td>0.0225</td><td>0.0000</td><td>0.1500</td><td>-0.0067</td></tr><tr data-drift-family="FOMC"><td><strong>2026-H1</strong></td><td><code>FOMC</code></td><td>1</td><td>75.0%</td><td>100.0%</td><td>-25.0%</td><td class="rates">0.0625</td><td>0.0625</td><td>0.0000</td><td>0.2500</td><td>+0.0400</td></tr><tr data-drift-family="FOMC"><td><strong>2026-H2</strong></td><td><code>FOMC</code></td><td>1</td><td>65.0%</td><td>0.0%</td><td>+65.0%</td><td class="rates">0.4225</td><td>0.4225</td><td>0.0000</td><td>0.6500</td><td>+0.3600</td></tr><tr data-drift-family="LABOR"><td><strong>2024-H1</strong></td><td><code>LABOR</code></td><td>1</td><td>85.0%</td><td>100.0%</td><td>-15.0%</td><td class="rates">0.0225</td><td>0.0225</td><td>0.0000</td><td>0.1500</td><td>—</td></tr><tr data-drift-family="LABOR"><td><strong>2024-H2</strong></td><td><code>LABOR</code></td><td>5</td><td>37.0%</td><td>80.0%</td><td>-43.0%</td><td class="rates">0.3265</td><td>0.2265</td><td>0.0600</td><td>0.4300</td><td>+0.3040</td></tr><tr data-drift-family="LABOR"><td><strong>2025-H1</strong></td><td><code>LABOR</code></td><td>3</td><td>71.7%</td><td>66.7%</td><td>+5.0%</td><td class="rates">0.1292</td><td>0.1292</td><td>0.2222</td><td>0.3167</td><td>-0.1973</td></tr><tr data-drift-family="LABOR"><td><strong>2025-H2</strong></td><td><code>LABOR</code></td><td>2</td><td>45.0%</td><td>50.0%</td><td>-5.0%</td><td class="rates">0.0425</td><td>0.0425</td><td>0.2500</td><td>0.2000</td><td>-0.0867</td></tr><tr data-drift-family="LABOR"><td><strong>2026-H1</strong></td><td><code>LABOR</code></td><td>1</td><td>8.0%</td><td>0.0%</td><td>+8.0%</td><td class="rates">0.0064</td><td>0.0064</td><td>0.0000</td><td>0.0800</td><td>-0.0361</td></tr><tr data-drift-family="LABOR"><td><strong>2026-H2</strong></td><td><code>LABOR</code></td><td>1</td><td>75.0%</td><td>0.0%</td><td>+75.0%</td><td class="rates">0.5625</td><td>0.5625</td><td>0.0000</td><td>0.7500</td><td>+0.5561</td></tr><tr class="rollup-drift-row" data-drift-family="ALL"><td><strong>2024-H1</strong></td><td><code>ALL</code></td><td>8</td><td>67.5%</td><td>87.5%</td><td>-20.0%</td><td class="rates">0.0750</td><td>0.0750</td><td>0.1094</td><td>0.2125</td><td>—</td></tr><tr class="rollup-drift-row" data-drift-family="ALL"><td><strong>2024-H2</strong></td><td><code>ALL</code></td><td>15</td><td>47.0%</td><td>66.7%</td><td>-19.7%</td><td class="rates">0.1550</td><td>0.0606</td><td>0.1278</td><td>0.1967</td><td>+0.0800</td></tr><tr class="rollup-drift-row" data-drift-family="ALL"><td><strong>2025-H1</strong></td><td><code>ALL</code></td><td>12</td><td>53.3%</td><td>66.7%</td><td>-13.3%</td><td class="rates">0.1642</td><td>0.0392</td><td>0.0972</td><td>0.1750</td><td>+0.0091</td></tr><tr class="rollup-drift-row" data-drift-family="ALL"><td><strong>2025-H2</strong></td><td><code>ALL</code></td><td>7</td><td>48.3%</td><td>42.9%</td><td>+5.4%</td><td class="rates">0.0773</td><td>0.0773</td><td>0.2449</td><td>0.2400</td><td>-0.0868</td></tr><tr class="rollup-drift-row" data-drift-family="ALL"><td><strong>2026-H1</strong></td><td><code>ALL</code></td><td>6</td><td>48.8%</td><td>50.0%</td><td>-1.2%</td><td class="rates">0.0678</td><td>0.0678</td><td>0.2500</td><td>0.2150</td><td>-0.0096</td></tr><tr class="rollup-drift-row" data-drift-family="ALL"><td><strong>2026-H2</strong></td><td><code>ALL</code></td><td>4</td><td>62.5%</td><td>50.0%</td><td>+12.5%</td><td class="rates">0.3925</td><td>0.3925</td><td>0.2500</td><td>0.5750</td><td>+0.3247</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="calendar-section" class="panel" aria-labelledby="calendar-heading">
+      <div class="sectionhead">
+        <div>
+          <h2 id="calendar-heading">Upcoming Macro Catalyst Calendar (FOMC, CPI, Jobs, BEA PIO, Fed G.19)</h2>
+          <p class="hint">
+            Scheduled federal statistical releases tracked for forward calibration grading, with originating agency attribution and FRED series crosswalks.
+          </p>
+        </div>
+        <span class="prov-badge badge-fixture">fixture-proven</span>
+      </div>
+      <div class="scroll">
+        <table id="upcoming-calendar-table">
+          <thead>
+            <tr>
+              <th>Scheduled Release (ET)</th>
+              <th>Stream</th>
+              <th>Release Name &amp; Reference Period</th>
+              <th>Originating Publisher &amp; FRED Series</th>
+              <th>Calibration Threshold / Consensus Focus</th>
+              <th>Provenance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>2026-11-25</strong><br><small class="dim">08:30 ET (T−3d)</small></td><td><span class="cat-pill">BEA PIO</span></td><td><strong>BEA Personal Income &amp; Outlays (Oct 2026 PCE &amp; Personal Saving Rate)</strong><br><small class="dim">Ref period: 2026-10</small></td><td>U.S. Bureau of Economic Analysis (BEA)<br><code class="series-code">PCEPILFE, PCEPI, PSAVERT, DSPIC96</code></td><td>Core PCE Price Index YoY &lt;= 2.70% &amp; household interest payments trajectory</td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr><td><strong>2026-12-04</strong><br><small class="dim">08:30 ET (T−12d)</small></td><td><span class="cat-pill">Jobs</span></td><td><strong>BLS Employment Situation (Nov 2026 Nonfarm Payrolls &amp; U-3 Unemployment)</strong><br><small class="dim">Ref period: 2026-11</small></td><td>U.S. Bureau of Labor Statistics (BLS)<br><code class="series-code">UNRATE, PAYEMS, CES0500000003</code></td><td>Civilian unemployment rate (U-3) &lt;= 4.2% &amp; headline payroll additions &gt;= 150k</td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr><td><strong>2026-12-07</strong><br><small class="dim">15:00 ET (T−15d)</small></td><td><span class="cat-pill">Fed G.19</span></td><td><strong>Federal Reserve G.19 Consumer Credit (Oct 2026 Revolving &amp; Nonrevolving)</strong><br><small class="dim">Ref period: 2026-10</small></td><td>Board of Governors of the Federal Reserve System<br><code class="series-code">REVOLSL, TOTALSL, TERMCBCCALLNS</code></td><td>Revolving consumer credit annualized growth (SAAR) &gt;= 4.0% &amp; card APR spread</td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr><td><strong>2026-12-10</strong><br><small class="dim">08:30 ET (T−18d)</small></td><td><span class="cat-pill">CPI</span></td><td><strong>BLS Consumer Price Index (Nov 2026 Core CPI &amp; Headline CPI-U)</strong><br><small class="dim">Ref period: 2026-11</small></td><td>U.S. Bureau of Labor Statistics (BLS)<br><code class="series-code">CPILFESL, CPIAUCSL</code></td><td>Core CPI MoM &lt;= 0.25% (3.2% YoY threshold) ahead of December FOMC</td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr><td><strong>2026-12-16</strong><br><small class="dim">14:00 ET (T−24d)</small></td><td><span class="cat-pill">FOMC</span></td><td><strong>FOMC Rate Decision &amp; Summary of Economic Projections (Dec 2026 Meeting)</strong><br><small class="dim">Ref period: 2026-Q4</small></td><td>Board of Governors of the Federal Reserve System<br><code class="series-code">DFEDTARU, DFEDTARL, EFFR</code></td><td>25 bps target range reduction vs hold at December FOMC policy meeting</td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr><td><strong>2026-12-23</strong><br><small class="dim">08:30 ET (T−31d)</small></td><td><span class="cat-pill">BEA PIO</span></td><td><strong>BEA Personal Income &amp; Outlays (Nov 2026 Core PCE Deflator &amp; Card Spend Context)</strong><br><small class="dim">Ref period: 2026-11</small></td><td>U.S. Bureau of Economic Analysis (BEA)<br><code class="series-code">PCEPILFE, PCE, A068RC1</code></td><td>Core PCE MoM &lt;= 0.20% &amp; personal interest payments share of DPI</td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr><td><strong>2027-01-08</strong><br><small class="dim">15:00 ET (T−47d)</small></td><td><span class="cat-pill">Fed G.19</span></td><td><strong>Federal Reserve G.19 Consumer Credit (Nov 2026 Holiday Revolving Balances)</strong><br><small class="dim">Ref period: 2026-11</small></td><td>Board of Governors of the Federal Reserve System<br><code class="series-code">REVOLSL, CORCCACBS, DRCCLACBS</code></td><td>Q4 holiday revolving balance expansion &amp; commercial bank card delinquency check</td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="registry-section" class="panel" aria-labelledby="registry-heading">
+      <div class="sectionhead">
+        <div>
+          <h2 id="registry-heading">Benchmark Macro Catalyst Event Registry (52 Verified Releases)</h2>
+          <p class="hint">
+            Every benchmark record lists its exact binary threshold rule, 7-day pre-release probability, official printed outcome, squared Brier contribution, and originating agency.
+          </p>
+        </div>
+      </div>
+      <div class="controls">
+        <label for="event-family-filter">Catalyst Family:
+          <select id="event-family-filter">
+            <option value="ALL">All 4 Catalyst Families (52)</option>
+            <option value="FOMC">FOMC Rate Decisions</option>
+            <option value="CPI">Core CPI Surprises</option>
+            <option value="LABOR">Labor (U-3 / NFP)</option>
+            <option value="CREDIT_G19">Fed G.19 Consumer Credit</option>
+          </select>
+        </label>
+        <label for="event-window-filter">Time Window:
+          <select id="event-window-filter">
+            <option value="ALL">All Half-Year Windows</option>
+            <option value="2024-H1">2024-H1</option>
+            <option value="2024-H2">2024-H2</option>
+            <option value="2025-H1">2025-H1</option>
+            <option value="2025-H2">2025-H2</option>
+            <option value="2026-H1">2026-H1</option>
+            <option value="2026-H2">2026-H2</option>
+          </select>
+        </label>
+        <span id="event-count-status" class="dim">Showing 52 of 52 events</span>
+      </div>
+      <div class="scroll">
+        <table id="event-registry-table">
+          <thead>
+            <tr>
+              <th>Event ID</th>
+              <th>Family</th>
+              <th>Catalyst Contract &amp; Threshold Rule</th>
+              <th>Release Date</th>
+              <th>Forecast (p)</th>
+              <th>Realized Outcome (y)</th>
+              <th>Brier (p − y)²</th>
+              <th>Publisher &amp; Official Release</th>
+              <th>Provenance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="event-row" data-family="CPI" data-window="2026-H2"><td><code>CPI-2026-09</code></td><td><span class="cat-pill">CPI</span></td><td><strong>Core CPI MoM prints below 0.15% in September 2026 release</strong><br><small class="dim">Rule: <code>CPILFESL_MOM &lt; 0.15%</code> · Horizon: 7d</small></td><td>2026-10-14<br><small class="dim">2026-H2</small></td><td>25.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">0.14% MoM Core CPI</small></td><td class="rates">0.5625</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Consumer Price Index News Release (<code>CPILFESL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="LABOR" data-window="2026-H2"><td><code>LABOR-2026-09</code></td><td><span class="cat-pill">LABOR</span></td><td><strong>September 2026 unemployment rate prints at or below 4.2%</strong><br><small class="dim">Rule: <code>UNRATE &lt;= 4.2%</code> · Horizon: 7d</small></td><td>2026-10-02<br><small class="dim">2026-H2</small></td><td>75.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">4.3% U-3</small></td><td class="rates">0.5625</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Employment Situation Summary (<code>UNRATE</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="FOMC" data-window="2026-H2"><td><code>FOMC-2026-09</code></td><td><span class="cat-pill">FOMC</span></td><td><strong>FOMC cuts target range by 25 bps at September 2026 meeting</strong><br><small class="dim">Rule: <code>DFEDTARU &lt;= 3.50%</code> · Horizon: 7d</small></td><td>2026-09-16<br><small class="dim">2026-H2</small></td><td>65.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">3.75% upper bound (hold)</small></td><td class="rates">0.4225</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">FOMC Statement &amp; Implementation Note (<code>DFEDTARU</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CREDIT_G19" data-window="2026-H2"><td><code>G19-2026-09</code></td><td><span class="cat-pill">CREDIT_G19</span></td><td><strong>G.19 July 2026 revolving credit SAAR growth prints between 2.0% and 7.0%</strong><br><small class="dim">Rule: <code>2.0% &lt;= REVOLSL_SAAR &lt;= 7.0%</code> · Horizon: 7d</small></td><td>2026-09-08<br><small class="dim">2026-H2</small></td><td>85.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">+4.4% SAAR REVOLSL</small></td><td class="rates">0.0225</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">Federal Reserve G.19 Consumer Credit Release (<code>REVOLSL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CPI" data-window="2026-H1"><td><code>CPI-2026-05</code></td><td><span class="cat-pill">CPI</span></td><td><strong>Core CPI YoY prints at or below 2.80% (May 2026 release)</strong><br><small class="dim">Rule: <code>CPILFESL_YOY &lt;= 2.80%</code> · Horizon: 7d</small></td><td>2026-06-10<br><small class="dim">2026-H1</small></td><td>65.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">2.74% YoY Core CPI</small></td><td class="rates">0.1225</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Consumer Price Index News Release (<code>CPILFESL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CREDIT_G19" data-window="2026-H1"><td><code>G19-2026-05</code></td><td><span class="cat-pill">CREDIT_G19</span></td><td><strong>Commercial bank credit card delinquency rate stays below 3.10% (2026-Q1)</strong><br><small class="dim">Rule: <code>DRCCLACBS &lt; 3.10%</code> · Horizon: 7d</small></td><td>2026-05-18<br><small class="dim">2026-H1</small></td><td>45.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">3.11% DRCCLACBS</small></td><td class="rates">0.2025</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">Federal Reserve Charge-Off and Delinquency Rates on Loans at Commercial Banks (<code>DRCCLACBS</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="LABOR" data-window="2026-H1"><td><code>LABOR-2026-04</code></td><td><span class="cat-pill">LABOR</span></td><td><strong>April 2026 nonfarm payrolls contract (&lt; 0k net change)</strong><br><small class="dim">Rule: <code>PAYEMS_DIFF &lt; 0</code> · Horizon: 7d</small></td><td>2026-05-08<br><small class="dim">2026-H1</small></td><td>8.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">+162k NFP</small></td><td class="rates">0.0064</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Employment Situation Summary (<code>PAYEMS</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="FOMC" data-window="2026-H1"><td><code>FOMC-2026-03</code></td><td><span class="cat-pill">FOMC</span></td><td><strong>FOMC lowers federal funds target upper bound to 3.75% (Mar 2026)</strong><br><small class="dim">Rule: <code>DFEDTARU &lt;= 3.75%</code> · Horizon: 7d</small></td><td>2026-03-18<br><small class="dim">2026-H1</small></td><td>75.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">3.75% upper bound</small></td><td class="rates">0.0625</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">FOMC Statement &amp; Implementation Note (<code>DFEDTARU</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CPI" data-window="2026-H1"><td><code>CPI-2026-01</code></td><td><span class="cat-pill">CPI</span></td><td><strong>Headline CPI-U YoY exceeds 3.50% in January 2026 print</strong><br><small class="dim">Rule: <code>CPIAUCSL_YOY &gt; 3.50%</code> · Horizon: 7d</small></td><td>2026-02-11<br><small class="dim">2026-H1</small></td><td>8.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">2.68% YoY CPI-U</small></td><td class="rates">0.0064</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Consumer Price Index News Release (<code>CPIAUCSL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CREDIT_G19" data-window="2026-H1"><td><code>G19-2026-02</code></td><td><span class="cat-pill">CREDIT_G19</span></td><td><strong>G.19 December 2025 revolving consumer credit exceeds $1,360B</strong><br><small class="dim">Rule: <code>REVOLSL &gt; 1360.0</code> · Horizon: 7d</small></td><td>2026-02-06<br><small class="dim">2026-H1</small></td><td>92.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">$1,372.4B REVOLSL</small></td><td class="rates">0.0064</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">Federal Reserve G.19 Consumer Credit Release (<code>REVOLSL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="LABOR" data-window="2025-H2"><td><code>LABOR-2025-11</code></td><td><span class="cat-pill">LABOR</span></td><td><strong>November 2025 unemployment rate remains in 4.0%–4.3% band</strong><br><small class="dim">Rule: <code>4.0% &lt;= UNRATE &lt;= 4.3%</code> · Horizon: 7d</small></td><td>2025-12-05<br><small class="dim">2025-H2</small></td><td>75.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">4.2% U-3</small></td><td class="rates">0.0625</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Employment Situation Summary (<code>UNRATE</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CREDIT_G19" data-window="2025-H2"><td><code>G19-2025-11</code></td><td><span class="cat-pill">CREDIT_G19</span></td><td><strong>Commercial bank credit card NCO rate spikes above 5.25% (2025-Q3)</strong><br><small class="dim">Rule: <code>CORCCACBS &gt; 5.25%</code> · Horizon: 7d</small></td><td>2025-11-17<br><small class="dim">2025-H2</small></td><td>8.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">4.36% CORCCACBS</small></td><td class="rates">0.0064</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">Federal Reserve Charge-Off and Delinquency Rates on Loans at Commercial Banks (<code>CORCCACBS</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CPI" data-window="2025-H2"><td><code>CPI-2025-09</code></td><td><span class="cat-pill">CPI</span></td><td><strong>Core CPI MoM remains at or below 0.25% (Sep 2025 release)</strong><br><small class="dim">Rule: <code>CPILFESL_MOM &lt;= 0.25%</code> · Horizon: 7d</small></td><td>2025-10-14<br><small class="dim">2025-H2</small></td><td>75.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">0.22% MoM Core CPI</small></td><td class="rates">0.0625</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Consumer Price Index News Release (<code>CPILFESL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="FOMC" data-window="2025-H2"><td><code>FOMC-2025-09</code></td><td><span class="cat-pill">FOMC</span></td><td><strong>FOMC resumes easing cycle with 25 bps cut (Sep 2025)</strong><br><small class="dim">Rule: <code>DFEDTARU &lt;= 4.25%</code> · Horizon: 7d</small></td><td>2025-09-17<br><small class="dim">2025-H2</small></td><td>85.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">4.25% upper bound (-25 bps)</small></td><td class="rates">0.0225</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">FOMC Statement &amp; Implementation Note (<code>DFEDTARU</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="LABOR" data-window="2025-H2"><td><code>LABOR-2025-08</code></td><td><span class="cat-pill">LABOR</span></td><td><strong>August 2025 unemployment rate breaches 4.5%</strong><br><small class="dim">Rule: <code>UNRATE &gt; 4.5%</code> · Horizon: 7d</small></td><td>2025-09-05<br><small class="dim">2025-H2</small></td><td>15.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">4.2% U-3</small></td><td class="rates">0.0225</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Employment Situation Summary (<code>UNRATE</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CREDIT_G19" data-window="2025-H2"><td><code>G19-2025-08</code></td><td><span class="cat-pill">CREDIT_G19</span></td><td><strong>G.19 June 2025 revolving credit expands at &gt;= 3.0% SAAR</strong><br><small class="dim">Rule: <code>REVOLSL_SAAR &gt;= 3.0%</code> · Horizon: 7d</small></td><td>2025-08-07<br><small class="dim">2025-H2</small></td><td>55.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">+1.8% SAAR REVOLSL</small></td><td class="rates">0.3025</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">Federal Reserve G.19 Consumer Credit Release (<code>REVOLSL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CPI" data-window="2025-H2"><td><code>CPI-2025-06</code></td><td><span class="cat-pill">CPI</span></td><td><strong>Core CPI YoY re-accelerates above 3.30% in June 2025 release</strong><br><small class="dim">Rule: <code>CPILFESL_YOY &gt; 3.30%</code> · Horizon: 7d</small></td><td>2025-07-15<br><small class="dim">2025-H2</small></td><td>25.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">2.95% YoY Core CPI</small></td><td class="rates">0.0625</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Consumer Price Index News Release (<code>CPILFESL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="FOMC" data-window="2025-H1"><td><code>FOMC-2025-06</code></td><td><span class="cat-pill">FOMC</span></td><td><strong>FOMC cuts target range by 25 bps at June 2025 meeting</strong><br><small class="dim">Rule: <code>DFEDTARU &lt;= 4.25%</code> · Horizon: 7d</small></td><td>2025-06-18<br><small class="dim">2025-H1</small></td><td>25.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">4.50% upper bound (hold)</small></td><td class="rates">0.0625</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">FOMC Statement &amp; Implementation Note (<code>DFEDTARU</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="LABOR" data-window="2025-H1"><td><code>LABOR-2025-05</code></td><td><span class="cat-pill">LABOR</span></td><td><strong>May 2025 nonfarm payroll growth stays positive (&gt;= 100k)</strong><br><small class="dim">Rule: <code>PAYEMS_DIFF &gt;= 100</code> · Horizon: 7d</small></td><td>2025-06-06<br><small class="dim">2025-H1</small></td><td>85.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">+139k NFP</small></td><td class="rates">0.0225</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Employment Situation Summary (<code>PAYEMS</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CREDIT_G19" data-window="2025-H1"><td><code>G19-2025-05</code></td><td><span class="cat-pill">CREDIT_G19</span></td><td><strong>Commercial bank credit card delinquency stabilizes &lt;= 3.15% (2025-Q1)</strong><br><small class="dim">Rule: <code>DRCCLACBS &lt;= 3.15%</code> · Horizon: 7d</small></td><td>2025-05-19<br><small class="dim">2025-H1</small></td><td>65.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">3.05% DRCCLACBS</small></td><td class="rates">0.1225</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">Federal Reserve Charge-Off and Delinquency Rates on Loans at Commercial Banks (<code>DRCCLACBS</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CPI" data-window="2025-H1"><td><code>CPI-2025-03</code></td><td><span class="cat-pill">CPI</span></td><td><strong>Core CPI YoY falls below 3.00% in March 2025 release</strong><br><small class="dim">Rule: <code>CPILFESL_YOY &lt; 3.00%</code> · Horizon: 7d</small></td><td>2025-04-10<br><small class="dim">2025-H1</small></td><td>35.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">2.80% YoY Core CPI</small></td><td class="rates">0.4225</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Consumer Price Index News Release (<code>CPILFESL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="FOMC" data-window="2025-H1"><td><code>FOMC-2025-03</code></td><td><span class="cat-pill">FOMC</span></td><td><strong>FOMC cuts target range at March 2025 meeting</strong><br><small class="dim">Rule: <code>DFEDTARU &lt;= 4.25%</code> · Horizon: 7d</small></td><td>2025-03-19<br><small class="dim">2025-H1</small></td><td>15.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">4.50% upper bound (hold)</small></td><td class="rates">0.0225</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">FOMC Statement &amp; Implementation Note (<code>DFEDTARU</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="LABOR" data-window="2025-H1"><td><code>LABOR-2025-02</code></td><td><span class="cat-pill">LABOR</span></td><td><strong>February 2025 unemployment rate stays at or below 4.0%</strong><br><small class="dim">Rule: <code>UNRATE &lt;= 4.0%</code> · Horizon: 7d</small></td><td>2025-03-07<br><small class="dim">2025-H1</small></td><td>55.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">4.1% U-3</small></td><td class="rates">0.3025</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Employment Situation Summary (<code>UNRATE</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CREDIT_G19" data-window="2025-H1"><td><code>G19-2025-02</code></td><td><span class="cat-pill">CREDIT_G19</span></td><td><strong>Commercial bank credit card NCO rate remains above 4.40% (2024-Q4)</strong><br><small class="dim">Rule: <code>CORCCACBS &gt; 4.40%</code> · Horizon: 7d</small></td><td>2025-02-18<br><small class="dim">2025-H1</small></td><td>75.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">4.58% CORCCACBS</small></td><td class="rates">0.0625</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">Federal Reserve Charge-Off and Delinquency Rates on Loans at Commercial Banks (<code>CORCCACBS</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CPI" data-window="2025-H1"><td><code>CPI-2025-01</code></td><td><span class="cat-pill">CPI</span></td><td><strong>January 2025 Core CPI MoM prints at or below 0.25%</strong><br><small class="dim">Rule: <code>CPILFESL_MOM &lt;= 0.25%</code> · Horizon: 7d</small></td><td>2025-02-12<br><small class="dim">2025-H1</small></td><td>35.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">0.45% MoM Core CPI</small></td><td class="rates">0.1225</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Consumer Price Index News Release (<code>CPILFESL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="FOMC" data-window="2025-H1"><td><code>FOMC-2025-01</code></td><td><span class="cat-pill">FOMC</span></td><td><strong>FOMC holds federal funds target upper bound at 4.50% (Jan 2025)</strong><br><small class="dim">Rule: <code>DFEDTARU == 4.50%</code> · Horizon: 7d</small></td><td>2025-01-29<br><small class="dim">2025-H1</small></td><td>95.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">4.50% upper bound</small></td><td class="rates">0.0025</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">FOMC Statement &amp; Implementation Note (<code>DFEDTARU</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CPI" data-window="2025-H1"><td><code>CPI-2024-12</code></td><td><span class="cat-pill">CPI</span></td><td><strong>Core CPI YoY steps down to 3.20% or lower (Dec 2024 release)</strong><br><small class="dim">Rule: <code>CPILFESL_YOY &lt;= 3.20%</code> · Horizon: 7d</small></td><td>2025-01-15<br><small class="dim">2025-H1</small></td><td>55.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">3.20% YoY Core CPI</small></td><td class="rates">0.2025</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Consumer Price Index News Release (<code>CPILFESL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="LABOR" data-window="2025-H1"><td><code>LABOR-2024-12</code></td><td><span class="cat-pill">LABOR</span></td><td><strong>December 2024 unemployment rate holds at or below 4.2%</strong><br><small class="dim">Rule: <code>UNRATE &lt;= 4.2%</code> · Horizon: 7d</small></td><td>2025-01-10<br><small class="dim">2025-H1</small></td><td>75.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">4.1% U-3</small></td><td class="rates">0.0625</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Employment Situation Summary (<code>UNRATE</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CREDIT_G19" data-window="2025-H1"><td><code>G19-2025-01</code></td><td><span class="cat-pill">CREDIT_G19</span></td><td><strong>G.19 November 2024 revolving credit contracts month-over-month</strong><br><small class="dim">Rule: <code>REVOLSL_SAAR &lt; 0.0%</code> · Horizon: 7d</small></td><td>2025-01-08<br><small class="dim">2025-H1</small></td><td>25.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">-12.0% SAAR REVOLSL</small></td><td class="rates">0.5625</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">Federal Reserve G.19 Consumer Credit Release (<code>REVOLSL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="FOMC" data-window="2024-H2"><td><code>FOMC-2024-12</code></td><td><span class="cat-pill">FOMC</span></td><td><strong>FOMC cuts target range by 25 bps to 4.50% upper bound (Dec 2024)</strong><br><small class="dim">Rule: <code>DFEDTARU == 4.50%</code> · Horizon: 7d</small></td><td>2024-12-18<br><small class="dim">2024-H2</small></td><td>85.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">4.50% upper bound (-25 bps)</small></td><td class="rates">0.0225</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">FOMC Statement &amp; Implementation Note (<code>DFEDTARU</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CREDIT_G19" data-window="2024-H2"><td><code>G19-2024-11</code></td><td><span class="cat-pill">CREDIT_G19</span></td><td><strong>Commercial bank credit card delinquency rate exceeds 3.50% (2024-Q3)</strong><br><small class="dim">Rule: <code>DRCCLACBS &gt; 3.50%</code> · Horizon: 7d</small></td><td>2024-11-18<br><small class="dim">2024-H2</small></td><td>15.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">3.12% DRCCLACBS</small></td><td class="rates">0.0225</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">Federal Reserve Charge-Off and Delinquency Rates on Loans at Commercial Banks (<code>DRCCLACBS</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CPI" data-window="2024-H2"><td><code>CPI-2024-10</code></td><td><span class="cat-pill">CPI</span></td><td><strong>Core CPI MoM prints at 0.30% rounded (Oct 2024 release)</strong><br><small class="dim">Rule: <code>ROUND(CPILFESL_MOM, 1) == 0.3%</code> · Horizon: 7d</small></td><td>2024-11-13<br><small class="dim">2024-H2</small></td><td>75.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">0.28% MoM (0.3% rounded)</small></td><td class="rates">0.0625</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Consumer Price Index News Release (<code>CPILFESL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="FOMC" data-window="2024-H2"><td><code>FOMC-2024-11</code></td><td><span class="cat-pill">FOMC</span></td><td><strong>FOMC cuts target range by 25 bps to 4.75% upper bound (Nov 2024)</strong><br><small class="dim">Rule: <code>DFEDTARU == 4.75%</code> · Horizon: 7d</small></td><td>2024-11-07<br><small class="dim">2024-H2</small></td><td>92.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">4.75% upper bound (-25 bps)</small></td><td class="rates">0.0064</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">FOMC Statement &amp; Implementation Note (<code>DFEDTARU</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="LABOR" data-window="2024-H2"><td><code>LABOR-2024-10</code></td><td><span class="cat-pill">LABOR</span></td><td><strong>Hurricane/strike-affected October 2024 payrolls exceed 150k</strong><br><small class="dim">Rule: <code>PAYEMS_DIFF &gt; 150</code> · Horizon: 7d</small></td><td>2024-11-01<br><small class="dim">2024-H2</small></td><td>25.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">+12k initial NFP print</small></td><td class="rates">0.0625</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Employment Situation Summary (<code>PAYEMS</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="LABOR" data-window="2024-H2"><td><code>LABOR-2024-09</code></td><td><span class="cat-pill">LABOR</span></td><td><strong>Total nonfarm payrolls add &gt;= 200k in September 2024 release</strong><br><small class="dim">Rule: <code>PAYEMS_DIFF &gt;= 200</code> · Horizon: 7d</small></td><td>2024-10-04<br><small class="dim">2024-H2</small></td><td>35.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">+254k initial NFP print</small></td><td class="rates">0.4225</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Employment Situation Summary (<code>PAYEMS</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="FOMC" data-window="2024-H2"><td><code>FOMC-2024-09</code></td><td><span class="cat-pill">FOMC</span></td><td><strong>FOMC cuts target range by 50 bps to 5.00% upper bound (Sep 2024)</strong><br><small class="dim">Rule: <code>DFEDTARU &lt;= 5.00%</code> · Horizon: 7d</small></td><td>2024-09-18<br><small class="dim">2024-H2</small></td><td>55.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">5.00% upper bound (-50 bps)</small></td><td class="rates">0.2025</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">FOMC Statement &amp; Implementation Note (<code>DFEDTARU</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CPI" data-window="2024-H2"><td><code>CPI-2024-08</code></td><td><span class="cat-pill">CPI</span></td><td><strong>Core CPI YoY stays at or below 3.30% (Aug 2024 print)</strong><br><small class="dim">Rule: <code>CPILFESL_YOY &lt;= 3.30%</code> · Horizon: 7d</small></td><td>2024-09-11<br><small class="dim">2024-H2</small></td><td>85.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">3.27% YoY Core CPI</small></td><td class="rates">0.0225</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Consumer Price Index News Release (<code>CPILFESL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="LABOR" data-window="2024-H2"><td><code>LABOR-2024-08</code></td><td><span class="cat-pill">LABOR</span></td><td><strong>Unemployment rate edges down to 4.2% or lower (Aug 2024 Jobs)</strong><br><small class="dim">Rule: <code>UNRATE &lt;= 4.2%</code> · Horizon: 7d</small></td><td>2024-09-06<br><small class="dim">2024-H2</small></td><td>65.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">4.2% U-3</small></td><td class="rates">0.1225</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Employment Situation Summary (<code>UNRATE</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CREDIT_G19" data-window="2024-H2"><td><code>G19-2024-08</code></td><td><span class="cat-pill">CREDIT_G19</span></td><td><strong>Commercial bank credit card delinquency rate (30+ DPD) tops 3.10% (2024-Q2)</strong><br><small class="dim">Rule: <code>DRCCLACBS &gt; 3.10%</code> · Horizon: 7d</small></td><td>2024-08-19<br><small class="dim">2024-H2</small></td><td>55.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">3.17% DRCCLACBS</small></td><td class="rates">0.2025</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">Federal Reserve Charge-Off and Delinquency Rates on Loans at Commercial Banks (<code>DRCCLACBS</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="LABOR" data-window="2024-H2"><td><code>LABOR-2024-07</code></td><td><span class="cat-pill">LABOR</span></td><td><strong>Unemployment rate jumps to 4.3% or above (Jul 2024 Sahm trigger)</strong><br><small class="dim">Rule: <code>UNRATE &gt;= 4.3%</code> · Horizon: 7d</small></td><td>2024-08-02<br><small class="dim">2024-H2</small></td><td>15.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">4.3% U-3</small></td><td class="rates">0.7225</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Employment Situation Summary (<code>UNRATE</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="FOMC" data-window="2024-H2"><td><code>FOMC-2024-07</code></td><td><span class="cat-pill">FOMC</span></td><td><strong>FOMC initiates rate reduction at July 2024 meeting</strong><br><small class="dim">Rule: <code>DFEDTARU &lt;= 5.25%</code> · Horizon: 7d</small></td><td>2024-07-31<br><small class="dim">2024-H2</small></td><td>8.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">5.50% upper bound (hold)</small></td><td class="rates">0.0064</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">FOMC Statement &amp; Implementation Note (<code>DFEDTARU</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CPI" data-window="2024-H2"><td><code>CPI-2024-06</code></td><td><span class="cat-pill">CPI</span></td><td><strong>Core CPI MoM exceeds 0.30% in June 2024 release</strong><br><small class="dim">Rule: <code>CPILFESL_MOM &gt; 0.30%</code> · Horizon: 7d</small></td><td>2024-07-11<br><small class="dim">2024-H2</small></td><td>15.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">0.06% MoM Core CPI</small></td><td class="rates">0.0225</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Consumer Price Index News Release (<code>CPILFESL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CREDIT_G19" data-window="2024-H2"><td><code>G19-2024-07</code></td><td><span class="cat-pill">CREDIT_G19</span></td><td><strong>G.19 revolving credit SAAR growth exceeds 8.0% in May 2024 print</strong><br><small class="dim">Rule: <code>REVOLSL_SAAR &gt; 8.0%</code> · Horizon: 7d</small></td><td>2024-07-08<br><small class="dim">2024-H2</small></td><td>35.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">+6.3% SAAR REVOLSL</small></td><td class="rates">0.1225</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">Federal Reserve G.19 Consumer Credit Release (<code>REVOLSL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="LABOR" data-window="2024-H2"><td><code>LABOR-2024-06</code></td><td><span class="cat-pill">LABOR</span></td><td><strong>Civilian unemployment rate reaches 4.1% or higher (Jun 2024 Jobs)</strong><br><small class="dim">Rule: <code>UNRATE &gt;= 4.1%</code> · Horizon: 7d</small></td><td>2024-07-05<br><small class="dim">2024-H2</small></td><td>45.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">4.1% U-3</small></td><td class="rates">0.3025</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Employment Situation Summary (<code>UNRATE</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="FOMC" data-window="2024-H1"><td><code>FOMC-2024-06</code></td><td><span class="cat-pill">FOMC</span></td><td><strong>FOMC holds federal funds target upper bound at 5.50% (Jun 2024)</strong><br><small class="dim">Rule: <code>DFEDTARU == 5.50%</code> · Horizon: 7d</small></td><td>2024-06-12<br><small class="dim">2024-H1</small></td><td>95.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">5.50% upper bound</small></td><td class="rates">0.0025</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">FOMC Statement &amp; Implementation Note (<code>DFEDTARU</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CPI" data-window="2024-H1"><td><code>CPI-2024-05</code></td><td><span class="cat-pill">CPI</span></td><td><strong>Core CPI MoM cools to 0.20% or below (May 2024 print)</strong><br><small class="dim">Rule: <code>CPILFESL_MOM &lt;= 0.20%</code> · Horizon: 7d</small></td><td>2024-06-12<br><small class="dim">2024-H1</small></td><td>45.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">0.16% MoM Core CPI</small></td><td class="rates">0.3025</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Consumer Price Index News Release (<code>CPILFESL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CREDIT_G19" data-window="2024-H1"><td><code>G19-2024-05</code></td><td><span class="cat-pill">CREDIT_G19</span></td><td><strong>Commercial bank credit card net charge-off rate exceeds 4.25% (2024-Q1)</strong><br><small class="dim">Rule: <code>CORCCACBS &gt; 4.25%</code> · Horizon: 7d</small></td><td>2024-05-20<br><small class="dim">2024-H1</small></td><td>65.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">4.62% CORCCACBS</small></td><td class="rates">0.1225</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">Federal Reserve Charge-Off and Delinquency Rates on Loans at Commercial Banks (<code>CORCCACBS</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="LABOR" data-window="2024-H1"><td><code>LABOR-2024-04</code></td><td><span class="cat-pill">LABOR</span></td><td><strong>Civilian unemployment rate (U-3) stays below 4.0% (Apr 2024 Jobs)</strong><br><small class="dim">Rule: <code>UNRATE &lt; 4.0%</code> · Horizon: 7d</small></td><td>2024-05-03<br><small class="dim">2024-H1</small></td><td>85.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">3.9% U-3</small></td><td class="rates">0.0225</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Employment Situation Summary (<code>UNRATE</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="FOMC" data-window="2024-H1"><td><code>FOMC-2024-05</code></td><td><span class="cat-pill">FOMC</span></td><td><strong>FOMC cuts target range by 25 bps at May 2024 meeting</strong><br><small class="dim">Rule: <code>DFEDTARU &lt;= 5.25%</code> · Horizon: 7d</small></td><td>2024-05-01<br><small class="dim">2024-H1</small></td><td>5.0%</td><td><span class="outcome-no">NO (0)</span><br><small class="dim">5.50% upper bound (hold)</small></td><td class="rates">0.0025</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">FOMC Statement &amp; Implementation Note (<code>DFEDTARU</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CPI" data-window="2024-H1"><td><code>CPI-2024-03</code></td><td><span class="cat-pill">CPI</span></td><td><strong>Core CPI YoY prints above 3.70% for March 2024 release</strong><br><small class="dim">Rule: <code>CPILFESL_YOY &gt; 3.70%</code> · Horizon: 7d</small></td><td>2024-04-10<br><small class="dim">2024-H1</small></td><td>65.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">3.80% YoY Core CPI</small></td><td class="rates">0.1225</td><td>U.S. Bureau of Labor Statistics<br><small class="dim">BLS Consumer Price Index News Release (<code>CPILFESL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="FOMC" data-window="2024-H1"><td><code>FOMC-2024-03</code></td><td><span class="cat-pill">FOMC</span></td><td><strong>FOMC holds federal funds target upper bound at 5.50% (Mar 2024)</strong><br><small class="dim">Rule: <code>DFEDTARU == 5.50%</code> · Horizon: 7d</small></td><td>2024-03-20<br><small class="dim">2024-H1</small></td><td>95.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">5.50% upper bound</small></td><td class="rates">0.0025</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">FOMC Statement &amp; Implementation Note (<code>DFEDTARU</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr><tr class="event-row" data-family="CREDIT_G19" data-window="2024-H1"><td><code>G19-2024-03</code></td><td><span class="cat-pill">CREDIT_G19</span></td><td><strong>Fed G.19 revolving consumer credit exceeds $1,330B (Mar 2024 release)</strong><br><small class="dim">Rule: <code>REVOLSL &gt; 1330.0</code> · Horizon: 7d</small></td><td>2024-03-07<br><small class="dim">2024-H1</small></td><td>85.0%</td><td><span class="outcome-yes">YES (1)</span><br><small class="dim">$1,334.2B REVOLSL</small></td><td class="rates">0.0225</td><td>Board of Governors of the Federal Reserve System<br><small class="dim">Federal Reserve G.19 Consumer Credit Release (<code>REVOLSL</code>)</small></td><td><span class="prov-badge badge-fixture">fixture-proven</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="notices-section" class="panel" aria-labelledby="notices-heading">
+      <div class="sectionhead">
+        <div>
+          <h2 id="notices-heading">Publisher Attribution, FRED® API Terms &amp; Provenance Notices</h2>
+          <p class="hint">Required legal and methodological notices carried across code, fixtures, and static builds.</p>
+        </div>
+      </div>
+      <div class="notice-grid">
+        <article class="notice-card"><h3>FRED® API Attribution &amp; Non-Endorsement Notice</h3><p>This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. Series redistributed by FRED (such as Bureau of Labor Statistics CPI/Employment and Bureau of Economic Analysis Personal Income &amp; Outlays) are credited directly to their originating statistical agencies in accordance with FRED® API Terms of Use.</p><p class="notice-link"><a href="https://fred.stlouisfed.org/docs/api/terms_of_use.html" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/docs/api/terms_of_use.html ↗</a></p></article>
+<article class="notice-card"><h3>Third-Party Prediction Market Data Hygiene Policy</h3><p>In accordance with market-calibration-atlas R2-7 governance rules, no raw Kalshi parquet price files (downloads/forward-kalshi-*.parquet) or unlicensed third-party order-book dumps are stored or redistributed in this public repository. All benchmark probability records carry explicit evidence-tier tags (fixture-proven, seen on the data, or seen live) and resolve strictly against public federal statistical releases.</p><p class="notice-link"><a href="https://samueljwebber.github.io/market-calibration-atlas/" target="_blank" rel="noopener noreferrer">https://samueljwebber.github.io/market-calibration-atlas/ ↗</a></p></article>
+<article class="notice-card"><h3>Federal Reserve Board, BLS &amp; BEA Public Statistical Releases</h3><p>Realized macro outcomes trace to official U.S. government statistical publications: Federal Reserve Board FOMC Implementation Notes and G.19 Consumer Credit (12 C.F.R. public release), U.S. Bureau of Labor Statistics (CPI and Employment Situation), and U.S. Bureau of Economic Analysis (Personal Income and Outlays / PCE). Cross-checked against credit-card-data golden verification rules.</p><p class="notice-link"><a href="https://samueljwebber.github.io/credit-card-data/" target="_blank" rel="noopener noreferrer">https://samueljwebber.github.io/credit-card-data/ ↗</a></p></article>
+      </div>
+    </section>
+
+    <footer>
+      <span>Macro Market Calibration (v0.1.0) · Bridges <a href="https://samueljwebber.github.io/market-calibration-atlas/">Market Calibration Atlas</a> &amp; <a href="https://samueljwebber.github.io/credit-card-data/">US Credit Card Data</a></span>
+      <span>Code: MIT · Data: U.S. Federal Reserve Board, BLS, BEA (via FRED® API under Terms of Use)</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var driftSelect = document.getElementById("drift-family-filter");
+      if (driftSelect) {
+        driftSelect.addEventListener("change", function () {
+          var val = driftSelect.value;
+          var rows = document.querySelectorAll("#calibration-drift-table tbody tr");
+          rows.forEach(function (row) {
+            var fam = row.getAttribute("data-drift-family");
+            row.hidden = (val !== "ALL_ROWS" && fam !== val);
+          });
+        });
+      }
+
+      var famSelect = document.getElementById("event-family-filter");
+      var winSelect = document.getElementById("event-window-filter");
+      var statusEl = document.getElementById("event-count-status");
+      function filterEvents() {
+        if (!famSelect || !winSelect) return;
+        var fam = famSelect.value;
+        var win = winSelect.value;
+        var rows = document.querySelectorAll("#event-registry-table tbody tr.event-row");
+        var shown = 0;
+        rows.forEach(function (row) {
+          var rFam = row.getAttribute("data-family");
+          var rWin = row.getAttribute("data-window");
+          var match = (fam === "ALL" || rFam === fam) && (win === "ALL" || rWin === win);
+          row.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (statusEl) {
+          statusEl.textContent = "Showing " + shown + " of " + rows.length + " events";
+        }
+      }
+      if (famSelect) famSelect.addEventListener("change", filterEvents);
+      if (winSelect) winSelect.addEventListener("change", filterEvents);
+    })();
+  </script>
+</body>
+</html>
