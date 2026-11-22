@@ -989,7 +989,7 @@ def render_dashboard(report: CalibrationReport, output_path: Path = DEFAULT_OUTP
     <section id="registry-section" class="panel" aria-labelledby="registry-heading">
       <div class="sectionhead">
         <div>
-          <h2 id="registry-heading">Benchmark Macro Catalyst Event Registry ({report.n_events} Verified Releases)</h2>
+          <h2 id="registry-heading">Benchmark Macro Catalyst Event Registry ({report.n_events} Fixture-Proven Releases)</h2>
           <p class="hint">
             Every benchmark record lists its exact binary threshold rule, 7-day pre-release probability, official printed outcome, squared Brier contribution, and originating agency.
           </p>

@@ -123,3 +123,30 @@ def test_render_dashboard_generates_self_contained_svg_html(tmp_path: Path) -> N
     # Self-contained check: no external CDN script or stylesheet tags
     assert '<script src="http' not in html_text
     assert '<link rel="stylesheet" href="http' not in html_text
+    assert "52 Fixture-Proven Releases" in html_text
+
+
+def test_readme_benchmark_summary_matches_pipeline() -> None:
+    """README.md Benchmark Summary table figures must match run_pipeline() outputs exactly."""
+    repo_root = DEFAULT_FIXTURE_PATH.parents[2]
+    readme_text = (repo_root / "README.md").read_text(encoding="utf-8")
+    report = run_pipeline()
+
+    assert "52 Fixture-Proven Benchmark Events" in readme_text
+
+    for sc in report.catalyst_scorecards:
+        expected_fragment = (
+            f"| {sc.n_events} | {sc.brier:.4f} | {sc.reliability:.4f} | "
+            f"{sc.resolution:.4f} | {sc.uncertainty:.4f} | {sc.brier_skill_score:+.1%} | {sc.ece:.4f} |"
+        )
+        assert expected_fragment in readme_text, (
+            f"README.md missing exact row metrics for {sc.catalyst_family}: {expected_fragment}"
+        )
+
+    od = report.overall_decomposition
+    expected_rollup = (
+        f"| **{report.n_events}** | **{od.brier:.4f}** | **{od.reliability:.4f}** | "
+        f"**{od.resolution:.4f}** | **{od.uncertainty:.4f}** | **{od.brier_skill_score:+.1%}** | **{report.overall_ece:.4f}** |"
+    )
+    assert expected_rollup in readme_text, f"README.md missing exact portfolio rollup metrics: {expected_rollup}"
+

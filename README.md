@@ -36,14 +36,14 @@ python -m pip install -e ".[dev]"
 macro-cal --fixture data/fixtures/macro_events_benchmark.json --output docs/index.html
 ```
 
-## Benchmark Summary (v0.1 · 52 Verified Macro Catalyst Events)
+## Benchmark Summary (v0.1 · 52 Fixture-Proven Benchmark Events)
 
 | Catalyst Family | Originating Publisher | FRED Series | Events ($N$) | Brier ($\text{BS}$) | Reliability ($\text{REL}$) | Resolution ($\text{RES}$) | Uncertainty ($\text{UNC}$) | Skill ($\text{BSS}$) | ECE | Provenance |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| **FOMC Rate Decisions** | Board of Governors of the Federal Reserve System | `DFEDTARU`, `DFEDTARL`, `EFFR` | 13 | 0.0493 | 0.0144 | 0.2008 | 0.2355 | +79.1% | 0.0877 | `fixture-proven` |
-| **Core CPI Surprises** | U.S. Bureau of Labor Statistics (BLS) | `CPILFESL`, `CPIAUCSL` | 13 | 0.1455 | 0.0256 | 0.0920 | 0.2118 | +31.3% | 0.1408 | `fixture-proven` |
-| **Labor (U-3 / NFP)** | U.S. Bureau of Labor Statistics (BLS) | `UNRATE`, `PAYEMS` | 13 | 0.2132 | 0.0322 | 0.0545 | 0.2355 | +9.5% | 0.1592 | `fixture-proven` |
-| **Consumer Credit (G.19)** | Board of Governors of the Federal Reserve System | `REVOLSL`, `CORCCACBS`, `DRCCLACBS` | 13 | 0.1623 | 0.0218 | 0.0950 | 0.2355 | +31.1% | 0.1515 | `fixture-proven` |
+| **FOMC Rate Decisions** | Board of Governors of the Federal Reserve System | `DFEDTARU`, `DFEDTARL`, `EFFR` | 13 | 0.0646 | 0.0262 | 0.1982 | 0.2367 | +72.7% | 0.1469 | `fixture-proven` |
+| **Core CPI Surprises** | U.S. Bureau of Labor Statistics (BLS) | `CPILFESL`, `CPIAUCSL` | 13 | 0.1613 | 0.0843 | 0.1361 | 0.2130 | +24.3% | 0.2600 | `fixture-proven` |
+| **Labor (U-3 / NFP)** | U.S. Bureau of Labor Statistics (BLS) | `UNRATE`, `PAYEMS` | 13 | 0.2074 | 0.0215 | 0.0508 | 0.2367 | +12.4% | 0.1092 | `fixture-proven` |
+| **Consumer Credit (G.19)** | Board of Governors of the Federal Reserve System | `REVOLSL`, `CORCCACBS`, `DRCCLACBS` | 13 | 0.1369 | 0.0472 | 0.1469 | 0.2367 | +42.1% | 0.1931 | `fixture-proven` |
 | **Portfolio Rollup (ALL)** | Federal Reserve Board & U.S. BLS | All 4 families | **52** | **0.1426** | **0.0165** | **0.1058** | **0.2319** | **+38.5%** | **0.1169** | `fixture-proven` |
 
 ## Notices
