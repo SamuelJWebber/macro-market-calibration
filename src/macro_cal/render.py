@@ -17,12 +17,23 @@ import html
 from pathlib import Path
 from typing import Sequence
 
-from macro_cal.metrics import ReliabilityBin
+from macro_cal import __version__
+from macro_cal.metrics import PairedHorizonComparison, ReliabilityBin
 from macro_cal.pipeline import (
-     DEFAULT_OUTPUT_HTML,
+    CATALYST_METADATA,
+    DEFAULT_OUTPUT_HTML,
     CalibrationReport,
     CatalystScorecard,
 )
+
+HORIZON_FAMILY_STYLES: dict[str, tuple[str, str, str]] = {
+    # family -> (short_label, color, stroke_dasharray)
+    "FOMC": ("FOMC", "#265dba", ""),
+    "CPI": ("Core CPI", "#d97706", "5,3"),
+    "LABOR": ("Labor", "#9b2c2c", "2,3"),
+    "CREDIT_G19": ("Fed G.19", "#076f62", "7,3"),
+    "ALL": ("Portfolio (ALL)", "#162946", ""),
+}
 
 
 def _esc(val: object) -> str:
@@ -248,6 +259,349 @@ def render_decomposition_svg(scorecards: Sequence[CatalystScorecard]) -> str:
     return "\n".join(lines)
 
 
+def render_horizon_decay_svg(comparisons: Sequence[PairedHorizonComparison]) -> str:
+    """Render an inline SVG horizon-decay curve comparing 30d -> 7d -> 1d Brier Scores."""
+    width = 580
+    height = 390
+    pad_l = 58
+    pad_r = 148
+    pad_t = 34
+    pad_b = 70
+    plot_w = width - pad_l - pad_r
+    plot_h = height - pad_t - pad_b
+
+    all_briers = [
+        h.brier for comp in comparisons for h in comp.horizons
+    ]
+    raw_max = max(all_briers) if all_briers else 0.25
+    max_y = max(0.25, ((int(raw_max * 100) // 5) + 1) * 0.05)
+
+    xs = [pad_l + plot_w * 0.08, pad_l + plot_w * 0.50, pad_l + plot_w * 0.92]
+    horizon_labels = [("30d", "T−30d (1 Month)"), ("7d", "T−7d (1 Week)"), ("1d", "T−1d (Pre-Release)")]
+
+    def y_px(val: float) -> float:
+        return pad_t + (1.0 - max(0.0, min(1.0, val / max_y))) * plot_h
+
+    lines: list[str] = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="Multi-Horizon Brier Score Decay Curve (30d vs 7d vs 1d)" class="cal-svg horizon-decay-svg">',
+        "  <title>Multi-Horizon Brier Score Decay Curve (30d vs 7d vs 1d)</title>",
+        "  <desc>Paired Brier score decay from 30 days to 7 days to 1 day before release across FOMC, Core CPI, Labor, Fed G.19 Consumer Credit, and the Portfolio Rollup.</desc>",
+        f'  <rect x="{pad_l}" y="{pad_t}" width="{plot_w}" height="{plot_h}" fill="#fbfcfe" stroke="#dce3e8" stroke-width="1"/>',
+    ]
+
+    # Horizontal gridlines
+    n_steps = int(round(max_y / 0.05))
+    for i in range(n_steps + 1):
+        val = i * 0.05
+        yp = y_px(val)
+        lines.append(
+            f'  <line x1="{pad_l}" y1="{yp:.1f}" x2="{pad_l + plot_w}" y2="{yp:.1f}" stroke="#e9eef3" stroke-width="1"/>'
+        )
+        lines.append(
+            f'  <text x="{pad_l - 8}" y="{yp + 4:.1f}" text-anchor="end" class="svg-tick">{val:.2f}</text>'
+        )
+
+    # Vertical horizon guides
+    for x_pos, (_, h_lbl) in zip(xs, horizon_labels):
+        lines.append(
+            f'  <line x1="{x_pos:.1f}" y1="{pad_t}" x2="{x_pos:.1f}" y2="{pad_t + plot_h}" stroke="#e4e9ef" stroke-width="1" stroke-dasharray="3,3"/>'
+        )
+        lines.append(
+            f'  <text x="{x_pos:.1f}" y="{pad_t + plot_h + 18}" text-anchor="middle" class="svg-tick">{_esc(h_lbl)}</text>'
+        )
+
+    # Draw family curves and collect right-edge labels for collision-free placement
+    right_labels: list[tuple[float, str, str, bool]] = []
+    for comp in comparisons:
+        short_lbl, color, dash = HORIZON_FAMILY_STYLES.get(
+            comp.catalyst_family, (comp.catalyst_family, "#265dba", "")
+        )
+        is_all = comp.catalyst_family == "ALL"
+        stroke_w = "3.2" if is_all else "2.2"
+        dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
+        pts = [
+            (xs[0], y_px(comp.brier_30d), "30d", comp.brier_30d, comp.bss_30d),
+            (xs[1], y_px(comp.brier_7d), "7d", comp.brier_7d, comp.bss_7d),
+            (xs[2], y_px(comp.brier_1d), "1d", comp.brier_1d, comp.bss_1d),
+        ]
+        pt_str = " ".join(f"{px:.1f},{py:.1f}" for px, py, _, _, _ in pts)
+        lines.append(
+            f'  <polyline points="{pt_str}" fill="none" stroke="{color}" stroke-width="{stroke_w}"{dash_attr} class="horizon-line" data-family="{_esc(comp.catalyst_family)}"/>'
+        )
+        for px, py, h_tag, bs_val, bss_val in pts:
+            r = 5.0 if is_all else 4.0
+            lines.append(
+                f'  <circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}" fill="{color}" stroke="#ffffff" stroke-width="1.5" '
+                f'class="horizon-point" data-family="{_esc(comp.catalyst_family)}" data-horizon="{h_tag}">'
+                f'<title>{_esc(short_lbl)} ({h_tag}): BS={bs_val:.4f}, BSS={bss_val:+.1%}, n={comp.n_events}</title></circle>'
+            )
+        right_labels.append(
+            (pts[-1][1], f"{short_lbl} {comp.brier_1d:.3f} ({comp.bss_gain_30d_to_1d:+.0%})", color, is_all)
+        )
+
+    # Spread right-hand labels to prevent vertical overlap
+    right_labels.sort(key=lambda item: item[0])
+    placed: list[tuple[float, str, str, bool]] = []
+    min_gap = 15.0
+    for y_val, txt, color, is_all in right_labels:
+        if placed and y_val - placed[-1][0] < min_gap:
+            y_val = placed[-1][0] + min_gap
+        y_val = min(y_val, pad_t + plot_h + 2.0)
+        placed.append((y_val, txt, color, is_all))
+
+    for y_val, txt, color, is_all in placed:
+        weight = "700" if is_all else "600"
+        lines.append(
+            f'  <text x="{xs[-1] + 10:.1f}" y="{y_val + 4:.1f}" class="svg-sample-tag" '
+            f'style="fill:{color};font-weight:{weight}">{_esc(txt)}</text>'
+        )
+
+    lines.append(
+        f'  <text x="{pad_l + plot_w / 2:.1f}" y="{height - 32}" text-anchor="middle" class="svg-axis-title">'
+        "Pre-Release Forecast Horizon (Lower Brier Score ↓ = More Accurate Probability)</text>"
+    )
+    lines.append(
+        f'  <text x="16" y="{pad_t + plot_h / 2:.1f}" text-anchor="middle" '
+        f'transform="rotate(-90 16 {pad_t + plot_h / 2:.1f})" class="svg-axis-title">Brier Score (BS ↓)</text>'
+    )
+    lines.append(
+        f'  <text x="{pad_l}" y="{height - 10}" class="svg-legend-note">'
+        "Right labels show T−1d Brier Score and paired skill gain (BSS_1d − BSS_30d) on identical release outcomes."
+        "</text>"
+    )
+    lines.append("</svg>")
+    return "\n".join(lines)
+
+
+def render_horizon_skill_svg(comparisons: Sequence[PairedHorizonComparison]) -> str:
+    """Render an inline SVG comparing 30d, 7d, and 1d Brier Skill Score (BSS) & paired skill gain."""
+    width = 560
+    height = 390
+    pad_l = 128
+    pad_r = 78
+    pad_t = 34
+    pad_b = 70
+    plot_w = width - pad_l - pad_r
+    plot_h = height - pad_t - pad_b
+
+    all_bss = [h.brier_skill_score for c in comparisons for h in c.horizons]
+    min_x = min(-0.10, min(all_bss) - 0.05) if all_bss else -0.10
+    max_x = max(0.95, max(all_bss) + 0.08) if all_bss else 1.0
+    span_x = (max_x - min_x) or 1.0
+
+    def x_px(val: float) -> float:
+        return pad_l + ((val - min_x) / span_x) * plot_w
+
+    zero_x = x_px(0.0)
+    lines: list[str] = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="Paired Brier Skill Score Improvement across 30d, 7d, and 1d Horizons" class="cal-svg horizon-skill-svg">',
+        "  <title>Paired Brier Skill Score (BSS) across 30d, 7d, and 1d Horizons</title>",
+        "  <desc>Horizontal grouped bars comparing Brier Skill Score at 30 days, 7 days, and 1 day pre-release, with paired skill improvement BSS_1d minus BSS_30d.</desc>",
+        f'  <rect x="{pad_l}" y="{pad_t}" width="{plot_w}" height="{plot_h}" fill="#fbfcfe" stroke="#dce3e8" stroke-width="1"/>',
+    ]
+
+    for pct_tick in (-10, 0, 20, 40, 60, 80, 100):
+        v = pct_tick / 100.0
+        if v < min_x - 1e-6 or v > max_x + 1e-6:
+            continue
+        xp = x_px(v)
+        stroke = "#6b7d93" if pct_tick == 0 else "#e9eef3"
+        sw = "1.4" if pct_tick == 0 else "1"
+        lines.append(f'  <line x1="{xp:.1f}" y1="{pad_t}" x2="{xp:.1f}" y2="{pad_t + plot_h}" stroke="{stroke}" stroke-width="{sw}"/>')
+        tick_lbl = "0%" if pct_tick == 0 else f"{pct_tick:+d}%"
+        lines.append(f'  <text x="{xp:.1f}" y="{pad_t + plot_h + 18}" text-anchor="middle" class="svg-tick">{tick_lbl}</text>')
+
+    n_rows = max(1, len(comparisons))
+    band_h = plot_h / n_rows
+    bar_h = 11.5
+    h_series = [
+        ("bss_30d", "30d BSS", "#9fb3c8"),
+        ("bss_7d", "7d BSS", "#265dba"),
+        ("bss_1d", "1d BSS", "#076f62"),
+    ]
+
+    for idx, comp in enumerate(comparisons):
+        top_y = pad_t + idx * band_h
+        center_y = top_y + band_h / 2.0
+        short_lbl = HORIZON_FAMILY_STYLES.get(comp.catalyst_family, (comp.catalyst_family, "", ""))[0]
+        lines.append(
+            f'  <text x="{pad_l - 10}" y="{center_y - 3:.1f}" text-anchor="end" class="svg-cat-label">{_esc(short_lbl)}</text>'
+        )
+        lines.append(
+            f'  <text x="{pad_l - 10}" y="{center_y + 11:.1f}" text-anchor="end" class="svg-tick">ΔBSS {comp.bss_gain_30d_to_1d:+.1%}</text>'
+        )
+        if idx > 0:
+            lines.append(
+                f'  <line x1="{pad_l}" y1="{top_y:.1f}" x2="{pad_l + plot_w}" y2="{top_y:.1f}" stroke="#e4e9ef" stroke-width="1"/>'
+            )
+
+        start_y = top_y + (band_h - 3 * bar_h - 6.0) / 2.0
+        for s_idx, (field_name, h_lbl, color) in enumerate(h_series):
+            val = float(getattr(comp, field_name))
+            y_bar = start_y + s_idx * (bar_h + 3.0)
+            x_val = x_px(val)
+            bx = min(zero_x, x_val)
+            bw = max(2.0, abs(x_val - zero_x))
+            lines.append(
+                f'  <rect x="{bx:.1f}" y="{y_bar:.1f}" width="{bw:.1f}" height="{bar_h:.1f}" fill="{color}" rx="2">'
+                f'<title>{_esc(short_lbl)} — {h_lbl}: {val:+.1%}</title></rect>'
+            )
+            if s_idx == 2:
+                lines.append(
+                    f'  <text x="{max(zero_x, x_val) + 6:.1f}" y="{y_bar + 9.5:.1f}" class="svg-sample-tag">{val:+.1%}</text>'
+                )
+
+    leg_x = pad_l
+    for _, h_lbl, color in h_series:
+        lines.append(f'  <rect x="{leg_x}" y="{height - 22}" width="10" height="10" fill="{color}" rx="2"/>')
+        lines.append(f'  <text x="{leg_x + 14}" y="{height - 13}" class="svg-legend-note">{_esc(h_lbl)}</text>')
+        leg_x += 92
+
+    lines.append(
+        f'  <text x="{pad_l + plot_w / 2:.1f}" y="{height - 34}" text-anchor="middle" class="svg-axis-title">'
+        "Brier Skill Score BSS = (RES − REL) / UNC (Higher ↑ = Greater Skill Over Base Rate)</text>"
+    )
+    lines.append("</svg>")
+    return "\n".join(lines)
+
+
+def _render_horizon_section(report: CalibrationReport) -> str:
+    """Render the dedicated Multi-Horizon Paired Brier & Murphy Comparison section."""
+    if not report.horizon_comparisons:
+        return ""
+
+    decay_svg = render_horizon_decay_svg(report.horizon_comparisons)
+    skill_svg = render_horizon_skill_svg(report.horizon_comparisons)
+
+    rows_html: list[str] = []
+    for comp in report.horizon_comparisons:
+        is_all = comp.catalyst_family == "ALL"
+        meta = CATALYST_METADATA.get(comp.catalyst_family)
+        label = "All Macro Catalysts (Portfolio Rollup)" if is_all else (meta["display_name"] if meta else comp.catalyst_family)
+        row_cls = ' class="total-row"' if is_all else ""
+        t_txt = f"t={comp.paired_t_stat_1d_vs_30d:+.2f}" if comp.paired_t_stat_1d_vs_30d is not None else "n/a"
+        rows_html.append(
+            f'<tr{row_cls} data-horizon-family="{_esc(comp.catalyst_family)}">'
+            f"<td><strong>{_esc(label)}</strong><br><small class=\"dim\">{_esc(comp.catalyst_family)}</small></td>"
+            f"<td>{comp.n_events}</td>"
+            f"<td>{comp.brier_30d:.4f}<br><small class=\"dim\">BSS {comp.bss_30d:+.1%}</small></td>"
+            f"<td>{comp.brier_7d:.4f}<br><small class=\"dim\">BSS {comp.bss_7d:+.1%}</small></td>"
+            f"<td class=\"rates\">{comp.brier_1d:.4f}<br><small class=\"dim\">BSS {comp.bss_1d:+.1%}</small></td>"
+            f"<td class=\"diff\">{-comp.brier_reduction_30d_to_1d:+.4f}</td>"
+            f"<td class=\"rates\" style=\"color:#076f62\">{comp.bss_gain_30d_to_1d:+.1%}</td>"
+            f"<td>{comp.rel_change_30d_to_1d:+.4f} / {comp.res_change_30d_to_1d:+.4f}</td>"
+            f"<td>{comp.paired_win_rate_1d_vs_30d:.0%} ({comp.paired_improved_count}/{comp.n_events})<br><small class=\"dim\">{t_txt}</small></td>"
+            f"<td>{_badge_html(report.default_evidence_tier)}</td>"
+            f"</tr>"
+        )
+
+    # Portfolio Murphy decomposition by horizon (proves constant UNC across paired events)
+    all_comp = next((c for c in report.horizon_comparisons if c.catalyst_family == "ALL"), None)
+    murphy_h_rows: list[str] = []
+    if all_comp is not None:
+        for hc in all_comp.horizons:
+            murphy_h_rows.append(
+                f"<tr>"
+                f"<td><strong>T−{hc.horizon_days}d ({_esc(hc.horizon_label)})</strong></td>"
+                f"<td>{hc.n_events}</td>"
+                f"<td class=\"rates\">{hc.brier:.4f}</td>"
+                f"<td>{hc.reliability:.4f}</td>"
+                f"<td>{hc.resolution:.4f}</td>"
+                f"<td>{hc.uncertainty:.4f}</td>"
+                f"<td><strong>{hc.brier_skill_score:+.1%}</strong></td>"
+                f"<td>{hc.log_loss:.4f}</td>"
+                f"<td>{hc.ece:.4f}</td>"
+                f"</tr>"
+            )
+
+    unc_heading = (
+        f" (Constant UNC = {all_comp.horizons[0].uncertainty:.4f})"
+        if (all_comp is not None and all_comp.horizons)
+        else ""
+    )
+
+    return f"""
+    <section id="horizon-section" aria-labelledby="horizon-heading">
+      <div class="charts">
+        <div class="panel">
+          <div class="sectionhead">
+            <h2 id="horizon-heading">Multi-Horizon Brier Decay (30d → 7d → 1d)</h2>
+            {_badge_html(report.default_evidence_tier)}
+          </div>
+          <p class="hint">
+            Paired pre-release Brier score decay across identical official release outcomes as macro information arrives from T−30d to T−1d.
+          </p>
+          {decay_svg}
+        </div>
+        <div class="panel">
+          <div class="sectionhead">
+            <h2>Paired Skill Improvement (BSS_1d − BSS_30d)</h2>
+            {_badge_html(report.default_evidence_tier)}
+          </div>
+          <p class="hint">
+            Because paired horizons share identical climatological uncertainty (UNC), skill gain equals <code>(BS_30d − BS_1d) / UNC</code>.
+          </p>
+          {skill_svg}
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="sectionhead">
+          <div>
+            <h2>Paired Multi-Horizon Brier &amp; Murphy Decomposition Comparison</h2>
+            <p class="hint">
+              Exact paired 30d vs. 7d vs. 1d forecasts across all {report.n_events} benchmark events: Brier reduction, paired skill gain (<code>BSS_1d − BSS_30d</code>), Murphy <code>ΔREL / ΔRES</code>, and event-level 1d win rate with paired Student-t statistic.
+            </p>
+          </div>
+          {_badge_html(report.default_evidence_tier)}
+        </div>
+        <div class="scroll">
+          <table id="horizon-comparison-table">
+            <thead>
+              <tr>
+                <th>Catalyst Family</th>
+                <th>Events (N)</th>
+                <th>30d BS / BSS</th>
+                <th>7d BS / BSS</th>
+                <th>1d BS / BSS</th>
+                <th>Δ Brier (1d − 30d)</th>
+                <th>Skill Gain (BSS_1d − BSS_30d)</th>
+                <th>ΔREL / ΔRES (30d→1d)</th>
+                <th>1d Win Rate (Paired t)</th>
+                <th>Provenance</th>
+              </tr>
+            </thead>
+            <tbody>
+              {"".join(rows_html)}
+            </tbody>
+          </table>
+        </div>
+        <h3 style="margin-top:16px">Portfolio Murphy Decomposition by Pre-Release Horizon{unc_heading}</h3>
+        <div class="scroll">
+          <table id="horizon-murphy-table">
+            <thead>
+              <tr>
+                <th>Horizon</th>
+                <th>Events (N)</th>
+                <th>Brier (BS ↓)</th>
+                <th>Reliability (REL ↓)</th>
+                <th>Resolution (RES ↑)</th>
+                <th>Uncertainty (UNC)</th>
+                <th>Skill (BSS ↑)</th>
+                <th>Log-Loss ↓</th>
+                <th>10-Bin ECE ↓</th>
+              </tr>
+            </thead>
+            <tbody>
+              {"".join(murphy_h_rows)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+"""
+
+
 def render_dashboard(report: CalibrationReport, output_path: Path = DEFAULT_OUTPUT_HTML) -> Path:
     """Render the complete self-contained HTML dashboard to `docs/index.html`."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -256,6 +610,7 @@ def render_dashboard(report: CalibrationReport, output_path: Path = DEFAULT_OUTP
 
     rel_svg = render_reliability_svg(report.reliability_bins)
     decomp_svg = render_decomposition_svg(report.catalyst_scorecards)
+    horizon_section_html = _render_horizon_section(report)
 
     # Catalyst scorecard rows
     scorecard_rows_html: list[str] = []
@@ -363,13 +718,19 @@ def render_dashboard(report: CalibrationReport, output_path: Path = DEFAULT_OUTP
             if ev.realized_outcome == 1
             else '<span class="outcome-no">NO (0)</span>'
         )
+        horizon_sub = ""
+        if ev.horizon_forecasts is not None:
+            horizon_sub = (
+                f'<br><small class="dim">30d {ev.horizon_forecasts["30d"]:.0%} → '
+                f'7d {ev.horizon_forecasts["7d"]:.0%} → 1d {ev.horizon_forecasts["1d"]:.0%}</small>'
+            )
         event_rows_html.append(
             f"<tr class=\"event-row\" data-family=\"{_esc(ev.catalyst_family)}\" data-window=\"{_esc(ev.window_label)}\">"
             f"<td><code>{_esc(ev.event_id)}</code></td>"
             f"<td><span class=\"cat-pill\">{_esc(ev.catalyst_family)}</span></td>"
             f"<td><strong>{_esc(ev.title)}</strong><br><small class=\"dim\">Rule: <code>{_esc(ev.threshold_rule)}</code> · Horizon: {ev.horizon_days}d</small></td>"
             f"<td>{_esc(ev.release_date)}<br><small class=\"dim\">{_esc(ev.window_label)}</small></td>"
-            f"<td>{ev.forecast_prob:.1%}</td>"
+            f"<td>{ev.forecast_prob:.1%}{horizon_sub}</td>"
             f"<td>{outcome_badge}<br><small class=\"dim\">{_esc(ev.realized_value)}</small></td>"
             f"<td class=\"rates\">{ev.brier_contribution:.4f}</td>"
             f"<td>{_esc(ev.publisher)}<br><small class=\"dim\">{_esc(ev.source_release)} (<code>{_esc(ev.fred_series_id)}</code>)</small></td>"
@@ -760,6 +1121,7 @@ def render_dashboard(report: CalibrationReport, output_path: Path = DEFAULT_OUTP
       </a>
       <nav class="page-nav" aria-label="Page sections">
         <a href="#reliability-section">Reliability &amp; Murphy Decomposition</a>
+        <a href="#horizon-section">Multi-Horizon Decay</a>
         <a href="#scorecard-section">Catalyst Scorecards</a>
         <a href="#drift-section">Calibration Drift</a>
         <a href="#calendar-section">Upcoming Macro Calendar</a>
@@ -846,6 +1208,8 @@ def render_dashboard(report: CalibrationReport, output_path: Path = DEFAULT_OUTP
         {decomp_svg}
       </div>
     </section>
+
+    {horizon_section_html}
 
     <section id="scorecard-section" class="panel" aria-labelledby="scorecard-heading">
       <div class="sectionhead">
@@ -1053,7 +1417,7 @@ def render_dashboard(report: CalibrationReport, output_path: Path = DEFAULT_OUTP
     </section>
 
     <footer>
-      <span>Macro Market Calibration (v0.1.0) · Bridges <a href="https://samueljwebber.github.io/market-calibration-atlas/">Market Calibration Atlas</a> &amp; <a href="https://samueljwebber.github.io/credit-card-data/">US Credit Card Data</a></span>
+      <span>Macro Market Calibration (v{_esc(__version__)}) · Bridges <a href="https://samueljwebber.github.io/market-calibration-atlas/">Market Calibration Atlas</a> &amp; <a href="https://samueljwebber.github.io/credit-card-data/">US Credit Card Data</a></span>
       <span>Code: MIT · Data: U.S. Federal Reserve Board, BLS, BEA (via FRED® API under Terms of Use)</span>
     </footer>
   </main>
@@ -1099,5 +1463,6 @@ def render_dashboard(report: CalibrationReport, output_path: Path = DEFAULT_OUTP
 </body>
 </html>
 """
-    output_path.write_text(page_html, encoding="utf-8")
+    with output_path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(page_html)
     return output_path

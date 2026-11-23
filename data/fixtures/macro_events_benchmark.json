@@ -1,5 +1,5 @@
 {
-  "dataset_name": "US Macro Catalyst Calibration Benchmark (v0.1)",
+  "dataset_name": "US Macro Catalyst Calibration Benchmark (v0.2)",
   "as_of_date": "2026-11-22",
   "default_evidence_tier": "fixture-proven",
   "redistribution_notice": "No raw Kalshi parquet files (downloads/forward-kalshi-*.parquet) or unlicensed third-party order-book dumps are stored or redistributed. All benchmark probability records carry explicit evidence-tier tags and resolve against public federal statistical releases.",
@@ -19,7 +19,12 @@
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "FOMC Statement & Implementation Note",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.82,
+        "7d": 0.95,
+        "1d": 0.98
+      }
     },
     {
       "event_id": "FOMC-2024-05",
@@ -35,7 +40,12 @@
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "FOMC Statement & Implementation Note",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.22,
+        "7d": 0.05,
+        "1d": 0.02
+      }
     },
     {
       "event_id": "FOMC-2024-06",
@@ -51,7 +61,12 @@
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "FOMC Statement & Implementation Note",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.78,
+        "7d": 0.95,
+        "1d": 0.98
+      }
     },
     {
       "event_id": "FOMC-2024-07",
@@ -67,7 +82,12 @@
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "FOMC Statement & Implementation Note",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.24,
+        "7d": 0.08,
+        "1d": 0.04
+      }
     },
     {
       "event_id": "FOMC-2024-09",
@@ -83,7 +103,12 @@
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "FOMC Statement & Implementation Note",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.3,
+        "7d": 0.55,
+        "1d": 0.72
+      }
     },
     {
       "event_id": "FOMC-2024-11",
@@ -99,7 +124,12 @@
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "FOMC Statement & Implementation Note",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.74,
+        "7d": 0.92,
+        "1d": 0.97
+      }
     },
     {
       "event_id": "FOMC-2024-12",
@@ -115,7 +145,12 @@
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "FOMC Statement & Implementation Note",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.68,
+        "7d": 0.85,
+        "1d": 0.94
+      }
     },
     {
       "event_id": "FOMC-2025-01",
@@ -131,7 +166,12 @@
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "FOMC Statement & Implementation Note",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.8,
+        "7d": 0.95,
+        "1d": 0.98
+      }
     },
     {
       "event_id": "FOMC-2025-03",
@@ -147,7 +187,12 @@
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "FOMC Statement & Implementation Note",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.34,
+        "7d": 0.15,
+        "1d": 0.06
+      }
     },
     {
       "event_id": "FOMC-2025-06",
@@ -163,7 +208,12 @@
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "FOMC Statement & Implementation Note",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.42,
+        "7d": 0.25,
+        "1d": 0.12
+      }
     },
     {
       "event_id": "FOMC-2025-09",
@@ -179,7 +229,12 @@
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "FOMC Statement & Implementation Note",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.65,
+        "7d": 0.85,
+        "1d": 0.93
+      }
     },
     {
       "event_id": "FOMC-2026-03",
@@ -195,7 +250,12 @@
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "FOMC Statement & Implementation Note",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.58,
+        "7d": 0.75,
+        "1d": 0.86
+      }
     },
     {
       "event_id": "FOMC-2026-09",
@@ -211,7 +271,12 @@
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "FOMC Statement & Implementation Note",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.55,
+        "7d": 0.65,
+        "1d": 0.58
+      }
     },
     {
       "event_id": "CPI-2024-03",
@@ -227,7 +292,12 @@
       "fred_series_id": "CPILFESL",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Consumer Price Index News Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.54,
+        "7d": 0.65,
+        "1d": 0.74
+      }
     },
     {
       "event_id": "CPI-2024-05",
@@ -243,7 +313,12 @@
       "fred_series_id": "CPILFESL",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Consumer Price Index News Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.38,
+        "7d": 0.45,
+        "1d": 0.52
+      }
     },
     {
       "event_id": "CPI-2024-06",
@@ -259,7 +334,12 @@
       "fred_series_id": "CPILFESL",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Consumer Price Index News Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.3,
+        "7d": 0.15,
+        "1d": 0.1
+      }
     },
     {
       "event_id": "CPI-2024-08",
@@ -275,7 +355,12 @@
       "fred_series_id": "CPILFESL",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Consumer Price Index News Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.68,
+        "7d": 0.85,
+        "1d": 0.9
+      }
     },
     {
       "event_id": "CPI-2024-10",
@@ -291,7 +376,12 @@
       "fred_series_id": "CPILFESL",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Consumer Price Index News Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.62,
+        "7d": 0.75,
+        "1d": 0.82
+      }
     },
     {
       "event_id": "CPI-2024-12",
@@ -307,7 +397,12 @@
       "fred_series_id": "CPILFESL",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Consumer Price Index News Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.46,
+        "7d": 0.55,
+        "1d": 0.64
+      }
     },
     {
       "event_id": "CPI-2025-01",
@@ -323,7 +418,12 @@
       "fred_series_id": "CPILFESL",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Consumer Price Index News Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.44,
+        "7d": 0.35,
+        "1d": 0.3
+      }
     },
     {
       "event_id": "CPI-2025-03",
@@ -339,7 +439,12 @@
       "fred_series_id": "CPILFESL",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Consumer Price Index News Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.3,
+        "7d": 0.35,
+        "1d": 0.46
+      }
     },
     {
       "event_id": "CPI-2025-06",
@@ -355,7 +460,12 @@
       "fred_series_id": "CPILFESL",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Consumer Price Index News Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.36,
+        "7d": 0.25,
+        "1d": 0.2
+      }
     },
     {
       "event_id": "CPI-2025-09",
@@ -371,7 +481,12 @@
       "fred_series_id": "CPILFESL",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Consumer Price Index News Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.58,
+        "7d": 0.75,
+        "1d": 0.82
+      }
     },
     {
       "event_id": "CPI-2026-01",
@@ -387,7 +502,12 @@
       "fred_series_id": "CPIAUCSL",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Consumer Price Index News Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.22,
+        "7d": 0.08,
+        "1d": 0.05
+      }
     },
     {
       "event_id": "CPI-2026-05",
@@ -403,7 +523,12 @@
       "fred_series_id": "CPILFESL",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Consumer Price Index News Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.52,
+        "7d": 0.65,
+        "1d": 0.74
+      }
     },
     {
       "event_id": "CPI-2026-09",
@@ -419,7 +544,12 @@
       "fred_series_id": "CPILFESL",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Consumer Price Index News Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.35,
+        "7d": 0.25,
+        "1d": 0.22
+      }
     },
     {
       "event_id": "LABOR-2024-04",
@@ -435,7 +565,12 @@
       "fred_series_id": "UNRATE",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Employment Situation Summary",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.72,
+        "7d": 0.85,
+        "1d": 0.9
+      }
     },
     {
       "event_id": "LABOR-2024-06",
@@ -451,7 +586,12 @@
       "fred_series_id": "UNRATE",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Employment Situation Summary",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.4,
+        "7d": 0.45,
+        "1d": 0.52
+      }
     },
     {
       "event_id": "LABOR-2024-07",
@@ -467,7 +607,12 @@
       "fred_series_id": "UNRATE",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Employment Situation Summary",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.22,
+        "7d": 0.15,
+        "1d": 0.2
+      }
     },
     {
       "event_id": "LABOR-2024-08",
@@ -483,7 +628,12 @@
       "fred_series_id": "UNRATE",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Employment Situation Summary",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.55,
+        "7d": 0.65,
+        "1d": 0.72
+      }
     },
     {
       "event_id": "LABOR-2024-09",
@@ -499,7 +649,12 @@
       "fred_series_id": "PAYEMS",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Employment Situation Summary",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.32,
+        "7d": 0.35,
+        "1d": 0.42
+      }
     },
     {
       "event_id": "LABOR-2024-10",
@@ -515,7 +670,12 @@
       "fred_series_id": "PAYEMS",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Employment Situation Summary",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.36,
+        "7d": 0.25,
+        "1d": 0.18
+      }
     },
     {
       "event_id": "LABOR-2024-12",
@@ -531,7 +691,12 @@
       "fred_series_id": "UNRATE",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Employment Situation Summary",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.64,
+        "7d": 0.75,
+        "1d": 0.82
+      }
     },
     {
       "event_id": "LABOR-2025-02",
@@ -547,7 +712,12 @@
       "fred_series_id": "UNRATE",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Employment Situation Summary",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.58,
+        "7d": 0.55,
+        "1d": 0.46
+      }
     },
     {
       "event_id": "LABOR-2025-05",
@@ -563,7 +733,12 @@
       "fred_series_id": "PAYEMS",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Employment Situation Summary",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.72,
+        "7d": 0.85,
+        "1d": 0.88
+      }
     },
     {
       "event_id": "LABOR-2025-08",
@@ -579,7 +754,12 @@
       "fred_series_id": "UNRATE",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Employment Situation Summary",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.28,
+        "7d": 0.15,
+        "1d": 0.12
+      }
     },
     {
       "event_id": "LABOR-2025-11",
@@ -595,7 +775,12 @@
       "fred_series_id": "UNRATE",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Employment Situation Summary",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.62,
+        "7d": 0.75,
+        "1d": 0.8
+      }
     },
     {
       "event_id": "LABOR-2026-04",
@@ -611,7 +796,12 @@
       "fred_series_id": "PAYEMS",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Employment Situation Summary",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.2,
+        "7d": 0.08,
+        "1d": 0.06
+      }
     },
     {
       "event_id": "LABOR-2026-09",
@@ -627,7 +817,12 @@
       "fred_series_id": "UNRATE",
       "publisher": "U.S. Bureau of Labor Statistics",
       "source_release": "BLS Employment Situation Summary",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.6,
+        "7d": 0.75,
+        "1d": 0.8
+      }
     },
     {
       "event_id": "G19-2024-03",
@@ -643,7 +838,12 @@
       "fred_series_id": "REVOLSL",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "Federal Reserve G.19 Consumer Credit Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.7,
+        "7d": 0.85,
+        "1d": 0.91
+      }
     },
     {
       "event_id": "G19-2024-05",
@@ -659,7 +859,12 @@
       "fred_series_id": "CORCCACBS",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "Federal Reserve Charge-Off and Delinquency Rates on Loans at Commercial Banks",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.52,
+        "7d": 0.65,
+        "1d": 0.76
+      }
     },
     {
       "event_id": "G19-2024-07",
@@ -675,7 +880,12 @@
       "fred_series_id": "REVOLSL",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "Federal Reserve G.19 Consumer Credit Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.48,
+        "7d": 0.35,
+        "1d": 0.24
+      }
     },
     {
       "event_id": "G19-2024-08",
@@ -691,7 +901,12 @@
       "fred_series_id": "DRCCLACBS",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "Federal Reserve Charge-Off and Delinquency Rates on Loans at Commercial Banks",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.45,
+        "7d": 0.55,
+        "1d": 0.68
+      }
     },
     {
       "event_id": "G19-2024-11",
@@ -707,7 +922,12 @@
       "fred_series_id": "DRCCLACBS",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "Federal Reserve Charge-Off and Delinquency Rates on Loans at Commercial Banks",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.28,
+        "7d": 0.15,
+        "1d": 0.08
+      }
     },
     {
       "event_id": "G19-2025-01",
@@ -723,7 +943,12 @@
       "fred_series_id": "REVOLSL",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "Federal Reserve G.19 Consumer Credit Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.3,
+        "7d": 0.25,
+        "1d": 0.34
+      }
     },
     {
       "event_id": "G19-2025-02",
@@ -739,7 +964,12 @@
       "fred_series_id": "CORCCACBS",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "Federal Reserve Charge-Off and Delinquency Rates on Loans at Commercial Banks",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.6,
+        "7d": 0.75,
+        "1d": 0.84
+      }
     },
     {
       "event_id": "G19-2025-05",
@@ -755,7 +985,12 @@
       "fred_series_id": "DRCCLACBS",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "Federal Reserve Charge-Off and Delinquency Rates on Loans at Commercial Banks",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.52,
+        "7d": 0.65,
+        "1d": 0.74
+      }
     },
     {
       "event_id": "G19-2025-08",
@@ -771,7 +1006,12 @@
       "fred_series_id": "REVOLSL",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "Federal Reserve G.19 Consumer Credit Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.6,
+        "7d": 0.55,
+        "1d": 0.44
+      }
     },
     {
       "event_id": "G19-2025-11",
@@ -787,7 +1027,12 @@
       "fred_series_id": "CORCCACBS",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "Federal Reserve Charge-Off and Delinquency Rates on Loans at Commercial Banks",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.22,
+        "7d": 0.08,
+        "1d": 0.05
+      }
     },
     {
       "event_id": "G19-2026-02",
@@ -803,7 +1048,12 @@
       "fred_series_id": "REVOLSL",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "Federal Reserve G.19 Consumer Credit Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.76,
+        "7d": 0.92,
+        "1d": 0.95
+      }
     },
     {
       "event_id": "G19-2026-05",
@@ -819,7 +1069,12 @@
       "fred_series_id": "DRCCLACBS",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "Federal Reserve Charge-Off and Delinquency Rates on Loans at Commercial Banks",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.52,
+        "7d": 0.45,
+        "1d": 0.36
+      }
     },
     {
       "event_id": "G19-2026-09",
@@ -835,7 +1090,12 @@
       "fred_series_id": "REVOLSL",
       "publisher": "Board of Governors of the Federal Reserve System",
       "source_release": "Federal Reserve G.19 Consumer Credit Release",
-      "evidence_tier": "fixture-proven"
+      "evidence_tier": "fixture-proven",
+      "horizon_forecasts": {
+        "30d": 0.7,
+        "7d": 0.85,
+        "1d": 0.92
+      }
     }
   ]
 }

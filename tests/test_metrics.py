@@ -13,6 +13,7 @@ from macro_cal.metrics import (
     expected_calibration_error,
     log_loss,
     murphy_decomposition,
+    paired_horizon_comparison,
     reliability_bins,
     wilson_ci,
 )
@@ -167,3 +168,60 @@ def test_input_validation_errors() -> None:
         brier_score([0.5], [2])
     with pytest.raises(ValueError, match="Invalid binomial counts"):
         wilson_ci(5, 3)
+
+
+def test_paired_horizon_comparison_identities_and_skill_improvement() -> None:
+    """Multi-horizon paired 30d/7d/1d decomposition preserves Murphy identities and exact BSS gain."""
+    _, events = load_benchmark_events()
+    horizon_input = [
+        {
+            "catalyst_family": e.catalyst_family,
+            "realized_outcome": e.realized_outcome,
+            "horizon_forecasts": e.horizon_forecasts,
+        }
+        for e in events
+    ]
+    comparisons = paired_horizon_comparison(
+        horizon_input,
+        n_bins=5,
+        portfolio_n_bins=10,
+        family_order=("FOMC", "CPI", "LABOR", "CREDIT_G19"),
+    )
+    assert [c.catalyst_family for c in comparisons] == ["FOMC", "CPI", "LABOR", "CREDIT_G19", "ALL"]
+
+    for comp in comparisons:
+        assert [h.horizon_label for h in comp.horizons] == ["30d", "7d", "1d"]
+        c30, c7, c1 = comp.horizons
+
+        # Exact Murphy identity at every horizon
+        for hc in comp.horizons:
+            assert abs((hc.reliability - hc.resolution + hc.uncertainty) - hc.brier) <= 1e-12
+            assert 0.0 <= hc.ece <= 1.0
+
+        # Paired outcomes guarantee identical climatological uncertainty across all 3 horizons
+        assert abs(c30.uncertainty - c7.uncertainty) <= 1e-12
+        assert abs(c7.uncertainty - c1.uncertainty) <= 1e-12
+
+        # Exact paired skill improvement identity: BSS_1d - BSS_30d == (BS_30d - BS_1d) / UNC
+        unc = c30.uncertainty
+        assert abs(comp.bss_gain_30d_to_1d - (comp.brier_reduction_30d_to_1d / unc)) <= 1e-12
+        assert abs(
+            comp.bss_gain_30d_to_1d - ((comp.res_change_30d_to_1d - comp.rel_change_30d_to_1d) / unc)
+        ) <= 1e-12
+
+        # Benchmark exhibits monotonic Brier decay and positive paired skill improvement
+        assert comp.brier_30d > comp.brier_7d > comp.brier_1d
+        assert comp.bss_1d > comp.bss_7d > comp.bss_30d
+        assert comp.bss_gain_30d_to_1d > 0.20
+        assert comp.paired_improved_count + comp.paired_tied_count + comp.paired_worsened_count == comp.n_events
+        assert comp.paired_t_stat_1d_vs_30d is not None and comp.paired_t_stat_1d_vs_30d > 0.0
+
+    # Validation checks on malformed horizon payloads
+    with pytest.raises(ValueError, match="non-empty|not be empty"):
+        paired_horizon_comparison([])
+    with pytest.raises(ValueError, match="horizon_forecasts"):
+        paired_horizon_comparison([{"catalyst_family": "FOMC", "realized_outcome": 1}])
+    with pytest.raises(ValueError, match="missing horizon"):
+        paired_horizon_comparison(
+            [{"catalyst_family": "FOMC", "realized_outcome": 1, "horizon_forecasts": {"30d": 0.5, "7d": 0.6}}]
+        )

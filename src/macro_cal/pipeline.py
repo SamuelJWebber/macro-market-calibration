@@ -15,19 +15,24 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-from dataclasses import asdict, dataclass
+import sys
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any, Callable, Sequence
 
+from macro_cal.fred import DEFAULT_CORE_SERIES, verify_fred_series
 from macro_cal.metrics import (
+    HORIZON_ORDER,
     CalibrationDriftRow,
     MurphyDecomposition,
+    PairedHorizonComparison,
     ReliabilityBin,
     brier_score,
     calibration_drift,
     expected_calibration_error,
     log_loss,
     murphy_decomposition,
+    paired_horizon_comparison,
     reliability_bins,
 )
 
@@ -152,6 +157,7 @@ class MacroEventRecord:
     source_release: str
     evidence_tier: str
     window_label: str
+    horizon_forecasts: dict[str, float] | None = None
 
     @property
     def brier_contribution(self) -> float:
@@ -221,6 +227,7 @@ class CalibrationReport:
     upcoming_calendar: list[UpcomingCatalyst]
     events: list[MacroEventRecord]
     notices: list[dict[str, str]]
+    horizon_comparisons: list[PairedHorizonComparison] = field(default_factory=list)
 
 
 def _derive_window_label(release_date: str) -> str:
@@ -288,6 +295,30 @@ def validate_event_record(raw: dict[str, Any], index: int = 0) -> MacroEventReco
 
     window_label = str(raw.get("window_label") or _derive_window_label(release_date))
 
+    horizon_forecasts: dict[str, float] | None = None
+    if "horizon_forecasts" in raw and raw["horizon_forecasts"] is not None:
+        raw_hf = raw["horizon_forecasts"]
+        if not isinstance(raw_hf, dict):
+            raise ValueError(f"Event {event_id}: horizon_forecasts must be a JSON object mapping")
+        cleaned_hf: dict[str, float] = {}
+        for h_key in HORIZON_ORDER:
+            if h_key not in raw_hf:
+                raise ValueError(
+                    f"Event {event_id}: horizon_forecasts missing required horizon {h_key!r}"
+                )
+        for h_key, h_val in raw_hf.items():
+            hp = float(h_val)
+            if hp < 0.0 or hp > 1.0:
+                raise ValueError(
+                    f"Event {event_id}: horizon_forecasts[{h_key!r}] must be in [0.0, 1.0], got {hp}"
+                )
+            cleaned_hf[str(h_key)] = hp
+        if horizon_days == 7 and abs(cleaned_hf["7d"] - forecast_prob) > 1e-12:
+            raise ValueError(
+                f"Event {event_id}: horizon_forecasts['7d'] ({cleaned_hf['7d']}) must match forecast_prob ({forecast_prob})"
+            )
+        horizon_forecasts = cleaned_hf
+
     return MacroEventRecord(
         event_id=event_id,
         catalyst_family=family,
@@ -304,6 +335,7 @@ def validate_event_record(raw: dict[str, Any], index: int = 0) -> MacroEventReco
         source_release=source_release,
         evidence_tier=evidence_tier,
         window_label=window_label,
+        horizon_forecasts=horizon_forecasts,
     )
 
 
@@ -551,6 +583,24 @@ def run_pipeline(
     ]
     drift_rows = calibration_drift(drift_input, n_bins=5)
 
+    horizon_comparisons: list[PairedHorizonComparison] = []
+    if all(e.horizon_forecasts is not None for e in events):
+        horizon_input = [
+            {
+                "catalyst_family": e.catalyst_family,
+                "realized_outcome": e.realized_outcome,
+                "horizon_forecasts": e.horizon_forecasts,
+            }
+            for e in events
+        ]
+        horizon_comparisons = paired_horizon_comparison(
+            horizon_input,
+            horizons=HORIZON_ORDER,
+            n_bins=min(5, n_bins),
+            portfolio_n_bins=n_bins,
+            family_order=ALLOWED_CATALYST_FAMILIES,
+        )
+
     upcoming = build_upcoming_calendar(as_of=ref_date)
     if "upcoming_releases" in payload and isinstance(payload["upcoming_releases"], list):
         custom_upcoming: list[UpcomingCatalyst] = []
@@ -591,6 +641,7 @@ def run_pipeline(
         upcoming_calendar=upcoming,
         events=events,
         notices=PUBLISHER_NOTICES,
+        horizon_comparisons=horizon_comparisons,
     )
 
 
@@ -610,23 +661,28 @@ def export_summary_json(report: CalibrationReport, output_path: Path = DEFAULT_S
             "realized_frequency": report.overall_realized_frequency,
         },
         "catalyst_scorecards": [asdict(s) for s in report.catalyst_scorecards],
+        "horizon_comparisons": [asdict(c) for c in report.horizon_comparisons],
         "reliability_bins": [asdict(b) for b in report.reliability_bins],
         "exact_level_bins": [asdict(b) for b in report.exact_level_bins],
         "calibration_drift": [asdict(d) for d in report.drift_rows],
         "upcoming_calendar": [asdict(u) for u in report.upcoming_calendar],
         "notices": report.notices,
     }
-    output_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    with output_path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(payload, indent=2) + "\n")
     return output_path
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    """CLI entry point to run the macro calibration pipeline and build docs/index.html."""
+def _cmd_build(argv: Sequence[str]) -> int:
     from macro_cal.render import render_dashboard
 
     parser = argparse.ArgumentParser(
         prog="macro-cal",
-        description="Validate macro catalyst forecast fixtures, compute Murphy Brier decomposition, and render docs/index.html.",
+        description=(
+            "Validate macro catalyst forecast fixtures, compute Murphy Brier decomposition "
+            "& multi-horizon comparisons, and render docs/index.html. "
+            "Run `macro-cal fetch-fred --help` for optional key-aware FRED release verification."
+        ),
     )
     parser.add_argument(
         "--fixture",
@@ -657,15 +713,144 @@ def main(argv: Sequence[str] | None = None) -> int:
     report = run_pipeline(fixture_path=args.fixture, n_bins=args.bins)
     export_summary_json(report, output_path=args.summary_json)
     render_dashboard(report, output_path=args.output)
+    horizon_suffix = ""
+    if report.horizon_comparisons:
+        all_h = next((c for c in report.horizon_comparisons if c.catalyst_family == "ALL"), None)
+        if all_h is not None:
+            horizon_suffix = (
+                f" | Paired ΔBSS(1d-30d)={all_h.bss_gain_30d_to_1d:+.1%}"
+                f" (30d={all_h.brier_30d:.4f} -> 1d={all_h.brier_1d:.4f})"
+            )
     print(
         f"macro-cal: scored {report.n_events} macro catalyst events | "
         f"Brier={report.overall_decomposition.brier:.4f} "
         f"(REL={report.overall_decomposition.reliability:.4f}, "
         f"RES={report.overall_decomposition.resolution:.4f}, "
         f"UNC={report.overall_decomposition.uncertainty:.4f}) | "
-        f"ECE={report.overall_ece:.4f} -> {args.output.name}"
+        f"ECE={report.overall_ece:.4f}{horizon_suffix} -> {args.output.name}"
     )
     return 0
+
+
+def _cmd_fetch_fred(
+    argv: Sequence[str],
+    *,
+    opener: Callable[..., Any] | None = None,
+) -> int:
+    parser = argparse.ArgumentParser(
+        prog="macro-cal fetch-fred",
+        description=(
+            "Verify core macro FRED series (DFEDTARU, CPILFESL, UNRATE, REVOLSL) "
+            "using FRED_API_KEY from the environment, or inspect offline with --dry-run."
+        ),
+    )
+    parser.add_argument(
+        "--series",
+        nargs="+",
+        default=list(DEFAULT_CORE_SERIES),
+        help="FRED series IDs to verify (default: DFEDTARU CPILFESL UNRATE REVOLSL).",
+    )
+    parser.add_argument(
+        "--fixture",
+        type=Path,
+        default=DEFAULT_FIXTURE_PATH,
+        help="Benchmark fixture JSON for cross-referencing event IDs.",
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=24,
+        help="Maximum observations to request per series (default: 24).",
+    )
+    parser.add_argument(
+        "--observation-start",
+        default=None,
+        help="Optional YYYY-MM-DD start date filter.",
+    )
+    parser.add_argument(
+        "--observation-end",
+        default=None,
+        help="Optional YYYY-MM-DD end date filter.",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Validate series and print redacted FRED request URLs without any HTTP call.",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        dest="as_json",
+        help="Emit machine-readable JSON verification report.",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="Optional destination path to save the redacted JSON verification report.",
+    )
+    args = parser.parse_args(argv)
+
+    fixture_events: list[MacroEventRecord] = []
+    if args.fixture and args.fixture.is_file():
+        _, fixture_events = load_benchmark_events(args.fixture)
+
+    try:
+        report = verify_fred_series(
+            args.series,
+            fixture_events=fixture_events,
+            dry_run=args.dry_run,
+            limit=args.limit,
+            observation_start=args.observation_start,
+            observation_end=args.observation_end,
+            opener=opener,
+        )
+    except ValueError as exc:
+        print(f"macro-cal fetch-fred ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    if args.output is not None:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        with args.output.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(report, indent=2) + "\n")
+
+    if args.as_json:
+        print(json.dumps(report, indent=2))
+        return 0
+
+    print(
+        f"macro-cal fetch-fred ({report['mode']}) | "
+        f"FRED_API_KEY configured: {'yes' if report['api_key_configured'] else 'no'}"
+    )
+    for item in report["series"]:
+        latest_txt = (
+            f"latest {item['latest_observation_date']} = {item['latest_value']}"
+            if item["latest_observation_date"] is not None
+            else "no live fetch (dry-run)"
+        )
+        print(
+            f"  {item['series_id']:8s} [{item['catalyst_family']:10s}] "
+            f"status={item['status']} ({item['evidence_tier']}) | "
+            f"publisher={item['originating_publisher']} | {latest_txt}"
+        )
+        if args.dry_run:
+            print(f"    url={item['request_url_redacted']}")
+    print(f"Notice: {report['fred_notice']}")
+    return 0
+
+
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    fred_opener: Callable[..., Any] | None = None,
+) -> int:
+    """CLI entry point for building docs/index.html or running `macro-cal fetch-fred`."""
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    if raw_argv and raw_argv[0] == "fetch-fred":
+        return _cmd_fetch_fred(raw_argv[1:], opener=fred_opener)
+    if raw_argv and raw_argv[0] == "build":
+        return _cmd_build(raw_argv[1:])
+    return _cmd_build(raw_argv)
 
 
 if __name__ == "__main__":

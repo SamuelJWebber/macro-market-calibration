@@ -8,6 +8,7 @@ Implements:
 - Reliability-bin aggregation with Wilson 95% confidence intervals
 - Expected Calibration Error (ECE)
 - Calibration drift across time windows and macro catalyst families
+- Multi-horizon paired Brier & Murphy decomposition comparisons (30d vs 7d vs 1d)
 """
 
 from __future__ import annotations
@@ -17,6 +18,8 @@ from dataclasses import dataclass
 from typing import Iterable, Sequence
 
 Z_95 = 1.959963984540054  # Φ^{-1}(0.975) for two-sided 95% Wilson score interval
+HORIZON_ORDER: tuple[str, ...] = ("30d", "7d", "1d")
+HORIZON_DAYS_MAP: dict[str, int] = {"30d": 30, "7d": 7, "1d": 1}
 
 
 @dataclass(frozen=True)
@@ -395,3 +398,193 @@ def calibration_drift(
                 )
             )
     return rows
+
+
+@dataclass(frozen=True)
+class HorizonScorecard:
+    """Murphy Brier decomposition and calibration metrics at a single pre-release horizon."""
+
+    catalyst_family: str
+    horizon_label: str
+    horizon_days: int
+    n_events: int
+    mean_predicted: float
+    realized_frequency: float
+    signed_bias: float
+    brier: float
+    reliability: float
+    resolution: float
+    uncertainty: float
+    brier_skill_score: float
+    log_loss: float
+    ece: float
+
+
+@dataclass(frozen=True)
+class PairedHorizonComparison:
+    """Paired multi-horizon Brier & Murphy decomposition comparison across 30d, 7d, and 1d.
+
+    Because all three horizons evaluate the exact same underlying binary outcomes,
+    climatological uncertainty (UNC) is identical across horizons and the paired skill
+    improvement satisfies:
+        BSS_1d - BSS_30d == (Brier_30d - Brier_1d) / UNC
+                         == ((RES_1d - RES_30d) - (REL_1d - REL_30d)) / UNC
+    whenever UNC > 0.
+    """
+
+    catalyst_family: str
+    n_events: int
+    horizons: tuple[HorizonScorecard, ...]
+    brier_30d: float
+    brier_7d: float
+    brier_1d: float
+    bss_30d: float
+    bss_7d: float
+    bss_1d: float
+    brier_reduction_30d_to_7d: float
+    brier_reduction_7d_to_1d: float
+    brier_reduction_30d_to_1d: float
+    bss_gain_30d_to_7d: float
+    bss_gain_7d_to_1d: float
+    bss_gain_30d_to_1d: float
+    rel_change_30d_to_1d: float
+    res_change_30d_to_1d: float
+    paired_improved_count: int
+    paired_tied_count: int
+    paired_worsened_count: int
+    paired_win_rate_1d_vs_30d: float
+    paired_t_stat_1d_vs_30d: float | None
+
+
+def _parse_horizon_days(label: str) -> int:
+    if label in HORIZON_DAYS_MAP:
+        return HORIZON_DAYS_MAP[label]
+    stripped = label.strip().lower().rstrip("d")
+    if stripped.isdigit():
+        return int(stripped)
+    raise ValueError(f"Unsupported horizon label {label!r}; expected e.g. '30d', '7d', '1d'")
+
+
+def _paired_t_stat(diffs: Sequence[float]) -> float | None:
+    """Two-sided paired Student-t statistic on event-level Brier reductions (bs_30d - bs_1d)."""
+    n = len(diffs)
+    if n < 2:
+        return None
+    mean_d = sum(diffs) / n
+    var_d = sum((d - mean_d) ** 2 for d in diffs) / (n - 1)
+    if var_d <= 0.0:
+        return None
+    return mean_d / math.sqrt(var_d / n)
+
+
+def paired_horizon_comparison(
+    events: Iterable[dict[str, object]],
+    horizons: Sequence[str] = HORIZON_ORDER,
+    n_bins: int = 5,
+    portfolio_n_bins: int = 10,
+    family_order: Sequence[str] | None = None,
+) -> list[PairedHorizonComparison]:
+    """Compute paired multi-horizon Brier & Murphy comparisons per catalyst family and ALL rollup.
+
+    Each event mapping must supply:
+    - ``catalyst_family`` (str)
+    - ``realized_outcome`` (binary 0/1)
+    - ``horizon_forecasts`` (mapping containing all requested horizon keys, e.g. ``30d``, ``7d``, ``1d``)
+    """
+    records = list(events)
+    if not records:
+        raise ValueError("events must not be empty")
+    h_tuple = tuple(horizons)
+    if not {"30d", "7d", "1d"}.issubset(set(h_tuple)):
+        raise ValueError("horizons must include '30d', '7d', and '1d' for paired comparison")
+
+    by_family: dict[str, list[dict[str, object]]] = {}
+    for idx, rec in enumerate(records):
+        hf = rec.get("horizon_forecasts")
+        if not isinstance(hf, dict):
+            raise ValueError(f"Event at index {idx} missing 'horizon_forecasts' mapping")
+        for h_key in h_tuple:
+            if h_key not in hf:
+                raise ValueError(f"Event at index {idx} missing horizon {h_key!r} in horizon_forecasts")
+        fam = str(rec["catalyst_family"])
+        by_family.setdefault(fam, []).append(rec)
+
+    if family_order is not None:
+        ordered_fams = [f for f in family_order if f in by_family] + [
+            f for f in sorted(by_family) if f not in family_order
+        ]
+    else:
+        ordered_fams = sorted(by_family)
+    ordered_fams.append("ALL")
+
+    results: list[PairedHorizonComparison] = []
+    for fam in ordered_fams:
+        fam_recs = records if fam == "ALL" else by_family[fam]
+        bins_for_fam = portfolio_n_bins if fam == "ALL" else n_bins
+        outcomes = [int(r["realized_outcome"]) for r in fam_recs]  # type: ignore[arg-type]
+
+        cards: list[HorizonScorecard] = []
+        by_h: dict[str, HorizonScorecard] = {}
+        forecasts_by_h: dict[str, list[float]] = {}
+
+        for h_key in h_tuple:
+            probs = [float(r["horizon_forecasts"][h_key]) for r in fam_recs]  # type: ignore[index,arg-type]
+            clean_p, clean_y = _validate_inputs(probs, outcomes)
+            forecasts_by_h[h_key] = clean_p
+            decomp = murphy_decomposition(clean_p, clean_y, n_bins=bins_for_fam)
+            ll = log_loss(clean_p, clean_y)
+            ece_val = expected_calibration_error(clean_p, clean_y, n_bins=bins_for_fam)
+            mean_p = sum(clean_p) / len(clean_p)
+            card = HorizonScorecard(
+                catalyst_family=fam,
+                horizon_label=h_key,
+                horizon_days=_parse_horizon_days(h_key),
+                n_events=len(clean_p),
+                mean_predicted=mean_p,
+                realized_frequency=decomp.base_rate,
+                signed_bias=mean_p - decomp.base_rate,
+                brier=decomp.brier,
+                reliability=decomp.reliability,
+                resolution=decomp.resolution,
+                uncertainty=decomp.uncertainty,
+                brier_skill_score=decomp.brier_skill_score,
+                log_loss=ll,
+                ece=ece_val,
+            )
+            cards.append(card)
+            by_h[h_key] = card
+
+        c30, c7, c1 = by_h["30d"], by_h["7d"], by_h["1d"]
+        p30, p1 = forecasts_by_h["30d"], forecasts_by_h["1d"]
+        diffs = [((a - y) ** 2) - ((b - y) ** 2) for a, b, y in zip(p30, p1, outcomes)]
+        improved = sum(1 for d in diffs if d > 1e-12)
+        worsened = sum(1 for d in diffs if d < -1e-12)
+        tied = len(diffs) - improved - worsened
+
+        results.append(
+            PairedHorizonComparison(
+                catalyst_family=fam,
+                n_events=len(fam_recs),
+                horizons=tuple(cards),
+                brier_30d=c30.brier,
+                brier_7d=c7.brier,
+                brier_1d=c1.brier,
+                bss_30d=c30.brier_skill_score,
+                bss_7d=c7.brier_skill_score,
+                bss_1d=c1.brier_skill_score,
+                brier_reduction_30d_to_7d=c30.brier - c7.brier,
+                brier_reduction_7d_to_1d=c7.brier - c1.brier,
+                brier_reduction_30d_to_1d=c30.brier - c1.brier,
+                bss_gain_30d_to_7d=c7.brier_skill_score - c30.brier_skill_score,
+                bss_gain_7d_to_1d=c1.brier_skill_score - c7.brier_skill_score,
+                bss_gain_30d_to_1d=c1.brier_skill_score - c30.brier_skill_score,
+                rel_change_30d_to_1d=c1.reliability - c30.reliability,
+                res_change_30d_to_1d=c1.resolution - c30.resolution,
+                paired_improved_count=improved,
+                paired_tied_count=tied,
+                paired_worsened_count=worsened,
+                paired_win_rate_1d_vs_30d=improved / len(fam_recs),
+                paired_t_stat_1d_vs_30d=_paired_t_stat(diffs),
+            )
+        )
+    return results

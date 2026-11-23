@@ -31,6 +31,11 @@ def test_benchmark_fixture_has_52_events_across_all_4_families() -> None:
         assert ev.evidence_tier in ("fixture-proven", "seen on the data", "seen live")
         assert 0.0 <= ev.forecast_prob <= 1.0
         assert ev.realized_outcome in (0, 1)
+        assert ev.horizon_forecasts is not None
+        assert set(ev.horizon_forecasts) == {"30d", "7d", "1d"}
+        assert abs(ev.horizon_forecasts["7d"] - ev.forecast_prob) <= 1e-12
+        for prob in ev.horizon_forecasts.values():
+            assert 0.0 <= prob <= 1.0
 
     for fam, cnt in counts.items():
         assert cnt >= 12, f"Expected at least 12 events for {fam}, got {cnt}"
@@ -73,6 +78,22 @@ def test_pipeline_rejects_bad_provenance_and_raw_kalshi_parquet() -> None:
     with pytest.raises(ValueError, match="evidence_tier"):
         validate_event_record(bad_tier)
 
+    # Mismatched 7d horizon_forecasts vs forecast_prob must fail
+    bad_horizon_match = {
+        **valid_base,
+        "horizon_forecasts": {"30d": 0.45, "7d": 0.60, "1d": 0.70},
+    }
+    with pytest.raises(ValueError, match="must match forecast_prob"):
+        validate_event_record(bad_horizon_match)
+
+    # Missing required horizon key must fail
+    bad_horizon_missing = {
+        **valid_base,
+        "horizon_forecasts": {"30d": 0.45, "7d": 0.55},
+    }
+    with pytest.raises(ValueError, match="missing required horizon"):
+        validate_event_record(bad_horizon_missing)
+
 
 def test_pipeline_upcoming_calendar_covers_all_five_streams() -> None:
     """Upcoming macro catalyst calendar tracks FOMC, CPI, Jobs, BEA PIO, and Fed G.19."""
@@ -101,6 +122,7 @@ def test_render_dashboard_generates_self_contained_svg_html(tmp_path: Path) -> N
 
     assert summary_data["n_events"] == 52
     assert len(summary_data["catalyst_scorecards"]) == 4
+    assert len(summary_data["horizon_comparisons"]) == 5
 
     # Check inline SVG reliability diagram elements
     assert "<svg" in html_text
@@ -108,6 +130,15 @@ def test_render_dashboard_generates_self_contained_svg_html(tmp_path: Path) -> N
     assert 'class="wilson-ci-bar"' in html_text
     assert 'class="sample-marker"' in html_text
     assert "45° Perfect calibration (y = x)" in html_text
+
+    # Check inline SVG multi-horizon decay & skill charts and paired tables
+    assert 'id="horizon-section"' in html_text
+    assert 'class="cal-svg horizon-decay-svg"' in html_text
+    assert 'class="cal-svg horizon-skill-svg"' in html_text
+    assert 'id="horizon-comparison-table"' in html_text
+    assert 'id="horizon-murphy-table"' in html_text
+    assert "Multi-Horizon Brier Decay (30d → 7d → 1d)" in html_text
+    assert "Paired Skill Improvement (BSS_1d − BSS_30d)" in html_text
 
     # Check all 4 catalyst families and decomposition headers
     for fam in ("FOMC Rate Decisions", "Core CPI Inflation Surprises", "Labor Market &amp; Unemployment Ticks", "Fed G.19 Revolving Credit"):
@@ -149,4 +180,22 @@ def test_readme_benchmark_summary_matches_pipeline() -> None:
         f"**{od.resolution:.4f}** | **{od.uncertainty:.4f}** | **{od.brier_skill_score:+.1%}** | **{report.overall_ece:.4f}** |"
     )
     assert expected_rollup in readme_text, f"README.md missing exact portfolio rollup metrics: {expected_rollup}"
+
+    # Verify v0.2 multi-horizon paired table rows also match run_pipeline()
+    for comp in report.horizon_comparisons:
+        if comp.catalyst_family == "ALL":
+            expected_h = (
+                f"| **{comp.n_events}** | **{comp.brier_30d:.4f} ({comp.bss_30d:+.1%})** | "
+                f"**{comp.brier_7d:.4f} ({comp.bss_7d:+.1%})** | **{comp.brier_1d:.4f} ({comp.bss_1d:+.1%})** | "
+                f"**{-comp.brier_reduction_30d_to_1d:+.4f}** | **{comp.bss_gain_30d_to_1d:+.1%}** |"
+            )
+        else:
+            expected_h = (
+                f"| {comp.n_events} | {comp.brier_30d:.4f} ({comp.bss_30d:+.1%}) | "
+                f"{comp.brier_7d:.4f} ({comp.bss_7d:+.1%}) | {comp.brier_1d:.4f} ({comp.bss_1d:+.1%}) | "
+                f"{-comp.brier_reduction_30d_to_1d:+.4f} | {comp.bss_gain_30d_to_1d:+.1%} |"
+            )
+        assert expected_h in readme_text, (
+            f"README.md missing exact multi-horizon metrics for {comp.catalyst_family}: {expected_h}"
+        )
 
