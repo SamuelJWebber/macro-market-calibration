@@ -102,8 +102,8 @@ PUBLISHER_NOTICES: list[dict[str, str]] = [
             "In accordance with market-calibration-atlas R2-7 governance rules, no raw Kalshi parquet price files "
             "(downloads/forward-kalshi-*.parquet) or unlicensed third-party order-book dumps are stored or "
             "redistributed in this public repository. All benchmark probability records carry explicit "
-            "evidence-tier tags (fixture-proven, seen on the data, or seen live) and resolve strictly against "
-            "public federal statistical releases."
+            "evidence-tier tags (fixture-proven, seen on the data, or seen live). The forecast probabilities are "
+            "illustrative hand-entered values, not market prices."
         ),
         "url": "https://samueljwebber.github.io/market-calibration-atlas/",
     },
@@ -111,10 +111,11 @@ PUBLISHER_NOTICES: list[dict[str, str]] = [
         "source_id": "federal_releases",
         "title": "Federal Reserve Board, BLS & BEA Public Statistical Releases",
         "text": (
-            "Realized macro outcomes trace to official U.S. government statistical publications: Federal Reserve "
+            "Realized macro outcomes are meant to trace to official U.S. government statistical publications: Federal Reserve "
             "Board FOMC Implementation Notes and G.19 Consumer Credit (12 C.F.R. public release), U.S. Bureau of "
             "Labor Statistics (CPI and Employment Situation), and U.S. Bureau of Economic Analysis (Personal "
-            "Income and Outlays / PCE). Cross-checked against credit-card-data golden verification rules."
+            "Income and Outlays / PCE). Each event's value_check field says whether its realized value was checked "
+            "against a public release (checked) or not (unverified); unverified values are not claimed as sourced."
         ),
         "url": "https://samueljwebber.github.io/credit-card-data/",
     },
@@ -135,7 +136,11 @@ REQUIRED_EVENT_FIELDS = (
     "publisher",
     "source_release",
     "evidence_tier",
+    "forecast_source",
+    "value_check",
 )
+
+VALUE_CHECK_STATUSES = ("checked", "unverified")
 
 
 @dataclass(frozen=True)
@@ -158,6 +163,8 @@ class MacroEventRecord:
     evidence_tier: str
     window_label: str
     horizon_forecasts: dict[str, float] | None = None
+    forecast_source: str = ""
+    value_check: dict[str, Any] | None = None
 
     @property
     def brier_contribution(self) -> float:
@@ -228,6 +235,7 @@ class CalibrationReport:
     events: list[MacroEventRecord]
     notices: list[dict[str, str]]
     horizon_comparisons: list[PairedHorizonComparison] = field(default_factory=list)
+    forecast_provenance: str = ""
 
 
 def _derive_window_label(release_date: str) -> str:
@@ -293,6 +301,17 @@ def validate_event_record(raw: dict[str, Any], index: int = 0) -> MacroEventReco
             f"Event {event_id}: raw Kalshi parquet redistribution is prohibited by repository hygiene policy"
         )
 
+    forecast_source = str(raw["forecast_source"]).strip()
+    if not forecast_source:
+        raise ValueError(f"Event {event_id}: forecast_source must be non-empty")
+    value_check = raw["value_check"]
+    if not isinstance(value_check, dict) or value_check.get("status") not in VALUE_CHECK_STATUSES:
+        raise ValueError(
+            f"Event {event_id}: value_check must be an object with status in {VALUE_CHECK_STATUSES}"
+        )
+    if value_check["status"] == "checked" and not (value_check.get("source") and value_check.get("vintage")):
+        raise ValueError(f"Event {event_id}: a checked value_check must cite a source and vintage")
+
     window_label = str(raw.get("window_label") or _derive_window_label(release_date))
 
     horizon_forecasts: dict[str, float] | None = None
@@ -336,6 +355,8 @@ def validate_event_record(raw: dict[str, Any], index: int = 0) -> MacroEventReco
         evidence_tier=evidence_tier,
         window_label=window_label,
         horizon_forecasts=horizon_forecasts,
+        forecast_source=forecast_source,
+        value_check=dict(value_check),
     )
 
 
@@ -628,6 +649,7 @@ def run_pipeline(
         dataset_name=str(payload.get("dataset_name", "US Macro Catalyst Calibration Benchmark")),
         as_of_date=as_of_date,
         default_evidence_tier=str(payload.get("default_evidence_tier", "fixture-proven")),
+        forecast_provenance=str(payload.get("forecast_provenance", "")),
         n_events=len(events),
         overall_decomposition=overall_decomp,
         overall_log_loss=overall_ll,
@@ -652,6 +674,7 @@ def export_summary_json(report: CalibrationReport, output_path: Path = DEFAULT_S
         "dataset_name": report.dataset_name,
         "as_of_date": report.as_of_date,
         "default_evidence_tier": report.default_evidence_tier,
+        "forecast_provenance": report.forecast_provenance,
         "n_events": report.n_events,
         "overall": {
             **asdict(report.overall_decomposition),

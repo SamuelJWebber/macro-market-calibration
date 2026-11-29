@@ -59,6 +59,8 @@ def test_pipeline_rejects_bad_provenance_and_raw_kalshi_parquet() -> None:
         "publisher": "U.S. Bureau of Labor Statistics",
         "source_release": "BLS Consumer Price Index News Release",
         "evidence_tier": "fixture-proven",
+        "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+        "value_check": {"status": "unverified", "source": None, "vintage": None},
     }
     rec = validate_event_record(valid_base)
     assert rec.window_label == "2026-H1"

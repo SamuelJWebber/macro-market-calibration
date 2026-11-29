@@ -872,6 +872,15 @@ def render_dashboard(report: CalibrationReport, output_path: Path = DEFAULT_OUTP
       color: var(--muted);
       align-items: center;
     }}
+    .illustrative-banner {{
+      background: #fff6e0;
+      border: 1px solid #e5c97a;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #5a4308;
+    }}
     .reading-note {{
       background: #eef4fc;
       border: 1px solid #c8d7e9;
@@ -1135,6 +1144,9 @@ def render_dashboard(report: CalibrationReport, output_path: Path = DEFAULT_OUTP
     <section class="intro">
       <p class="eyebrow"><span class="dot"></span> PUBLIC MACRO CATALYST CALIBRATION · BRIDGING MARKET-CALIBRATION-ATLAS &amp; CREDIT-CARD-DATA</p>
       <h1>How well do macro probabilities calibrate against official releases?</h1>
+      <div class="illustrative-banner" role="note">
+        <strong>Illustrative probabilities.</strong> {_esc(report.forecast_provenance)}
+      </div>
       <p class="lede">
         Exact Murphy (1973) Brier score decomposition, Expected Calibration Error (ECE), and Wilson 95% reliability intervals
         across four public macroeconomic catalyst families: <strong>FOMC Rate Decisions</strong>, <strong>BLS Core CPI Surprises</strong>,
@@ -1148,8 +1160,9 @@ def render_dashboard(report: CalibrationReport, output_path: Path = DEFAULT_OUTP
         <span><a href="summary.json" download>Download summary.json ↓</a></span>
       </div>
       <div class="reading-note">
-        <strong>Provenance &amp; Data Hygiene Contract:</strong> Every outcome resolves strictly against an official federal release
-        (Federal Reserve Board H.15/FOMC &amp; G.19, U.S. Bureau of Labor Statistics CPI &amp; Employment Situation).
+        <strong>Provenance &amp; Data Hygiene Contract:</strong> Outcomes are meant to match official federal releases
+        (Federal Reserve Board H.15/FOMC &amp; G.19, U.S. Bureau of Labor Statistics CPI &amp; Employment Situation);
+        each event&rsquo;s <code>value_check</code> says whether its value was checked or is still unverified.
         Series redistributed by FRED credit their originating agency directly. In compliance with <code>market-calibration-atlas</code> R2-7,
         no raw Kalshi parquet price files (<code>downloads/forward-kalshi-*.parquet</code>) or unlicensed third-party feeds are redistributed.
       </div>

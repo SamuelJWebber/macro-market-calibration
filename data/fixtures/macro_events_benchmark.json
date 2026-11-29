@@ -1,8 +1,8 @@
 {
-  "dataset_name": "US Macro Catalyst Calibration Benchmark (v0.2)",
+  "dataset_name": "US Macro Catalyst Calibration Benchmark (v0.2, illustrative probabilities)",
   "as_of_date": "2026-11-22",
   "default_evidence_tier": "fixture-proven",
-  "redistribution_notice": "No raw Kalshi parquet files (downloads/forward-kalshi-*.parquet) or unlicensed third-party order-book dumps are stored or redistributed. All benchmark probability records carry explicit evidence-tier tags and resolve against public federal statistical releases.",
+  "redistribution_notice": "No raw Kalshi parquet files (downloads/forward-kalshi-*.parquet) or unlicensed third-party order-book dumps are stored or redistributed. Forecast probabilities are illustrative hand-entered values (see forecast_provenance); each event's value_check records whether its realized value was checked against a public release.",
   "fred_attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. BLS and BEA series are credited directly to their originating statistical agencies.",
   "events": [
     {
@@ -24,6 +24,13 @@
         "30d": 0.82,
         "7d": 0.95,
         "1d": 0.98
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -45,6 +52,13 @@
         "30d": 0.22,
         "7d": 0.05,
         "1d": 0.02
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -66,6 +80,13 @@
         "30d": 0.78,
         "7d": 0.95,
         "1d": 0.98
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -87,6 +108,13 @@
         "30d": 0.24,
         "7d": 0.08,
         "1d": 0.04
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -108,6 +136,13 @@
         "30d": 0.3,
         "7d": 0.55,
         "1d": 0.72
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -129,6 +164,13 @@
         "30d": 0.74,
         "7d": 0.92,
         "1d": 0.97
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -150,6 +192,13 @@
         "30d": 0.68,
         "7d": 0.85,
         "1d": 0.94
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -171,6 +220,13 @@
         "30d": 0.8,
         "7d": 0.95,
         "1d": 0.98
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -192,6 +248,13 @@
         "30d": 0.34,
         "7d": 0.15,
         "1d": 0.06
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -213,6 +276,13 @@
         "30d": 0.42,
         "7d": 0.25,
         "1d": 0.12
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -234,18 +304,25 @@
         "30d": 0.65,
         "7d": 0.85,
         "1d": 0.93
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
       "event_id": "FOMC-2026-03",
       "catalyst_family": "FOMC",
-      "title": "FOMC lowers federal funds target upper bound to 3.75% (Mar 2026)",
+      "title": "FOMC holds federal funds target upper bound at 3.75% (Mar 2026)",
       "reference_period": "2026-03",
       "release_date": "2026-03-18",
       "horizon_days": 7,
       "forecast_prob": 0.75,
       "realized_outcome": 1,
-      "realized_value": "3.75% upper bound",
+      "realized_value": "3.75% upper bound (hold, 3.50-3.75%)",
       "threshold_rule": "DFEDTARU <= 3.75%",
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
@@ -255,6 +332,13 @@
         "30d": 0.58,
         "7d": 0.75,
         "1d": 0.86
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": "Federal Reserve FOMC statement of 2026-03-18 (federalreserve.gov)",
+        "vintage": "statement text; not re-read when this record was corrected",
+        "note": "Corrected per work-order evaluation of the statement: range maintained at 3-1/2 to 3-3/4 percent."
       }
     },
     {
@@ -266,7 +350,7 @@
       "horizon_days": 7,
       "forecast_prob": 0.65,
       "realized_outcome": 0,
-      "realized_value": "3.75% upper bound (hold)",
+      "realized_value": "4.00% upper bound (+25 bps hike to 3.75-4.00%)",
       "threshold_rule": "DFEDTARU <= 3.50%",
       "fred_series_id": "DFEDTARU",
       "publisher": "Board of Governors of the Federal Reserve System",
@@ -276,6 +360,13 @@
         "30d": 0.55,
         "7d": 0.65,
         "1d": 0.58
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": "Federal Reserve FOMC statement of 2026-09-16 (federalreserve.gov)",
+        "vintage": "statement text; not re-read when this record was corrected",
+        "note": "Corrected per work-order evaluation of the statement: range raised to 3-3/4 to 4 percent."
       }
     },
     {
@@ -297,6 +388,13 @@
         "30d": 0.54,
         "7d": 0.65,
         "1d": 0.74
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -318,6 +416,13 @@
         "30d": 0.38,
         "7d": 0.45,
         "1d": 0.52
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -339,6 +444,13 @@
         "30d": 0.3,
         "7d": 0.15,
         "1d": 0.1
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -360,6 +472,13 @@
         "30d": 0.68,
         "7d": 0.85,
         "1d": 0.9
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -381,6 +500,13 @@
         "30d": 0.62,
         "7d": 0.75,
         "1d": 0.82
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -402,6 +528,13 @@
         "30d": 0.46,
         "7d": 0.55,
         "1d": 0.64
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -423,6 +556,13 @@
         "30d": 0.44,
         "7d": 0.35,
         "1d": 0.3
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -444,6 +584,13 @@
         "30d": 0.3,
         "7d": 0.35,
         "1d": 0.46
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -465,6 +612,13 @@
         "30d": 0.36,
         "7d": 0.25,
         "1d": 0.2
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -472,7 +626,7 @@
       "catalyst_family": "CPI",
       "title": "Core CPI MoM remains at or below 0.25% (Sep 2025 release)",
       "reference_period": "2025-09",
-      "release_date": "2025-10-14",
+      "release_date": "2025-10-24",
       "horizon_days": 7,
       "forecast_prob": 0.75,
       "realized_outcome": 1,
@@ -486,6 +640,17 @@
         "30d": 0.58,
         "7d": 0.75,
         "1d": 0.82
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not checked; release date checked separately."
+      },
+      "release_date_check": {
+        "status": "checked",
+        "source": "ALFRED Consumer Price Index release dates, list created 2026-11-09: 2025-10-24"
       }
     },
     {
@@ -493,7 +658,7 @@
       "catalyst_family": "CPI",
       "title": "Headline CPI-U YoY exceeds 3.50% in January 2026 print",
       "reference_period": "2026-01",
-      "release_date": "2026-02-11",
+      "release_date": "2026-02-13",
       "horizon_days": 7,
       "forecast_prob": 0.08,
       "realized_outcome": 0,
@@ -507,6 +672,17 @@
         "30d": 0.22,
         "7d": 0.08,
         "1d": 0.05
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not checked; release date checked separately."
+      },
+      "release_date_check": {
+        "status": "checked",
+        "source": "ALFRED Consumer Price Index release dates, list created 2026-11-09: 2026-02-13"
       }
     },
     {
@@ -528,6 +704,13 @@
         "30d": 0.52,
         "7d": 0.65,
         "1d": 0.74
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -549,6 +732,13 @@
         "30d": 0.35,
         "7d": 0.25,
         "1d": 0.22
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -570,6 +760,13 @@
         "30d": 0.72,
         "7d": 0.85,
         "1d": 0.9
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -591,6 +788,13 @@
         "30d": 0.4,
         "7d": 0.45,
         "1d": 0.52
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -612,6 +816,13 @@
         "30d": 0.22,
         "7d": 0.15,
         "1d": 0.2
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -633,6 +844,13 @@
         "30d": 0.55,
         "7d": 0.65,
         "1d": 0.72
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -654,6 +872,13 @@
         "30d": 0.32,
         "7d": 0.35,
         "1d": 0.42
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -675,6 +900,13 @@
         "30d": 0.36,
         "7d": 0.25,
         "1d": 0.18
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -696,6 +928,13 @@
         "30d": 0.64,
         "7d": 0.75,
         "1d": 0.82
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -717,6 +956,13 @@
         "30d": 0.58,
         "7d": 0.55,
         "1d": 0.46
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -738,6 +984,13 @@
         "30d": 0.72,
         "7d": 0.85,
         "1d": 0.88
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -759,6 +1012,13 @@
         "30d": 0.28,
         "7d": 0.15,
         "1d": 0.12
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -766,11 +1026,11 @@
       "catalyst_family": "LABOR",
       "title": "November 2025 unemployment rate remains in 4.0%–4.3% band",
       "reference_period": "2025-11",
-      "release_date": "2025-12-05",
+      "release_date": "2025-12-16",
       "horizon_days": 7,
       "forecast_prob": 0.75,
-      "realized_outcome": 1,
-      "realized_value": "4.2% U-3",
+      "realized_outcome": 0,
+      "realized_value": "4.5% U-3 (latest vintage; first print not on file)",
       "threshold_rule": "4.0% <= UNRATE <= 4.3%",
       "fred_series_id": "UNRATE",
       "publisher": "U.S. Bureau of Labor Statistics",
@@ -780,6 +1040,17 @@
         "30d": 0.62,
         "7d": 0.75,
         "1d": 0.8
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not checked; release date checked separately."
+      },
+      "release_date_check": {
+        "status": "checked",
+        "source": "ALFRED Employment Situation release dates, list created 2026-11-09: 2025-12-16"
       }
     },
     {
@@ -801,6 +1072,13 @@
         "30d": 0.2,
         "7d": 0.08,
         "1d": 0.06
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -811,8 +1089,8 @@
       "release_date": "2026-10-02",
       "horizon_days": 7,
       "forecast_prob": 0.75,
-      "realized_outcome": 0,
-      "realized_value": "4.3% U-3",
+      "realized_outcome": 1,
+      "realized_value": "4.2% U-3",
       "threshold_rule": "UNRATE <= 4.2%",
       "fred_series_id": "UNRATE",
       "publisher": "U.S. Bureau of Labor Statistics",
@@ -822,6 +1100,13 @@
         "30d": 0.6,
         "7d": 0.75,
         "1d": 0.8
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": "FRED UNRATE (https://fred.stlouisfed.org/series/UNRATE) as of 2026-11-21",
+        "vintage": "Sep 2026 = 4.2; not re-read when this record was corrected",
+        "note": "Corrected per work-order evaluation; threshold <= 4.2 is YES."
       }
     },
     {
@@ -843,6 +1128,13 @@
         "30d": 0.7,
         "7d": 0.85,
         "1d": 0.91
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -864,6 +1156,13 @@
         "30d": 0.52,
         "7d": 0.65,
         "1d": 0.76
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -885,6 +1184,13 @@
         "30d": 0.48,
         "7d": 0.35,
         "1d": 0.24
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -906,6 +1212,13 @@
         "30d": 0.45,
         "7d": 0.55,
         "1d": 0.68
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -917,7 +1230,7 @@
       "horizon_days": 7,
       "forecast_prob": 0.15,
       "realized_outcome": 0,
-      "realized_value": "3.12% DRCCLACBS",
+      "realized_value": "3.23% DRCCLACBS",
       "threshold_rule": "DRCCLACBS > 3.50%",
       "fred_series_id": "DRCCLACBS",
       "publisher": "Board of Governors of the Federal Reserve System",
@@ -927,6 +1240,12 @@
         "30d": 0.28,
         "7d": 0.15,
         "1d": 0.08
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "checked",
+        "source": "ALFRED DRCCLACBS (https://alfred.stlouisfed.org/series?seid=DRCCLACBS)",
+        "vintage": "2024-11-20 (2024-Q3 = 3.23)"
       }
     },
     {
@@ -948,6 +1267,13 @@
         "30d": 0.3,
         "7d": 0.25,
         "1d": 0.34
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -969,6 +1295,13 @@
         "30d": 0.6,
         "7d": 0.75,
         "1d": 0.84
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -990,6 +1323,13 @@
         "30d": 0.52,
         "7d": 0.65,
         "1d": 0.74
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -1011,6 +1351,13 @@
         "30d": 0.6,
         "7d": 0.55,
         "1d": 0.44
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -1032,6 +1379,13 @@
         "30d": 0.22,
         "7d": 0.08,
         "1d": 0.05
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -1053,6 +1407,13 @@
         "30d": 0.76,
         "7d": 0.92,
         "1d": 0.95
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     },
     {
@@ -1063,8 +1424,8 @@
       "release_date": "2026-05-18",
       "horizon_days": 7,
       "forecast_prob": 0.45,
-      "realized_outcome": 0,
-      "realized_value": "3.11% DRCCLACBS",
+      "realized_outcome": 1,
+      "realized_value": "2.92% DRCCLACBS",
       "threshold_rule": "DRCCLACBS < 3.10%",
       "fred_series_id": "DRCCLACBS",
       "publisher": "Board of Governors of the Federal Reserve System",
@@ -1074,6 +1435,12 @@
         "30d": 0.52,
         "7d": 0.45,
         "1d": 0.36
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "checked",
+        "source": "ALFRED DRCCLACBS (https://alfred.stlouisfed.org/series?seid=DRCCLACBS)",
+        "vintage": "2026-05-19 (2026-Q1 = 2.92; threshold < 3.10 is YES)"
       }
     },
     {
@@ -1095,7 +1462,15 @@
         "30d": 0.7,
         "7d": 0.85,
         "1d": 0.92
+      },
+      "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
+      "value_check": {
+        "status": "unverified",
+        "source": null,
+        "vintage": null,
+        "note": "Value not independently checked."
       }
     }
-  ]
+  ],
+  "forecast_provenance": "Illustrative. The forecast probabilities in this benchmark were entered by hand. No event names a venue, contract or timestamp, and none is a Kalshi, Polymarket or other market price. The scores demonstrate the calibration method, not the performance of any market or forecaster. Realized outcomes are checked against public releases only where an event's value_check says checked."
 }

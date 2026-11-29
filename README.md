@@ -2,6 +2,8 @@
 
 [![CI & Calibration Suite](https://github.com/SamuelJWebber/macro-market-calibration/actions/workflows/ci.yml/badge.svg)](https://github.com/SamuelJWebber/macro-market-calibration/actions/workflows/ci.yml)
 
+> **The forecast probabilities in this repository are illustrative.** They were entered by hand: no event names a venue, contract or timestamp, and none is a Kalshi, Polymarket or other market price. The scores below show the calibration method, not market or forecaster performance. Each event's `value_check` field records whether its realized value was checked against a public release (`checked`) or not yet (`unverified`).
+
 A pure-Python 3.12 calibration, multi-horizon decay, and provenance toolkit plus self-contained static dashboard (`docs/index.html`) that evaluates probability forecasts across public U.S. macroeconomic catalysts: **FOMC rate decisions**, **BLS Core CPI surprises**, **BLS Employment Situation (U-3 unemployment & nonfarm payrolls)**, and **Federal Reserve G.19 revolving consumer credit & commercial bank card performance**.
 
 Live page: https://samueljwebber.github.io/macro-market-calibration/
@@ -45,15 +47,15 @@ macro-cal --fixture data/fixtures/macro_events_benchmark.json --output docs/inde
 FRED_API_KEY="your-key-here" macro-cal fetch-fred --json
 ```
 
-## Benchmark Summary (v0.2 · 52 Fixture-Proven Benchmark Events, 7-Day Primary Horizon)
+## Benchmark Summary (v0.2 · 52 Fixture-Proven Benchmark Events, 7-Day Primary Horizon, illustrative probabilities)
 
 | Catalyst Family | Originating Publisher | FRED Series | Events ($N$) | Brier ($\text{BS}$) | Reliability ($\text{REL}$) | Resolution ($\text{RES}$) | Uncertainty ($\text{UNC}$) | Skill ($\text{BSS}$) | ECE | Provenance |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | **FOMC Rate Decisions** | Board of Governors of the Federal Reserve System | `DFEDTARU`, `DFEDTARL`, `EFFR` | 13 | 0.0646 | 0.0262 | 0.1982 | 0.2367 | +72.7% | 0.1469 | `fixture-proven` |
 | **Core CPI Surprises** | U.S. Bureau of Labor Statistics (BLS) | `CPILFESL`, `CPIAUCSL` | 13 | 0.1613 | 0.0843 | 0.1361 | 0.2130 | +24.3% | 0.2600 | `fixture-proven` |
 | **Labor (U-3 / NFP)** | U.S. Bureau of Labor Statistics (BLS) | `UNRATE`, `PAYEMS` | 13 | 0.2074 | 0.0215 | 0.0508 | 0.2367 | +12.4% | 0.1092 | `fixture-proven` |
-| **Consumer Credit (G.19)** | Board of Governors of the Federal Reserve System | `REVOLSL`, `CORCCACBS`, `DRCCLACBS` | 13 | 0.1369 | 0.0472 | 0.1469 | 0.2367 | +42.1% | 0.1931 | `fixture-proven` |
-| **Portfolio Rollup (ALL)** | Federal Reserve Board & U.S. BLS | All 4 families | **52** | **0.1426** | **0.0165** | **0.1058** | **0.2319** | **+38.5%** | **0.1169** | `fixture-proven` |
+| **Consumer Credit (G.19)** | Board of Governors of the Federal Reserve System | `REVOLSL`, `CORCCACBS`, `DRCCLACBS` | 13 | 0.1446 | 0.0549 | 0.1233 | 0.2130 | +32.1% | 0.1854 | `fixture-proven` |
+| **Portfolio Rollup (ALL)** | Federal Reserve Board & U.S. BLS | All 4 families | **52** | **0.1445** | **0.0312** | **0.1131** | **0.2263** | **+36.2%** | **0.1362** | `fixture-proven` |
 
 ## Multi-Horizon Paired Comparison (v0.2 · `30d` vs `7d` vs `1d` Pre-Release)
 
@@ -61,9 +63,9 @@ FRED_API_KEY="your-key-here" macro-cal fetch-fred --json
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | **FOMC Rate Decisions** | 13 | 0.1369 (+42.1%) | 0.0646 (+72.7%) | 0.0358 (+84.9%) | -0.1012 | +42.7% | 92% (+3.39) | `fixture-proven` |
 | **Core CPI Surprises** | 13 | 0.2243 (-5.3%) | 0.1613 (+24.3%) | 0.1240 (+41.8%) | -0.1002 | +47.0% | 92% (+3.78) | `fixture-proven` |
-| **Labor (U-3 / NFP)** | 13 | 0.2314 (+2.2%) | 0.2074 (+12.4%) | 0.1757 (+25.8%) | -0.0557 | +23.5% | 85% (+1.82) | `fixture-proven` |
-| **Consumer Credit (G.19)** | 13 | 0.2030 (+14.2%) | 0.1369 (+42.1%) | 0.0843 (+64.4%) | -0.1187 | +50.1% | 100% (+7.85) | `fixture-proven` |
-| **Portfolio Rollup (ALL)** | **52** | **0.1989 (+14.2%)** | **0.1426 (+38.5%)** | **0.1049 (+54.7%)** | **-0.0940** | **+40.5%** | **92% (+7.14)** | `fixture-proven` |
+| **Labor (U-3 / NFP)** | 13 | 0.2345 (+0.9%) | 0.2074 (+12.4%) | 0.1757 (+25.8%) | -0.0588 | +24.8% | 85% (+1.82) | `fixture-proven` |
+| **Consumer Credit (G.19)** | 13 | 0.1999 (+6.2%) | 0.1446 (+32.1%) | 0.1058 (+50.3%) | -0.0941 | +44.2% | 100% (+7.85) | `fixture-proven` |
+| **Portfolio Rollup (ALL)** | **52** | **0.1989 (+12.1%)** | **0.1445 (+36.2%)** | **0.1103 (+51.3%)** | **-0.0886** | **+39.1%** | **92% (+7.14)** | `fixture-proven` |
 
 ## Notices
 
