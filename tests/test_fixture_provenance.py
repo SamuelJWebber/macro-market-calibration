@@ -66,6 +66,8 @@ def test_checked_records_cite_public_sources_only(payload: dict) -> None:
     by_id = {e["event_id"]: e for e in payload["events"]}
     assert by_id["G19-2026-05"]["value_check"]["status"] == "checked"
     assert by_id["G19-2024-11"]["value_check"]["status"] == "checked"
+    for event_id in ("FOMC-2026-03", "FOMC-2026-09", "LABOR-2026-09", "LABOR-2025-11"):
+        assert by_id[event_id]["value_check"]["status"] == "checked"
     for event_id in ("G19-2024-03", "G19-2026-02"):
         assert by_id[event_id]["value_check"]["status"] == "unverified"
 

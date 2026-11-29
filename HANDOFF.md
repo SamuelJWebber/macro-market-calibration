@@ -4,7 +4,7 @@ Last updated: 2026-11-29 (branch `claude/work-orders-2026-11-29`, not on `main`)
 
 ## Current state
 - `main` is still v0.2.0 (`de31f32`): the public page there shows hand-entered probabilities as calibration results and carries wrong facts.
-- The branch holds the correction (WO-MARKET-CALIBRATION-2). **Merging it changes the public page and needs Sam's yes** (asked once in the work-order session; no answer recorded yet).
+- The branch holds the correction (WO-MARKET-CALIBRATION-2). **Merging changes the public page and needed Sam's yes** (Sam said yes; `main` was fast-forwarded to 269007f. The later `checked` flip is on the branch only).
 - Tests: `python -m pytest` → 41 passed (34 before plus 7 in `tests/test_fixture_provenance.py`). `python -m macro_cal.pipeline` rebuilds `docs/` byte-identically (`git diff --exit-code docs/index.html docs/summary.json` clean). Run with `PYTHONPATH=src` unless the package is installed.
 - Scores with the corrections: Brier 0.1445 (REL 0.0312, RES 0.1131, UNC 0.2263), ECE 0.1362; FOMC 0.0646, CPI 0.1613, LABOR 0.2074 (two flips cancel), CREDIT_G19 0.1446; paired ΔBSS(1d−30d) +39.1% (30d 0.1989 → 1d 0.1103). These match the work order's expected numbers.
 
@@ -21,13 +21,12 @@ Last updated: 2026-11-29 (branch `claude/work-orders-2026-11-29`, not on `main`)
 - Evidence tiers untouched (all `fixture-proven`). No Kalshi or Polymarket prices fetched or scored (that is R-024/R-022's claim).
 
 ## What was and was not checked (be precise)
-- **Checked in this session** against stored ALFRED data: G19-2026-05 (DRCCLACBS vintage 2026-05-19, 2026-Q1 = 2.92), G19-2024-11 (vintage 2024-11-20, 2024-Q3 = 3.23), and the three release dates (ALFRED CPI and Employment Situation release lists, created 2026-11-09). The atlas copies were read, but the fixture cites only the public ALFRED series.
-- **Applied but not re-read here, so marked `unverified`:** the two FOMC records (Fed statements) and the two UNRATE records (FRED UNRATE as of 2026-11-21). `add_repo` for `fed-language-watch` and `credit-card-data` was denied in this session, so their numbers come from the work order's evaluation. Re-check them when the sources are reachable, then flip status to `checked`.
-- All other values (including G19-2024-03 and G19-2026-02, where the latest REVOLSL vintage disagrees but G.19 revisions can be large) stay `unverified`.
+- **Checked** (`value_check.status = checked`), 2026-11-29, against stored public data: G19-2026-05 (ALFRED DRCCLACBS vintage 2026-05-19, 2026-Q1 = 2.92) and G19-2024-11 (vintage 2024-11-20, 2024-Q3 = 3.23); the 3 release dates (ALFRED CPI and Employment Situation release lists, created 2026-11-09); both FOMC records (statements of 2026-03-18 and 2026-09-16, from the public `fed-language-watch` archive); both UNRATE records (Nov 2025 = 4.5, Sep 2026 = 4.2, latest vintage in the public `credit-card-data` snapshot).
+- **Everything else stays `unverified`**, including G19-2024-03 and G19-2026-02 (the latest REVOLSL vintage disagrees, but G.19 revisions can be large). The UNRATE check is latest vintage; first prints were not compared.
 
 ## Next steps
 1. Sam's call: put the branch on `main` (public page changes), or keep it on the branch.
-2. Re-read the Fed statements for 2026-03 and 2026-09 and UNRATE for 2025-11 and 2026-09; mark `checked`.
+2. Check the other 44 values (per-vintage), or leave them `unverified`.
 3. v0.3 step 2 (Core PCE, `PCEPILFE`) waits for a sourced probability set (R-024's output via the registry); more hand-entered probabilities would add nothing.
 4. v0.3 step 1 (FRED workflow) needs Sam's FRED key and a per-vintage, per-event comparison; `fetch-fred` reads only each series' latest point.
 5. v0.3 step 3 (rolling recalibration) waits for a sourced set; on 52 illustrative points it shows code, not evidence.

@@ -335,10 +335,9 @@
       },
       "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
       "value_check": {
-        "status": "unverified",
-        "source": "Federal Reserve FOMC statement of 2026-03-18 (federalreserve.gov)",
-        "vintage": "statement text; not re-read when this record was corrected",
-        "note": "Corrected per work-order evaluation of the statement: range maintained at 3-1/2 to 3-3/4 percent."
+        "status": "checked",
+        "source": "Federal Reserve FOMC statement (federalreserve.gov), as archived in the public fed-language-watch repository, results/statement_bodies_full.json",
+        "vintage": "statement of 2026-03-18: maintain the target range at 3-1/2 to 3-3/4 percent"
       }
     },
     {
@@ -363,10 +362,9 @@
       },
       "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
       "value_check": {
-        "status": "unverified",
-        "source": "Federal Reserve FOMC statement of 2026-09-16 (federalreserve.gov)",
-        "vintage": "statement text; not re-read when this record was corrected",
-        "note": "Corrected per work-order evaluation of the statement: range raised to 3-3/4 to 4 percent."
+        "status": "checked",
+        "source": "Federal Reserve FOMC statement (federalreserve.gov), as archived in the public fed-language-watch repository, results/statement_bodies_full.json",
+        "vintage": "statement of 2026-09-16: raise the target range by 1/4 percentage point to 3-3/4 to 4 percent"
       }
     },
     {
@@ -1043,10 +1041,9 @@
       },
       "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
       "value_check": {
-        "status": "unverified",
-        "source": null,
-        "vintage": null,
-        "note": "Value not checked; release date checked separately."
+        "status": "checked",
+        "source": "FRED UNRATE (https://fred.stlouisfed.org/series/UNRATE), latest vintage, as archived in the public credit-card-data repository, data/raw/fred/latest/UNRATE.json",
+        "vintage": "Nov 2025 = 4.5 (latest vintage; first print not on file)"
       },
       "release_date_check": {
         "status": "checked",
@@ -1103,10 +1100,9 @@
       },
       "forecast_source": "illustrative: hand-entered; no venue, contract or timestamp",
       "value_check": {
-        "status": "unverified",
-        "source": "FRED UNRATE (https://fred.stlouisfed.org/series/UNRATE) as of 2026-11-21",
-        "vintage": "Sep 2026 = 4.2; not re-read when this record was corrected",
-        "note": "Corrected per work-order evaluation; threshold <= 4.2 is YES."
+        "status": "checked",
+        "source": "FRED UNRATE (https://fred.stlouisfed.org/series/UNRATE), latest vintage, as archived in the public credit-card-data repository, data/raw/fred/latest/UNRATE.json",
+        "vintage": "Sep 2026 = 4.2 (snapshot's last observation is 2026-10-01)"
       }
     },
     {
