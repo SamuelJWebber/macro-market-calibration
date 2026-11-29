@@ -1,20 +1,37 @@
 # HANDOFF — macro-market-calibration
 
-Last updated: 2026-11-23
+Last updated: 2026-11-29 (branch `claude/work-orders-2026-11-29`, not on `main`)
 
-## Current state (what is true right now)
-- **v0.2.0 shipped and verified locally**:
-  - `data/fixtures/macro_events_benchmark.json`: all 52 `fixture-proven` macro catalyst events (13 `FOMC`, 13 `CPI`, 13 `LABOR`, 13 `CREDIT_G19`) now carry paired `horizon_forecasts` (`30d`, `7d`, `1d`) with `horizon_forecasts["7d"] == forecast_prob` identically preserved across all v0.1 7-day metrics.
-  - `src/macro_cal/metrics.py`: added `HorizonScorecard`, `PairedHorizonComparison`, and `paired_horizon_comparison()` computing paired `30d` vs `7d` vs `1d` Murphy Brier decompositions, exact constant-uncertainty paired skill improvement (`BSS_1d - BSS_30d == (BS_30d - BS_1d) / UNC` within `1e-12`), Murphy `ΔREL / ΔRES`, event-level win rates, and paired Student-t statistics. Portfolio rollup improves from `30d BS=0.1989 (+14.2% BSS)` -> `7d BS=0.1426 (+38.5% BSS)` -> `1d BS=0.1049 (+54.7% BSS)` (`ΔBSS = +40.5%`, `48/52` events improved, `t = +7.14`).
-  - `src/macro_cal/fred.py` & `src/macro_cal/pipeline.py`: added optional key-aware `macro-cal fetch-fred` CLI subcommand reading `FRED_API_KEY` from the environment to verify `DFEDTARU`, `CPILFESL`, `UNRATE`, and `REVOLSL` with `--dry-run`, credential redaction (`api_key=REDACTED`), originating-agency attribution (BLS for CPI/Labor, Fed Board for FOMC/G.19), missing `"."` handling, and fail-closed validation. Default `python -m macro_cal.pipeline` / `macro-cal` build invocation remains 100% backward-compatible.
-  - `src/macro_cal/render.py`, `docs/index.html`, `docs/summary.json`: added `#horizon-section` featuring inline SVG **Multi-Horizon Brier Decay Curve (`30d → 7d → 1d`)**, inline SVG **Paired Skill Improvement (`BSS_1d − BSS_30d`)** chart, Paired Multi-Horizon comparison table, Portfolio Murphy-by-Horizon decomposition table, and `30d → 7d → 1d` event audit paths (zero external CDN, deterministic LF output).
-  - `tests/`: expanded `test_metrics.py`, `test_pipeline_and_render.py` (incl. README benchmark + multi-horizon regression checks), `test_no_leaks.py`, and added `tests/test_fred.py` (strictly offline with `urllib.request.urlopen` monkeypatched to fail immediately on any network call).
+## Current state
+- `main` is still v0.2.0 (`de31f32`): the public page there shows hand-entered probabilities as calibration results and carries wrong facts.
+- The branch holds the correction (WO-MARKET-CALIBRATION-2). **Merging it changes the public page and needs Sam's yes** (asked once in the work-order session; no answer recorded yet).
+- Tests: `python -m pytest` → 41 passed (34 before plus 7 in `tests/test_fixture_provenance.py`). `python -m macro_cal.pipeline` rebuilds `docs/` byte-identically (`git diff --exit-code docs/index.html docs/summary.json` clean). Run with `PYTHONPATH=src` unless the package is installed.
+- Scores with the corrections: Brier 0.1445 (REL 0.0312, RES 0.1131, UNC 0.2263), ECE 0.1362; FOMC 0.0646, CPI 0.1613, LABOR 0.2074 (two flips cancel), CREDIT_G19 0.1446; paired ΔBSS(1d−30d) +39.1% (30d 0.1989 → 1d 0.1103). These match the work order's expected numbers.
 
-## Evidence tiers
-- **fixture-proven**: All 52 benchmark events (`30d`/`7d`/`1d` horizons), Murphy & paired horizon mathematical identities, `--dry-run` FRED request verification, pipeline validation rules, and rendered `docs/index.html` / `docs/summary.json`.
-- **seen on the data / seen live**: `macro-cal fetch-fred` upgrades verified series to `seen on the data` only when executed live against FRED with a configured `FRED_API_KEY` (intentionally excluded from default CI/pytest so tests stay 100% deterministic and offline).
+## What changed on the branch
+- Eight records corrected in `data/fixtures/macro_events_benchmark.json`:
+  - FOMC-2026-03: title now a hold; value "3.75% upper bound (hold, 3.50-3.75%)".
+  - FOMC-2026-09: value "4.00% upper bound (+25 bps hike to 3.75-4.00%)".
+  - CPI-2025-09 release 2025-10-24; CPI-2026-01 release 2026-02-13; LABOR-2025-11 release 2025-12-16.
+  - G19-2026-05: 2.92%, outcome 0 → 1. G19-2024-11: 3.23%.
+  - LABOR-2026-09: 4.2%, outcome 0 → 1. LABOR-2025-11: 4.5% (latest vintage), outcome 1 → 0.
+- New dataset field `forecast_provenance`; new per-event `forecast_source` ("illustrative: hand-entered; no venue, contract or timestamp") and `value_check` (`checked` or `unverified`, with source and vintage). Release-date corrections also carry `release_date_check`.
+- `validate_event_record()` requires a non-empty `forecast_source` and a valid `value_check` (a `checked` one must cite source and vintage).
+- `render.py`: amber "Illustrative probabilities" banner under the page title, from `forecast_provenance`. `pipeline.py` notices reworded to say what was checked. README opens with the illustrative note; both tables regenerated.
+- Evidence tiers untouched (all `fixture-proven`). No Kalshi or Polymarket prices fetched or scored (that is R-024/R-022's claim).
 
-## Next steps (v0.3)
-1. Configure an optional manual `workflow_dispatch` GitHub Action with `FRED_API_KEY` repository secret to run `macro-cal fetch-fred --json` against live FRED endpoints and archive a `seen on the data` verification snapshot.
-2. Expand benchmark coverage to BEA Core PCE (`PCEPILFE`) releases once the upcoming `CAL-BEA-PIO-2026-11` / `2026-12` prints settle, crediting the U.S. Bureau of Economic Analysis directly.
-3. Add rolling out-of-sample Platt / isotonic recalibration diagnostics alongside raw market reliability curves.
+## What was and was not checked (be precise)
+- **Checked in this session** against stored ALFRED data: G19-2026-05 (DRCCLACBS vintage 2026-05-19, 2026-Q1 = 2.92), G19-2024-11 (vintage 2024-11-20, 2024-Q3 = 3.23), and the three release dates (ALFRED CPI and Employment Situation release lists, created 2026-11-09). The atlas copies were read, but the fixture cites only the public ALFRED series.
+- **Applied but not re-read here, so marked `unverified`:** the two FOMC records (Fed statements) and the two UNRATE records (FRED UNRATE as of 2026-11-21). `add_repo` for `fed-language-watch` and `credit-card-data` was denied in this session, so their numbers come from the work order's evaluation. Re-check them when the sources are reachable, then flip status to `checked`.
+- All other values (including G19-2024-03 and G19-2026-02, where the latest REVOLSL vintage disagrees but G.19 revisions can be large) stay `unverified`.
+
+## Next steps
+1. Sam's call: put the branch on `main` (public page changes), or keep it on the branch.
+2. Re-read the Fed statements for 2026-03 and 2026-09 and UNRATE for 2025-11 and 2026-09; mark `checked`.
+3. v0.3 step 2 (Core PCE, `PCEPILFE`) waits for a sourced probability set (R-024's output via the registry); more hand-entered probabilities would add nothing.
+4. v0.3 step 1 (FRED workflow) needs Sam's FRED key and a per-vintage, per-event comparison; `fetch-fred` reads only each series' latest point.
+5. v0.3 step 3 (rolling recalibration) waits for a sourced set; on 52 illustrative points it shows code, not evidence.
+
+## Notes
+- CI (`ci.yml`) runs pytest and a deterministic rebuild; its run status was not visible from the cloud session.
+- Commits carry the GitHub noreply address; `tests/test_no_leaks.py` passes.
