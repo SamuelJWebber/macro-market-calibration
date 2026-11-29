@@ -1,9 +1,9 @@
 # HANDOFF — macro-market-calibration
 
-Last updated: 2026-11-29 (branch `claude/work-orders-2026-11-29`, not on `main`)
+Last updated: 2026-11-29 (branch `claude/work-orders-2026-11-29`; `main` at 269007f holds all but the last commit)
 
 ## Current state
-- `main` is still v0.2.0 (`de31f32`): the public page there shows hand-entered probabilities as calibration results and carries wrong facts.
+- `main` is at 269007f (the correction, live on the public page). Branch is one commit ahead (3cc055b): it flips the FOMC and UNRATE `value_check` to `checked`. Putting that on `main` needs Sam's yes.
 - The branch holds the correction (WO-MARKET-CALIBRATION-2). **Merging changes the public page and needed Sam's yes** (Sam said yes; `main` was fast-forwarded to 269007f. The later `checked` flip is on the branch only).
 - Tests: `python -m pytest` → 41 passed (34 before plus 7 in `tests/test_fixture_provenance.py`). `python -m macro_cal.pipeline` rebuilds `docs/` byte-identically (`git diff --exit-code docs/index.html docs/summary.json` clean). Run with `PYTHONPATH=src` unless the package is installed.
 - Scores with the corrections: Brier 0.1445 (REL 0.0312, RES 0.1131, UNC 0.2263), ECE 0.1362; FOMC 0.0646, CPI 0.1613, LABOR 0.2074 (two flips cancel), CREDIT_G19 0.1446; paired ΔBSS(1d−30d) +39.1% (30d 0.1989 → 1d 0.1103). These match the work order's expected numbers.
@@ -25,7 +25,7 @@ Last updated: 2026-11-29 (branch `claude/work-orders-2026-11-29`, not on `main`)
 - **Everything else stays `unverified`**, including G19-2024-03 and G19-2026-02 (the latest REVOLSL vintage disagrees, but G.19 revisions can be large). The UNRATE check is latest vintage; first prints were not compared.
 
 ## Next steps
-1. Sam's call: put the branch on `main` (public page changes), or keep it on the branch.
+1. Sam's call: fast-forward `main` to 3cc055b (flips four `value_check` statuses to `checked`; the page's data changes slightly).
 2. Check the other 44 values (per-vintage), or leave them `unverified`.
 3. v0.3 step 2 (Core PCE, `PCEPILFE`) waits for a sourced probability set (R-024's output via the registry); more hand-entered probabilities would add nothing.
 4. v0.3 step 1 (FRED workflow) needs Sam's FRED key and a per-vintage, per-event comparison; `fetch-fred` reads only each series' latest point.
