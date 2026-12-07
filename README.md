@@ -4,9 +4,11 @@
 
 > **The forecast probabilities in this repository are illustrative.** They were entered by hand: no event names a venue, contract or timestamp, and none is a Kalshi, Polymarket or other market price. The scores below show the calibration method, not market or forecaster performance. Each event's `value_check` field records whether its realized value was checked against a public release (`checked`) or not yet (`unverified`).
 
+> **Corrected 2026-11-29.** Eight records had wrong facts (two FOMC decisions, three release dates, two G.19 rates, two UNRATE values; three outcomes flipped). With them corrected the 52-event 7-day Brier is **0.1445** (REL 0.0312, RES 0.1131, UNC 0.2263), ECE 0.1362, paired ΔBSS(1d−30d) +39.1%. The FOMC and UNRATE values were checked against public sources on 2026-11-29 (`value_check`).
+
 A pure-Python 3.12 calibration, multi-horizon decay, and provenance toolkit plus self-contained static dashboard (`docs/index.html`) that evaluates probability forecasts across public U.S. macroeconomic catalysts: **FOMC rate decisions**, **BLS Core CPI surprises**, **BLS Employment Situation (U-3 unemployment & nonfarm payrolls)**, and **Federal Reserve G.19 revolving consumer credit & commercial bank card performance**.
 
-Live page: https://samueljwebber.github.io/macro-market-calibration/
+Dashboard: [`docs/index.html`](docs/index.html), self-contained (download and open it, or run `python -m macro_cal.pipeline`). GitHub Pages is not enabled for this repository (checked 2026-12-07), so the earlier `samueljwebber.github.io/macro-market-calibration/` link returned 404.
 
 ## How It Bridges `market-calibration-atlas` and `credit-card-data`
 
