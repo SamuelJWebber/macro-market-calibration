@@ -6,14 +6,10 @@ or left ready, nothing new is started. Rewritten 2026-12-07 on branch `claude/wo
 
 ## Open findings and parked branches (as of 2026-12-07)
 
-- **Ready, not merged: `claude/work-orders-2026-11-29`** (0 behind `main`). Its commits over `main` (`269007f`):
-  `3cc055b` flips the two FOMC and two UNRATE `value_check` entries to `checked` (sources cited), `882e3c8` and the
-  2026-12-07 commits update README and this HANDOFF. **The merge is a fast-forward of `main` to the branch tip.**
-  On the branch, 2026-12-07 (Windows, Python 3.12.10, pytest 9.2.0, `PYTHONPATH=src`): `python -m pytest`
-  **41 passed**; `python -m macro_cal.pipeline` rebuilds `docs/index.html` and `docs/summary.json` byte-identically.
-  `main` alone: 41 passed. Waits on Sam's yes.
-- **`main`'s own HANDOFF.md is stale** until that merge: it still says `main` is v0.2.0 with wrong facts. That is
-  false since `269007f` (2026-11-29), which put the correction on `main`.
+- **Merged 2026-12-08: `claude/work-orders-2026-11-29`** went to `main` as a fast-forward (`269007f` to `2a5aeea`)
+  after a review of the diff. It flips the two FOMC and two UNRATE `value_check` entries to `checked` (sources
+  cited) and updates README and this HANDOFF. On the branch, 2026-12-07: `python -m pytest` 41 passed and
+  `python -m macro_cal.pipeline` rebuilt `docs/index.html` and `docs/summary.json` byte-identically.
 - **No live page.** The README linked `https://samueljwebber.github.io/macro-market-calibration/`; it returned 404 on
   2026-12-07 (Pages not enabled, no copy in the site repository). The branch's README now points at
   `docs/index.html`. Turning Pages on is Sam's call (it publishes the dashboard).
