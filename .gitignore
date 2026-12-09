@@ -12,3 +12,6 @@ build/
 .env
 .DS_Store
 Thumbs.db
+
+# raw EIA downloads (see data/oil/sources.json)
+data/oil/raw/

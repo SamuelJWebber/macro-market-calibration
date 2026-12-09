@@ -1,0 +1,451 @@
+{
+  "compiled": "2026-12-09",
+  "question": "How often has the FOMC made a rate decision that went against what the market priced at 80% or more shortly (1-7 days) before the meeting? Hypothesis: almost never, because the Fed guides markets toward its decision before it is announced, so a well-calibrated Fed-decision market mostly reflects Fed communication rather than independent market foresight.",
+  "cme_fedwatch_terms": {
+    "summary": "CME's Data Terms of Use allow CME data on its website to be used only in the form presented there and only for personal, non-commercial use; uses such as AI/ML training or building financial products need CME's prior written consent, the website licence is personal, non-transferable and non-sublicensable, and redistribution of market data is handled through CME's paid Information License Agreement. Nothing found grants a right to republish a historical FedWatch probability series in a public repository, so the safe reading is that it is not allowed without a licence; the FedWatch page itself asks media to attribute any probability they report to CME FedWatch, which supports citing single probabilities as reported by news outlets. The CME pages timed out when fetched, so this rests on search-result text of the pages, not a full read.",
+    "source_url": "https://www.cmegroup.com/trading/market-data-explanation-disclaimer.html",
+    "related_urls": [
+      "https://www.cmegroup.com/files/terms-of-use.pdf",
+      "https://www.cmegroup.com/tools-information/cme-website-terms-of-use.html",
+      "https://www.cmegroup.com/market-data/license-data/information-policies.html",
+      "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html"
+    ],
+    "source_checked": "snippet"
+  },
+  "literature": [
+    {
+      "citation": "Kuttner, Kenneth N. (2001). Monetary policy surprises and interest rates: Evidence from the Fed funds futures market. Journal of Monetary Economics 47(3), 523-544. DOI 10.1016/S0304-3932(01)00055-1. Working-paper version: Federal Reserve Bank of New York Staff Report 99 (February 2000).",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr99.pdf",
+      "finding": "Uses the one-day change in fed funds futures to split each target change into an expected and an unexpected part; bond yields barely respond to the expected part and respond strongly to the surprise. Table 2 covers 42 target changes from June 1989 to February 2000. For the 15 changes made at scheduled meetings from February 1994 to February 2000 the unexpected part never exceeded 14 bp in absolute size (largest: +14 bp on 1994-08-16 and 1994-11-15, +13 bp on 1994-05-17, +12 bp on 1994-02-04). With 25 bp steps, contradicting 80% pricing would need a surprise of roughly 20 bp or more, so none of those 15 qualifies. The only near-complete surprise after 1994 in the table is the intermeeting cut of 1998-10-15 (-25 bp actual, -26 bp unexpected). Kuttner also notes that many cuts in late 1991 and 1992 caught markets by surprise, before the FOMC began announcing decisions in 1994.",
+      "source_checked": "fetched"
+    },
+    {
+      "citation": "Gurkaynak, Refet S., Brian Sack and Eric T. Swanson (2005). Do Actions Speak Louder Than Words? The Response of Asset Prices to Monetary Policy Actions and Statements. International Journal of Central Banking 1(1), 55-93.",
+      "url": "https://sites.socsci.uci.edu/~swanson2/papers/facts.pdf",
+      "finding": "Using intraday fed funds futures for announcements from 1990 to 2004, finds two factors are needed: a current-rate surprise and a future-path factor driven mainly by statements, and statements move longer-term yields far more than the rate action. Examples: the 2004-01-28 hold was fully anticipated yet produced one of the largest Treasury moves in their sample because of statement wording; the 2003-06-25 scheduled 25 bp cut counted as a 13 bp tightening surprise because many participants expected 50 bp. Supports the view that the rate decision itself is mostly priced and the news is in the guidance.",
+      "source_checked": "fetched"
+    },
+    {
+      "citation": "Poole, William, Robert H. Rasche and Daniel L. Thornton (2002). Market Anticipations of Monetary Policy Actions. Federal Reserve Bank of St. Louis Review 84(4), 65-94.",
+      "url": "https://files.stlouisfed.org/files/htdocs/publications/review/02/07/65-94PooleRasche.pdf",
+      "finding": "Using fed funds futures, finds that greater Fed transparency, including immediate announcement of decisions from February 1994, significantly increased the market's ability to anticipate Fed actions; February 1994 is treated as the dividing line.",
+      "source_checked": "snippet"
+    },
+    {
+      "citation": "Poole, William and Robert H. Rasche (2003). The Impact of Changes in FOMC Disclosure Practices on the Transparency of Monetary Policy: Are Markets and the FOMC Better Synched? Federal Reserve Bank of St. Louis Review 85(1), 1-10.",
+      "url": "https://files.stlouisfed.org/files/htdocs/publications/review/03/01/PooleRasche.pdf",
+      "finding": "Concludes that policy actions at regularly scheduled FOMC meetings, particularly since February 1994, are generally anticipated and generate little if any news; the larger surprises come from unscheduled (intermeeting) moves.",
+      "source_checked": "snippet"
+    },
+    {
+      "citation": "Poole, William (2001). Predicting the Fed. President's Message, The Regional Economist, Federal Reserve Bank of St. Louis, January 2001.",
+      "url": "https://www.stlouisfed.org/publications/regional-economist/january-2001/predicting-the-fed",
+      "finding": "A sitting Reserve Bank president summarises his research: since 1994 the futures market has become better at predicting FOMC actions, often weeks ahead, in both direction and size; he calls the early-January 2001 intermeeting cut an exception. No numbers given.",
+      "source_checked": "fetched"
+    },
+    {
+      "citation": "Lange, Joe, Brian Sack and William Whitesell (2003). Anticipations of Monetary Policy in Financial Markets. Journal of Money, Credit and Banking 35(6), 889-909. DOI 10.1353/mcb.2003.0044. Earlier: FEDS 2001-24.",
+      "url": "https://www.federalreserve.gov/econres/feds/anticipations-of-monetary-policy-in-financial-markets.htm",
+      "finding": "From the late 1980s and early 1990s, Treasury bill and futures rates began to anticipate fed funds target changes months in advance; part of the gain is linked to FOMC practices such as gradual adjustment and greater transparency about policy intentions.",
+      "source_checked": "snippet"
+    },
+    {
+      "citation": "Swanson, Eric T. (2006). Have Increases in Federal Reserve Transparency Improved Private Sector Interest Rate Forecasts? Journal of Money, Credit and Banking 38(3), 791-819. Earlier: FEDS 2004-06.",
+      "url": "https://ideas.repec.org/a/mcb/jmoncb/v38y2006i3p791-819.html",
+      "finding": "Since the late 1980s markets and private forecasters predict the funds rate better out to several months, are less surprised by Fed announcements, are more certain ex ante (options-implied) and less dispersed; no similar improvement in GDP or inflation forecasts, pointing to Fed transparency as the cause.",
+      "source_checked": "snippet"
+    },
+    {
+      "citation": "Bauer, Michael D. and Eric T. Swanson (2023). A Reassessment of Monetary Policy Surprises and High-Frequency Identification. NBER Macroeconomics Annual 2022, vol. 37, 87-155; NBER Working Paper 29939.",
+      "url": "https://www.nber.org/papers/w29939",
+      "finding": "High-frequency FOMC surprises are partly predictable from public data released before the meeting, which they explain as the Fed responding to news that markets had not fully priced. Adding Chair speeches roughly doubles the number and importance of policy announcements, consistent with much of the information reaching markets before the meeting.",
+      "source_checked": "snippet"
+    },
+    {
+      "citation": "Neely, Christopher J. (2026). An Analysis of the Literature on Monetary Policy Shocks. Federal Reserve Bank of St. Louis Working Paper 2026-023B, September 2026. DOI 10.20955/wp.2026.023.",
+      "url": "https://s3.amazonaws.com/real.stlouisfed.org/wp/2026/2026-023.pdf",
+      "finding": "Survey; notes the FOMC began announcing decisions on 1994-02-04 and stating the target explicitly on 1995-07-06, which made futures-based surprise measurement possible, and summarises Kuttner (2001): a 100 bp surprise moved the ten-year yield about 30 bp while anticipated changes had little effect.",
+      "source_checked": "fetched"
+    },
+    {
+      "citation": "Bloomberg News (2019-09-05). History Shows Traders Get What They Want With Fed Rate Cuts.",
+      "url": "https://www.bloomberg.com/news/articles/2019-09-05/with-fed-rate-cuts-history-shows-traders-get-what-they-want",
+      "finding": "Bloomberg-compiled data back to 1994: whenever an easing was at least 50% priced a few days before a decision, the Fed cut. Exceptions to obeying traders in the other direction: in 1994-95 Greenspan sometimes held when a hike was expected or hiked more than priced, and in 2008 markets priced hikes while the Fed cut. Read via a syndicated copy at uk.investing.com/news/stock-market-news/history-shows-traders-get-what-they-wantwith-fed-rate-cuts-1956311; no count of instances given.",
+      "source_checked": "fetched"
+    },
+    {
+      "citation": "Xie, Ye and Anya Andrianova (2026-09-15). History Shows Fed Will Deliver Rate Hike Markets Locked In. Bloomberg News (via Bloomberg Government).",
+      "url": "https://news.bgov.com/banking-law/history-shows-fed-will-deliver-rate-hike-markets-locked-in-1",
+      "finding": "With swaps pricing about 94% (about 23 bp) for a 25 bp hike on 2026-09-16, Bloomberg-compiled data back to 2008 show the Fed has always delivered a hike when expectations were that high. No numeric threshold or count of instances in the readable text; a Deutsche Bank futures analysis is cited but cut off.",
+      "source_checked": "fetched"
+    },
+    {
+      "citation": "Lyngen, Ian (BMO Capital Markets), as reported by ZeroHedge (2026-07-29), Warsh Fed Delivers Biggest Non-Cut Surprise In Decades.",
+      "url": "https://www.zerohedge.com/markets/warsh-fed-delivers-biggest-non-cut-surprise-decades",
+      "finding": "Since 2015 market pricing the day before an FOMC announcement has missed the actual rate decision by 2.4 bp on average (instrument not stated). The headline's surprise claim is not supported by the article's own numbers: a hike was priced at about one in three, so the hold was the favoured outcome.",
+      "source_checked": "fetched"
+    },
+    {
+      "citation": "Fischer, Stanley (2017-04-17). Monetary Policy Expectations and Surprises. Speech at Columbia University SIPA, New York. Board of Governors of the Federal Reserve System.",
+      "url": "https://www.federalreserve.gov/newsevents/speech/fischer20170417a.htm",
+      "finding": "Vice Chair says managing expectations is central to implementing policy and clear communication of the outlook and likely path helps avoid unintended market reactions; surprises that contradict strongly held beliefs are more disruptive than those that confirm loosely held ones; fear of surprising markets should not stop the Fed from setting the right path. Cites the 2013 taper tantrum. No count of surprises.",
+      "source_checked": "fetched"
+    },
+    {
+      "citation": "Bernanke, Ben S. (2004-01-03). Fedspeak. Remarks at the American Economic Association meetings, San Diego.",
+      "url": "https://www.federalreserve.gov/boarddocs/speeches/2004/200401032/default.htm",
+      "finding": "Governor notes that short-horizon policy has become more predictable, citing Lange, Sack and Whitesell on bills and fed funds futures, and argues the Fed should make information symmetric with markets and make long-horizon policy predictable. No numbers.",
+      "source_checked": "fetched"
+    },
+    {
+      "citation": "NPR transcript (2026), describing Fed practice since Bernanke.",
+      "url": "https://www.npr.org/transcripts/nx-s1-5961458",
+      "finding": "Reports that Fed chairs since Bernanke in the Great Recession, including Powell, followed a playbook of avoiding surprises by signalling moves well in advance. Journalistic summary, not a Fed statement.",
+      "source_checked": "snippet"
+    },
+    {
+      "citation": "Wahl, John (2021-05-12). A Brief, Modern History of Surprise Fed Announcements. OneBridge Wealth blog.",
+      "url": "https://www.onebridgewealth.com/blog/a-brief-modern-history-of-surprise-fed-announcements",
+      "finding": "Lists surprise or emergency moves since 1990: April 1994, October 1998, 2001-01-03, 2001-09-17, 2008-10-08 and 2020-03-03; most are intermeeting moves. Gives no market probabilities. Practitioner blog, low weight.",
+      "source_checked": "fetched"
+    }
+  ],
+  "meetings": [
+    {
+      "date": "2025-01-29",
+      "scheduled": true,
+      "decision": "hold at 4.25-4.50%",
+      "market_prob_of_actual_outcome": 0.995,
+      "prob_measured": "2025-01-29",
+      "prob_source": "CoinGape (citing CME FedWatch)",
+      "prob_source_url": "https://coingape.com/us-fomc-meeting-2025-live-updates-will-federal-reserve-interest-rate-remain-unchanged-this-year",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250129a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Figure given during the meeting's second day, no time stated. Low-authority outlet; other previews in search results give 97-99%."
+    },
+    {
+      "date": "2025-03-19",
+      "scheduled": true,
+      "decision": "hold at 4.25-4.50%",
+      "market_prob_of_actual_outcome": 0.99,
+      "prob_measured": "2025-03-18",
+      "prob_source": "Fox Business (citing CME FedWatch)",
+      "prob_source_url": "https://www.foxbusiness.com/economy/how-many-rate-cuts-does-market-expect-year",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250319a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Article published 2025-03-18 07:00 ET; reading time not stated. Waller dissented on balance-sheet runoff, not the rate."
+    },
+    {
+      "date": "2025-05-07",
+      "scheduled": true,
+      "decision": "hold at 4.25-4.50%",
+      "market_prob_of_actual_outcome": 0.99,
+      "prob_measured": null,
+      "prob_source": "Fortune (citing CME FedWatch)",
+      "prob_source_url": "https://fortune.com/2025/05/07/federal-reserve-interest-rates-trump-tariff-uncertainty/",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250507a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Described as the pricing going into the meeting; no timestamp. Search results show about 96-97% on 2025-05-05/06."
+    },
+    {
+      "date": "2025-06-18",
+      "scheduled": true,
+      "decision": "hold at 4.25-4.50%",
+      "market_prob_of_actual_outcome": 0.999,
+      "prob_measured": "2025-06-18",
+      "prob_source": "CBS News (citing CME FedWatch)",
+      "prob_source_url": "https://www.cbsnews.com/news/fed-rate-decision-wednesday-june-powell",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250618a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Reading as of decision day."
+    },
+    {
+      "date": "2025-07-30",
+      "scheduled": true,
+      "decision": "hold at 4.25-4.50% (Bowman and Waller dissented for a 25 bp cut)",
+      "market_prob_of_actual_outcome": 0.969,
+      "prob_measured": "2025-07-29",
+      "prob_source": "Stocktwits News (citing CME FedWatch)",
+      "prob_source_url": "https://stocktwits.com/news-articles/markets/equity/fed-meeting-will-jerome-powell-announce-rate-cuts/choaGkxR5yf",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250730a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Measurement date inferred from the article's references to Tuesday trading; page carries a later update stamp."
+    },
+    {
+      "date": "2025-09-17",
+      "scheduled": true,
+      "decision": "-25 bp to 4.00-4.25% (Miran dissented for 50 bp)",
+      "market_prob_of_actual_outcome": 0.9,
+      "prob_measured": "2025-09-17",
+      "prob_source": "MNI Markets",
+      "prob_source_url": "https://www.mnimarkets.com/articles/fed-cut-pricing-for-today-inches-higher-but-still-less10percent-odds-of-50bp-cut-1758105476069",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250917a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Lower bound: MNI said under 10% odds of a 50 bp cut on the morning of the decision, with about 26.5 bp priced (roughly 94% for 25 bp). Search results show about 94% for 25 bp a few days before."
+    },
+    {
+      "date": "2025-10-29",
+      "scheduled": true,
+      "decision": "-25 bp to 3.75-4.00% (Miran for 50 bp, Schmid for no change)",
+      "market_prob_of_actual_outcome": 0.99,
+      "prob_measured": "2025-10-28",
+      "prob_source": "Decrypt (citing CME FedWatch)",
+      "prob_source_url": "https://decrypt.co/346555/bitcoin-ethereum-fed-interest-rate-cut",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251029a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Source says more than 99%."
+    },
+    {
+      "date": "2025-12-10",
+      "scheduled": true,
+      "decision": "-25 bp to 3.50-3.75% (Miran for 50 bp; Goolsbee and Schmid for no change)",
+      "market_prob_of_actual_outcome": 0.9,
+      "prob_measured": "2025-12-10",
+      "prob_source": "Fortune (citing CME FedWatch)",
+      "prob_source_url": "https://fortune.com/2025/12/10/fed-cut-interest-rates-2026/",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Morning of the decision. In the weeks before, pricing for this cut had swung well below 80% after the October press conference, then returned near 90% after Fed officials' remarks; an example of guidance moving the price before the meeting."
+    },
+    {
+      "date": "2026-01-28",
+      "scheduled": true,
+      "decision": "hold at 3.50-3.75% (Miran and Waller for a 25 bp cut)",
+      "market_prob_of_actual_outcome": 0.972,
+      "prob_measured": "2026-01-26",
+      "prob_source": "Stocktwits News (citing CME FedWatch)",
+      "prob_source_url": "https://stocktwits.com/news-articles/markets/equity/will-fed-cut-rates-this-week-january-2026-cme-fedwatch-experts/cmy7uWFR4h7",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Measurement date inferred from the article's context; not stated outright."
+    },
+    {
+      "date": "2026-03-18",
+      "scheduled": true,
+      "decision": "hold at 3.50-3.75% (Miran for a 25 bp cut)",
+      "market_prob_of_actual_outcome": 0.99,
+      "prob_measured": null,
+      "prob_source": "Stocktwits News (citing CME FedWatch)",
+      "prob_source_url": "https://stocktwits.com/news-articles/markets/equity/fed-holds-benchmark-interest-rates-steady-amid-iran-war-uncertainty-inflation-concerns/cZ37lVTRIWP",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Reading time not stated (article published 2026-03-18). Another search result gave 98.9% hold."
+    },
+    {
+      "date": "2026-04-29",
+      "scheduled": true,
+      "decision": "hold at 3.50-3.75% (Miran for a cut; Hammack, Kashkari and Logan dissented against the easing bias)",
+      "market_prob_of_actual_outcome": 1.0,
+      "prob_measured": "2026-04-28",
+      "prob_source": "CBS News (citing CME FedWatch)",
+      "prob_source_url": "https://www.cbsnews.com/news/fed-rate-decision-april-2026-powell-final-meeting/",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Reported as 100%, rounded."
+    },
+    {
+      "date": "2026-06-17",
+      "scheduled": true,
+      "decision": "hold at 3.50-3.75% (12-0)",
+      "market_prob_of_actual_outcome": 0.996,
+      "prob_measured": null,
+      "prob_source": "Fortune (citing CME FedWatch)",
+      "prob_source_url": "https://fortune.com/2026/06/17/kevin-warsh-first-fed-meeting-rates-steady-forward-guidance-dropped/",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+      "against_80pct_market": false,
+      "source_checked": "snippet",
+      "note": "Described as the reading ahead of the meeting; exact date not seen. Other outlets gave 96-98% in the preceding week. First meeting under Chair Warsh, who dropped forward guidance."
+    },
+    {
+      "date": "2026-07-29",
+      "scheduled": true,
+      "decision": "hold at 3.50-3.75% (Hammack, Kashkari and Logan for a 25 bp hike)",
+      "market_prob_of_actual_outcome": 0.685,
+      "prob_measured": "2026-07-28",
+      "prob_source": "economy.ac (citing CME FedWatch)",
+      "prob_source_url": "https://economy.ac/news/2026/07/202607289652",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Neither outcome was priced at 80% or more (hold about 68.5%, hike about 31.5%), so the meeting cannot count as an 80% contradiction; the favoured outcome happened. Some outlets called it a big surprise, but by the 80% test it was not."
+    },
+    {
+      "date": "2026-09-16",
+      "scheduled": true,
+      "decision": "+25 bp to 3.75-4.00% (12-0)",
+      "market_prob_of_actual_outcome": 0.94,
+      "prob_measured": "2026-09-15",
+      "prob_source": "Bloomberg News via Bloomberg Government (interest-rate swaps)",
+      "prob_source_url": "https://news.bgov.com/banking-law/history-shows-fed-will-deliver-rate-hike-markets-locked-in-1",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Swaps-based, not FedWatch. Pricing was about 60% a week earlier and rose after Fed communication, so the meeting moved into the 80%+ zone only within the last week."
+    },
+    {
+      "date": "2026-10-28",
+      "scheduled": true,
+      "decision": "hold at 3.75-4.00% (Cook and Hammack for a 25 bp hike)",
+      "market_prob_of_actual_outcome": 0.9,
+      "prob_measured": "2026-10-28",
+      "prob_source": "WealthManagement.com (citing fed funds futures)",
+      "prob_source_url": "https://www.wealthmanagement.com/fixed-income/fed-holds-rates-says-more-data-will-help-next-decision",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Lower bound: hike probability below 10% early on decision day. Hike odds had been above 70% right after the September hike and fell after speeches by Williams and Jefferson; another case of Fed talk moving the price before the meeting."
+    },
+    {
+      "date": "2022-06-15",
+      "scheduled": true,
+      "decision": "+75 bp to 1.50-1.75%",
+      "market_prob_of_actual_outcome": 0.96,
+      "prob_measured": "2022-06-13",
+      "prob_source": "CNBC (citing CME FedWatch)",
+      "prob_source_url": "https://www.cnbc.com/2022/06/13/fed-reportedly-may-hike-rates-by-three-quarters-of-a-point-this-week.html",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220615a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Not a contradiction one or two days before, but whether it counts depends on the measurement day. FedWatch put 75 bp at 3.6% on 2022-06-09 (6 days before) and 21% on 2022-06-10 after the CPI release (Inman, https://www.inman.com/2022/06/10/mortgage-rates-under-pressure-again-with-inflation-at-40-year-high/, fetched). On 2022-06-13 a Wall Street Journal report said the Fed was considering 75 bp, and by that evening FedWatch showed 96% for it. Measured 6-7 days ahead, this is a true case of going against 80%+ pricing (about 96% for 50 bp); measured 1-2 days ahead it is not. The price moved because of Fed-sourced press guidance, which supports the hypothesis about where the information comes from."
+    },
+    {
+      "date": "2024-09-18",
+      "scheduled": true,
+      "decision": "-50 bp to 4.75-5.00% (Bowman for 25 bp)",
+      "market_prob_of_actual_outcome": 0.6,
+      "prob_measured": "2024-09-16",
+      "prob_source": "Reuters via Kitco (LSEG calculation from fed funds futures)",
+      "prob_source_url": "https://www.kitco.com/news/off-the-wire/2024-09-16/us-interest-rate-futures-see-higher-odds-super-sized-fed-move",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Source says nearly 60% for 50 bp. Pricing was split, so neither outcome was at 80%; not a contradiction."
+    },
+    {
+      "date": "2003-06-25",
+      "scheduled": true,
+      "decision": "-25 bp to 1.00%",
+      "market_prob_of_actual_outcome": null,
+      "prob_measured": null,
+      "prob_source": "Gurkaynak, Sack and Swanson (2005), intraday fed funds futures",
+      "prob_source_url": "https://sites.socsci.uci.edu/~swanson2/papers/facts.pdf",
+      "decision_source_url": "https://www.federalreserve.gov/boarddocs/press/monetary/2003/20030625/default.htm",
+      "against_80pct_market": false,
+      "source_checked": "fetched",
+      "note": "Measured as a 13 bp tightening surprise because many participants expected 50 bp. If only 25 and 50 bp were in play, about 38 bp of easing was expected, implying roughly an even split between the two; this is our arithmetic, not the paper's. Not an 80% case. Decision URL taken from search results, not opened."
+    },
+    {
+      "date": "2008-12-16",
+      "scheduled": true,
+      "decision": "cut to a 0-0.25% target range (from 1.00%)",
+      "market_prob_of_actual_outcome": null,
+      "prob_measured": null,
+      "prob_source": "NPR / CNN Money reporting (no futures probability)",
+      "prob_source_url": "https://money.cnn.com/2008/12/16/news/economy/fed_decision/index.htm",
+      "decision_source_url": null,
+      "against_80pct_market": null,
+      "source_checked": "snippet",
+      "note": "Reports say investors expected a cut to either 0.25% or 0.5% and many analysts expected 0.5%; the effective rate was already trading near the new range. No sourced futures probability found, so this cannot be classified."
+    },
+    {
+      "date": "1998-10-15",
+      "scheduled": false,
+      "decision": "-25 bp to 5.00% (intermeeting)",
+      "market_prob_of_actual_outcome": null,
+      "prob_measured": null,
+      "prob_source": "Kuttner (2001), Table 2",
+      "prob_source_url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr99.pdf",
+      "decision_source_url": null,
+      "against_80pct_market": null,
+      "source_checked": "fetched",
+      "note": "Futures-implied expectation was +1 bp, so the -25 bp move was entirely unexpected (-26 bp surprise). This was the first intermeeting move since April 1994. Intermeeting moves have no scheduled decision for the market to price, so they are outside the 80% test; they are the main way the Fed has surprised markets since 1994."
+    },
+    {
+      "date": "2001-01-03",
+      "scheduled": false,
+      "decision": "-50 bp to 6.00% (intermeeting)",
+      "market_prob_of_actual_outcome": null,
+      "prob_measured": null,
+      "prob_source": "Poole (2001), St. Louis Fed Regional Economist",
+      "prob_source_url": "https://www.stlouisfed.org/publications/regional-economist/january-2001/predicting-the-fed",
+      "decision_source_url": "https://www.federalreserve.gov/boarddocs/press/general/2001/20010103/",
+      "against_80pct_market": null,
+      "source_checked": "fetched",
+      "note": "Widely reported as a surprise in both timing and size. Poole called it an exception to markets' improved ability to predict the Fed. No sourced pre-move probability; intermeeting, so outside the test."
+    },
+    {
+      "date": "2008-01-22",
+      "scheduled": false,
+      "decision": "-75 bp to 3.50% (intermeeting)",
+      "market_prob_of_actual_outcome": null,
+      "prob_measured": null,
+      "prob_source": null,
+      "prob_source_url": null,
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20080122b.htm",
+      "against_80pct_market": null,
+      "source_checked": "fetched",
+      "note": "Emergency cut a week before the scheduled 2008-01-29/30 meeting, after a global equity sell-off; reports say analysts had expected about 50 bp at the scheduled meeting. No sourced probability; intermeeting, so outside the test."
+    },
+    {
+      "date": "2020-03-03",
+      "scheduled": false,
+      "decision": "-50 bp to 1.00-1.25% (intermeeting)",
+      "market_prob_of_actual_outcome": null,
+      "prob_measured": null,
+      "prob_source": "Bloomberg reporting (2020-03-02/03) via search results",
+      "prob_source_url": "https://www.bnnbloomberg.ca/surging-fed-cut-bets-spur-biggest-libor-drop-since-2008-crisis-1.1398646",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200303a.htm",
+      "against_80pct_market": null,
+      "source_checked": "snippet",
+      "note": "Markets already priced a 50 bp cut at the 2020-03-17/18 meeting; the surprise was the timing, not the size. Intermeeting, so outside the test."
+    },
+    {
+      "date": "2020-03-15",
+      "scheduled": false,
+      "decision": "-100 bp to 0-0.25% (Sunday intermeeting)",
+      "market_prob_of_actual_outcome": null,
+      "prob_measured": null,
+      "prob_source": "FOMC minutes of 2020-03-15",
+      "prob_source_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200315.htm",
+      "decision_source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm",
+      "against_80pct_market": null,
+      "source_checked": "snippet",
+      "note": "Minutes say fed funds futures implied a full 1 percentage point cut at the upcoming scheduled meeting, so the size matched pricing and only the timing was early."
+    }
+  ],
+  "count": {
+    "window": "Scheduled FOMC rate decisions 2025-01-29 through 2026-10-28 (15 meetings; the 2025-08-22 notation vote was not a rate decision, and the 2026-12-08/09 meeting had not been announced when this was compiled)",
+    "n_meetings_with_sourced_probability": 15,
+    "n_against_80pct": 0,
+    "basis": "One news report per meeting stating the futures- or swaps-implied probability of the outcome, measured from 2 days before to the morning of the decision, compared with the federalreserve.gov statement. In 14 of the 15 the realised outcome was priced at 90% or more (two of those are lower bounds). In the 15th (2026-07-29) neither outcome reached 80% and the favoured one happened. A longer supplementary check from Kuttner (2001) Table 2 covers the 15 target changes at scheduled meetings from 1994-02-04 to 2000-02-02: none had a futures surprise above 14 bp, below the roughly 20 bp a contradiction of 80% pricing would need with 25 bp steps, so 0 of 15. That window excludes meetings where the rate was left unchanged.",
+    "caveats": [
+      "No published source found gives a full count of scheduled meetings against 80%+ pricing over a long window (for example 1994-2026). The longest-run statements are qualitative: Bloomberg (2019) says the Fed always cut when easing was at least 50% priced a few days before, back to 1994; Bloomberg (2026) says it always delivered hikes priced around 94% or more, back to 2008; BMO says the average day-before miss since 2015 is 2.4 bp.",
+      "The answer depends on the measurement day. 2022-06-15 is 0 against 80% at 1-2 days but a clear exception at 6 days (75 bp at 3.6% on 2022-06-09), and the price moved because of a Fed-sourced press report. A 7-day window would make it at least 1.",
+      "Probabilities come from different outlets and instruments (CME FedWatch, LSEG, MNI, swaps) and some reading times are inferred or missing. Several outlets are low-authority aggregators. CME FedWatch numbers are cited one per meeting as facts reported by news, not as a redistributed series.",
+      "Futures-implied probabilities include risk premia and assume a two-outcome tree, so a reported 90-99% is not an exact probability.",
+      "Intermeeting moves (1998-10-15, 2001-01-03, 2001-09-17, 2008-01-22, 2008-10-08, 2020-03-03, 2020-03-15) are the main post-1994 surprises but have no scheduled decision to price, so they are excluded from the count. Of these, 2020-03-03 and 2020-03-15 matched the size already priced for the next meeting."
+    ]
+  },
+  "limits": [
+    "No 1994-2026 per-meeting table of day-before probabilities could be built from citable sources: the full FedWatch history is CME-licensed data, and Bloomberg's compiled series is not public.",
+    "The Atlanta Fed Market Probability Tracker is public and offers historical data, but it is built from CME SOFR options used with CME's permission and gives distributions for quarterly contract horizons rather than a per-meeting decision probability. Its reuse terms were not confirmed, so it was not used here.",
+    "Gurkaynak-Sack-Swanson and Bauer-Swanson publish per-meeting futures surprises in data appendices that could extend the Kuttner-based check to non-change meetings through the 2010s; these were not opened here.",
+    "CME's terms pages timed out when fetched; the terms finding rests on search-result text of those pages.",
+    "The Bloomberg 2019 and 2026 historical claims were read only in syndicated or summary form; neither gives its threshold precisely or a list of instances.",
+    "No Bespoke, Deutsche Bank (Jim Reid) or Bianco Research count of meetings against market pricing was found in accessible sources.",
+    "2013-09-18 (no taper) was a balance-sheet surprise, not a rate decision, and is outside the question. Fischer (2017) discusses the related 2013 taper tantrum.",
+    "1994-2000 pre-meeting probabilities for meetings with no rate change were not sourced. Bloomberg (2019) notes that in 1994-95 the Fed sometimes held when a hike was expected; no probabilities are given, so whether any of those reached 80% is not established.",
+    "Prices for the 2026-12-09 decision are excluded because the decision was not yet known when this was compiled. No Kalshi or Polymarket prices are used anywhere in this file."
+  ]
+}

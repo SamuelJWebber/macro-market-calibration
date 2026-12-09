@@ -1,0 +1,2489 @@
+{
+  "publisher": "U.S. Energy Information Administration",
+  "note": "Raw files are cached in data/oil/raw/ and not committed. EIA data are U.S. government works in the public domain.",
+  "user_agent_form": "<project name> <no-reply contact address>",
+  "files": [
+    {
+      "fetched": "2026-12-09",
+      "file": "RBRTEd.xls",
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls",
+      "bytes": 454144,
+      "sha256": "c8a9082a8d1b22aa1b5c59d9a9f173b7f173ee999fc7544cdd9ae9cf56538ee7",
+      "series": "RBRTE",
+      "description": "Europe Brent spot price FOB"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "RCLC1d.xls",
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/RCLC1d.xls",
+      "bytes": 494592,
+      "sha256": "b9c7544a6af3fe8295b1e00cb3de3d44fd43161684c4247818d5bb1f8d8d093b",
+      "series": "RCLC1",
+      "description": "Cushing, OK crude oil future contract 1"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "RCLC2d.xls",
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/RCLC2d.xls",
+      "bytes": 468480,
+      "sha256": "fec886de23f794db736b9400d80d8f3fb558a6caea88a11748a87fd669584214",
+      "series": "RCLC2",
+      "description": "Cushing, OK crude oil future contract 2"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "RCLC3d.xls",
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/RCLC3d.xls",
+      "bytes": 496640,
+      "sha256": "422dcf0f27755730cb2ca9c6f83cce7dd743ec1df478553639b3125e098ec225",
+      "series": "RCLC3",
+      "description": "Cushing, OK crude oil future contract 3"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "RCLC4d.xls",
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/RCLC4d.xls",
+      "bytes": 466944,
+      "sha256": "4625f2f877a338ee3e574272f748a6ab2949cbb70155d151ebbf4db5cfa27979",
+      "series": "RCLC4",
+      "description": "Cushing, OK crude oil future contract 4"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "RWTCd.xls",
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/RWTCd.xls",
+      "bytes": 473088,
+      "sha256": "bbb7642e5e13d5f077959829bcc5aea9bab207764ea831d8e5d7125690ff66af",
+      "series": "RWTC",
+      "description": "Cushing, OK WTI spot price FOB"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr05_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr05_base.xls",
+      "bytes": 472064,
+      "sha256": "62a8af7c6f6de017653464efcc8da794ff35a49df0f4ff99a62e3450f5dbf4f3",
+      "vintage": "2005-04",
+      "release_date": "2005-04-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr06_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr06_base.xls",
+      "bytes": 814667,
+      "sha256": "6ffd4c1572c86b14d461456a6691b8889f2837f4e42fdddc26682503d51e202b",
+      "vintage": "2006-04",
+      "release_date": "2006-04-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr07_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr07_base.xls",
+      "bytes": 872960,
+      "sha256": "e49daf62cb268b09ee1070bbbb1149794de88b72a143b17e6b88b66ba3184f52",
+      "vintage": "2007-04",
+      "release_date": "2007-04-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr08_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr08_base.xls",
+      "bytes": 1338368,
+      "sha256": "1a9033470e8aebd3ca5c86ae8524b3fcd8697f189ccd026642b7d78d7783860e",
+      "vintage": "2008-04",
+      "release_date": "2008-04-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr09_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr09_base.xls",
+      "bytes": 1454592,
+      "sha256": "d5f1b7babd8c375b784b3feb146391d7ac5d86e794f3075d52f83dfa2e22f76f",
+      "vintage": "2009-04",
+      "release_date": "2009-04-14"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr10_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr10_base.xls",
+      "bytes": 1439744,
+      "sha256": "648c1304f8ab603067434e633a3c264cc325e20acd28065baae92fbc8c4f217d",
+      "vintage": "2010-04",
+      "release_date": "2010-04-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr11_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr11_base.xls",
+      "bytes": 1362944,
+      "sha256": "611713c801be804d21e7ab638944549276c1e7865979195efd42fe1a98a6dcfe",
+      "vintage": "2011-04",
+      "release_date": "2011-04-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr12_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr12_base.xls",
+      "bytes": 1257472,
+      "sha256": "cb55f5d983aba7d037afd87f6b093c81627662978e6444bf5dd05dec822c7426",
+      "vintage": "2012-04",
+      "release_date": "2012-04-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr13_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr13_base.xls",
+      "bytes": 1301504,
+      "sha256": "1682c373c46d5cbbc56338a882177c481e764349c3a0d169f219225f0e4fa51f",
+      "vintage": "2013-04",
+      "release_date": "2013-04-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr14_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr14_base.xlsx",
+      "bytes": 840252,
+      "sha256": "edae05f7e39591050ed29b493cac4c5d23499ac3ed6d936e9fa45b1a61075132",
+      "vintage": "2014-04",
+      "release_date": "2014-04-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr15_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr15_base.xlsx",
+      "bytes": 858087,
+      "sha256": "9061c0e95bbf109a424eaa51377b558a1dbbe3a4147ad739873c1318b8542b9e",
+      "vintage": "2015-04",
+      "release_date": "2015-04-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr16_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr16_base.xlsx",
+      "bytes": 848293,
+      "sha256": "305e2eb03c77dffa35b64d200433e6fef64112ef0ac60df89192dbfe3ee3c5d0",
+      "vintage": "2016-04",
+      "release_date": "2016-04-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr17_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr17_base.xlsx",
+      "bytes": 844221,
+      "sha256": "0c0c4ca6ef891136dad1c0f7d16391f158f1b9685b1a45b8aa4b7d12abe1119d",
+      "vintage": "2017-04",
+      "release_date": "2017-04-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr18_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr18_base.xlsx",
+      "bytes": 871109,
+      "sha256": "1c19b7abfabcd79e3684a8c5b90d3d5da7647ac1dac4722e151e3da42c013d3e",
+      "vintage": "2018-04",
+      "release_date": "2018-04-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr19_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr19_base.xlsx",
+      "bytes": 875456,
+      "sha256": "ce44938a43023e8c44cfccc74a4e321d5ffa9f9c6d770ed585e7f24214d4209f",
+      "vintage": "2019-04",
+      "release_date": "2019-04-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr20_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr20_base.xlsx",
+      "bytes": 904864,
+      "sha256": "792a5c85e6be38416b74ae08428e835bec5f57207017298fa68f95029394b847",
+      "vintage": "2020-04",
+      "release_date": "2020-04-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr21_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr21_base.xlsx",
+      "bytes": 900671,
+      "sha256": "30aa57fafdb2d73ce5c696164e9dc47093934d937802f4514909ffbb1939ce25",
+      "vintage": "2021-04",
+      "release_date": "2021-04-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr22_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr22_base.xlsx",
+      "bytes": 903248,
+      "sha256": "225e7d8e59931a685811b8f868f28322968a06ea6ffbf94f8e57877e56fb74f6",
+      "vintage": "2022-04",
+      "release_date": "2022-04-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr23_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr23_base.xlsx",
+      "bytes": 894441,
+      "sha256": "ae785b551cfef4cd2f082ccabe1a0189ba8ce273e8b6efc50dfca22ae35fc65f",
+      "vintage": "2023-04",
+      "release_date": "2023-04-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr24_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr24_base.xlsx",
+      "bytes": 889282,
+      "sha256": "144ffbf52092468b4bccdd58b94dfacf4b603351ec7dba54fafb1d4b8b6a9095",
+      "vintage": "2024-04",
+      "release_date": "2024-04-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr25_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr25_base.xlsx",
+      "bytes": 1066920,
+      "sha256": "b3dab5214dcc1c3dae3cea87431e6a781769996adc702b21d35eb254c0345ad4",
+      "vintage": "2025-04",
+      "release_date": "2025-04-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "apr26_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/apr26_base.xlsx",
+      "bytes": 1091191,
+      "sha256": "54bec64cfb767ecdfb490ab9e20986610dbaf865dc933baef6c4657ccc8d248f",
+      "vintage": "2026-04",
+      "release_date": "2026-04-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug04_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug04_base.xls",
+      "bytes": 462993,
+      "sha256": "b78a4ea285d1c7f163a2c6e613ab0ff7a1f9a32dbd04a4b71abfe5e8fb7d57b1",
+      "vintage": "2004-08",
+      "release_date": "2004-08-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug05_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug05_base.xls",
+      "bytes": 808960,
+      "sha256": "9ad1f6c4049ad64da0558e26ea3e7ee2bc70768b26d47fab816260005c0347ca",
+      "vintage": "2005-08",
+      "release_date": "2005-08-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug06_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug06_base.xls",
+      "bytes": 812032,
+      "sha256": "5abc2f597e727c457839624d269495e26bf2537eed39bb230b5b33663a652387",
+      "vintage": "2006-08",
+      "release_date": "2006-08-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug07_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug07_base.xls",
+      "bytes": 833024,
+      "sha256": "79ea7f0ae5a491a42199c06280d09040583c025573ecdecae575ab321547fc6d",
+      "vintage": "2007-08",
+      "release_date": "2007-08-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug08_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug08_base.xls",
+      "bytes": 1383424,
+      "sha256": "31a996ef318d8d7cfb61f52ad75b6f0cc2f0fe5df33ae2749ca4d7f756ce6fbb",
+      "vintage": "2008-08",
+      "release_date": "2008-08-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug09_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug09_base.xls",
+      "bytes": 1454080,
+      "sha256": "73530f934d4f25ae58a6896c033fa88dce12f23531914be31d9b77198077052a",
+      "vintage": "2009-08",
+      "release_date": "2009-08-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug10_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug10_base.xls",
+      "bytes": 1396736,
+      "sha256": "6256ce2e4529afa664b8c9d4090fc3745e5f0383f615d387277f14ea67adaf48",
+      "vintage": "2010-08",
+      "release_date": "2010-08-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug11_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug11_base.xls",
+      "bytes": 1262592,
+      "sha256": "0d955cf0de9a7984fecb2757cab33e00a7e07461613febfe3a7e3b5937e02da6",
+      "vintage": "2011-08",
+      "release_date": "2011-08-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug12_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug12_base.xls",
+      "bytes": 1265152,
+      "sha256": "317523c88176fe2b5dd80349fa1ea8c1f867ac43a88b61721ac72a768f403874",
+      "vintage": "2012-08",
+      "release_date": "2012-08-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug13_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug13_base.xlsx",
+      "bytes": 825866,
+      "sha256": "28401df6c85ac92583bc1f470da1e060bb5a9a9f584028dfb19d191325176aed",
+      "vintage": "2013-08",
+      "release_date": "2013-08-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug14_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug14_base.xlsx",
+      "bytes": 842880,
+      "sha256": "9b4f85b759c28f02ee8df8d8aab411c52f357b83c5318a34a8e94721cade9574",
+      "vintage": "2014-08",
+      "release_date": "2014-08-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug15_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug15_base.xlsx",
+      "bytes": 859901,
+      "sha256": "49fa6b882cfa61d99fc4b6f23abe52bba7e5dd2f9b74559b46dc68845a00285e",
+      "vintage": "2015-08",
+      "release_date": "2015-08-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug16_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug16_base.xlsx",
+      "bytes": 848091,
+      "sha256": "5b134e6d609a807b4446d40ad4c0cf11ba5acfc91a039479272e99a742f6cf21",
+      "vintage": "2016-08",
+      "release_date": "2016-08-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug17_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug17_base.xlsx",
+      "bytes": 869629,
+      "sha256": "86798800f38d7ef4bf072da6c824bb0f0dd4f787b4bba9c08f953350d8539463",
+      "vintage": "2017-08",
+      "release_date": "2017-08-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug18_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug18_base.xlsx",
+      "bytes": 874142,
+      "sha256": "fbbacf7e9d4ace08f2e89411e191b8a566ec908d9e67c1eb9ab79ca95b1208df",
+      "vintage": "2018-08",
+      "release_date": "2018-08-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug19_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug19_base.xlsx",
+      "bytes": 906967,
+      "sha256": "af4fc86adb4e5fab0ad4190e229b9410c911eb8e3e354907f95e4c9ca186317b",
+      "vintage": "2019-08",
+      "release_date": "2019-08-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug20_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug20_base.xlsx",
+      "bytes": 901169,
+      "sha256": "c20777b221f982a6ba5172970e674ea095b7c95604dee505ef27c94dd705bdb3",
+      "vintage": "2020-08",
+      "release_date": "2020-08-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug21_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug21_base.xlsx",
+      "bytes": 903243,
+      "sha256": "e169a3b75b78539721333096856f72ba07ae38ffd751e4fc4ba589f7f950b21d",
+      "vintage": "2021-08",
+      "release_date": "2021-08-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug22_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug22_base.xlsx",
+      "bytes": 875512,
+      "sha256": "8196b5dc6900a0b4159af03578084f9243080e26f1f283ffdd3485babb4b44e3",
+      "vintage": "2022-08",
+      "release_date": "2022-08-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug23_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug23_base.xlsx",
+      "bytes": 888819,
+      "sha256": "a71e1be2e0d28080e1a178aadc85670f3ec75252708f838beb2fe2ee22d2c3cf",
+      "vintage": "2023-08",
+      "release_date": "2023-08-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug24_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug24_base.xlsx",
+      "bytes": 1036675,
+      "sha256": "a4679e91622d5d8d414954b988afdb4119690e7d0b1e458e30be0ca7666ca826",
+      "vintage": "2024-08",
+      "release_date": "2024-08-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug25_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug25_base.xlsx",
+      "bytes": 1082741,
+      "sha256": "31e4bec79e50872816cf7c300501e0a462b50f7316eba7011ae4cec3e2b8e64f",
+      "vintage": "2025-08",
+      "release_date": "2025-08-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "aug26_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/aug26_base.xlsx",
+      "bytes": 1096696,
+      "sha256": "2f58e3cee31c68b395bbc468673a887e5691b91bfad2c1676f2e58f5fe84b1d1",
+      "vintage": "2026-08",
+      "release_date": "2026-08-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec04_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec04_base.xls",
+      "bytes": 471552,
+      "sha256": "3b499900c144c2b378023c4234d757314bb24a1b5a4140e5c1d9cb9ea0b0b2d8",
+      "vintage": "2004-12",
+      "release_date": "2004-12-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec05_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec05_base.xls",
+      "bytes": 824591,
+      "sha256": "3b4ebcbe76e78ebd0998cee9797646fc9acf3e73b7be096d752e4d6703b6b283",
+      "vintage": "2005-12",
+      "release_date": "2005-12-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec06_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec06_base.xls",
+      "bytes": 873984,
+      "sha256": "b475501ba2db6cf2bb1c4a37f4dd2d2cea6b481c340709cd4c18be34653cb872",
+      "vintage": "2006-12",
+      "release_date": "2006-12-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec07_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec07_base.xls",
+      "bytes": 1352704,
+      "sha256": "4282aadedfd58ae69ee645c2b89d3b12ca0fdd3f90da8657a8114ce4782c54c1",
+      "vintage": "2007-12",
+      "release_date": "2007-12-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec08_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec08_base.xls",
+      "bytes": 1396224,
+      "sha256": "bd29aabe933a3aa5ba962f113e8e376c54a50c8393fecb9305f8e3fc2c93322d",
+      "vintage": "2008-12",
+      "release_date": "2008-12-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec09_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec09_base.xls",
+      "bytes": 1434624,
+      "sha256": "0033f0fac2e2217a532265d784966f5e9a6f3d56a2b7699676b56f7a9152f50b",
+      "vintage": "2009-12",
+      "release_date": "2009-12-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec10_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec10_base.xls",
+      "bytes": 1376256,
+      "sha256": "1a219ec645800c15053fcbcaafc4d00cb2a0008ef4d2cc0b58c974224fa38fc3",
+      "vintage": "2010-12",
+      "release_date": "2010-12-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec11_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec11_base.xls",
+      "bytes": 1260544,
+      "sha256": "f2742e106fed52ec35c0bd2780373f3ce7de8b2bf1fd40eac2b2e33822fd43f9",
+      "vintage": "2011-12",
+      "release_date": "2011-12-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec12_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec12_base.xls",
+      "bytes": 1286656,
+      "sha256": "c8c63bfe0471008d705ca4bb82db9a554417c82fa6366496253b33f532b256f6",
+      "vintage": "2012-12",
+      "release_date": "2012-12-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec13_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec13_base.xlsx",
+      "bytes": 821600,
+      "sha256": "bc9183f10ab3f83c2c702907ef133ea2c47f8eb1aad4166b2dac80f4c4184e4b",
+      "vintage": "2013-12",
+      "release_date": "2013-12-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec14_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec14_base.xlsx",
+      "bytes": 860984,
+      "sha256": "59d98419a60dbd30fb149bf5273dcaa068bbc9d36b5d9c6108533611ce03f74a",
+      "vintage": "2014-12",
+      "release_date": "2014-12-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec15_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec15_base.xlsx",
+      "bytes": 881801,
+      "sha256": "90676a6e486c182f4d807c81149775211fb103c3413258ac606d38465c31e5c0",
+      "vintage": "2015-12",
+      "release_date": "2015-12-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec16_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec16_base.xlsx",
+      "bytes": 838841,
+      "sha256": "15ac987728411f3136d1c21407af0e1d5ff74ae04fa8914aacc5a374c40ab63e",
+      "vintage": "2016-12",
+      "release_date": "2016-12-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec17_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec17_base.xlsx",
+      "bytes": 866976,
+      "sha256": "e9662345836cccb81d1206433bc075be8899f38bb91761f1eb2c2d897a0346c7",
+      "vintage": "2017-12",
+      "release_date": "2017-12-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec18_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec18_base.xlsx",
+      "bytes": 871307,
+      "sha256": "3c38bdb4bf51c8048a9cb9b6e9cca1650a0689b3eb3311823b33cc91d70d6b61",
+      "vintage": "2018-12",
+      "release_date": "2018-12-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec19_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec19_base.xlsx",
+      "bytes": 906360,
+      "sha256": "da095cf0641a5bd5cdcb533d58de63a2aa7b3ce41a2fa69313b06378aadda960",
+      "vintage": "2019-12",
+      "release_date": "2019-12-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec20_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec20_base.xlsx",
+      "bytes": 898785,
+      "sha256": "ab3f51025af55ba4457c930499f14567211528655bb6595f7b6172b4daa92568",
+      "vintage": "2020-12",
+      "release_date": "2020-12-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec21_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec21_base.xlsx",
+      "bytes": 896445,
+      "sha256": "72d025eced92edf1508a0fd25acccd6701e3a1b1ec82e15e54047ef7e1865db2",
+      "vintage": "2021-12",
+      "release_date": "2021-12-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec22_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec22_base.xlsx",
+      "bytes": 873128,
+      "sha256": "7cdba7db9a5a3380deb3b6e15b39167e80ed6301427de4e6d5ae008449645db5",
+      "vintage": "2022-12",
+      "release_date": "2022-12-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec23_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec23_base.xlsx",
+      "bytes": 890298,
+      "sha256": "b46feff4942376e2537b58c864cfc75e873d73f1a7582f532e3244f777ad6cea",
+      "vintage": "2023-12",
+      "release_date": "2023-12-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec24_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec24_base.xlsx",
+      "bytes": 1072290,
+      "sha256": "b650cb965a38a67e8b5e2f4d8df794b8ddfab6a429fca551cc1c7ff404ffb396",
+      "vintage": "2024-12",
+      "release_date": "2024-12-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec25_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec25_base.xlsx",
+      "bytes": 1083990,
+      "sha256": "0531b7d5f0d1af686fd7afcc91461dcb4a4960d3f76ebb673776946df383253e",
+      "vintage": "2025-12",
+      "release_date": "2025-12-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "dec26_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/dec26_base.xlsx",
+      "bytes": 1097176,
+      "sha256": "301dcb145c3eab85192ce824da4a31a0049ab3a97a6d5d0b7dff1b53a6e0dac0",
+      "vintage": "2026-12",
+      "release_date": "2026-12-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb05_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb05_base.xls",
+      "bytes": 470785,
+      "sha256": "53b0a8ad1d6b6edbfb0585618b010e66d4bf5fa921e173c9d5f2ad29b34793ed",
+      "vintage": "2005-02",
+      "release_date": "2005-02-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb06_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb06_base.xls",
+      "bytes": 813056,
+      "sha256": "a2e1aa50fd3ce3adbca7965e50ab495ac8a7ab7ef7e7fda7bc1dc345f8d37585",
+      "vintage": "2006-02",
+      "release_date": "2006-02-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb07_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb07_base.xls",
+      "bytes": 878080,
+      "sha256": "6451821935305ea350e9f9ac414862b355b273d5d273a24f8a533ca29832034e",
+      "vintage": "2007-02",
+      "release_date": "2007-02-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb08_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb08_base.xls",
+      "bytes": 1344512,
+      "sha256": "ac85f96247f97bee505f323c299908b2daf2a823840991da3ba827a71abbc66d",
+      "vintage": "2008-02",
+      "release_date": "2008-02-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb09_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb09_base.xls",
+      "bytes": 1453568,
+      "sha256": "647986d6f271783f6858c15f50943f8d8926c9ddcc4803461613359fca1d2cec",
+      "vintage": "2009-02",
+      "release_date": "2009-02-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb10_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb10_base.xls",
+      "bytes": 1433600,
+      "sha256": "55f606ae168aab9a4e30b4039e955be7c83a83d0e6eb9b38ddc1efac80f71b30",
+      "vintage": "2010-02",
+      "release_date": "2010-02-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb11_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb11_base.xls",
+      "bytes": 1367040,
+      "sha256": "421c806c0542af6cee1bfb7469d4913d19c309985a90db9a9e7ef6cf43b6fbb4",
+      "vintage": "2011-02",
+      "release_date": "2011-02-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb12_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb12_base.xls",
+      "bytes": 1249792,
+      "sha256": "baa21397e080d6967af477a2ef25d2deb93edc6c93e4fb57f9417509c9798b13",
+      "vintage": "2012-02",
+      "release_date": "2012-02-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb13_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb13_base.xls",
+      "bytes": 1301504,
+      "sha256": "bc8d41b55b8b6fc2ffd2b65477536bbb9e24f38043274138074930b055d8a8b8",
+      "vintage": "2013-02",
+      "release_date": "2013-02-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb14_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb14_base.xlsx",
+      "bytes": 829634,
+      "sha256": "ff8f2d8a05c6dd46d9852ce6d038f35378b20893ff77107e754c08eaa5b1b79d",
+      "vintage": "2014-02",
+      "release_date": "2014-02-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb15_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb15_base.xlsx",
+      "bytes": 859724,
+      "sha256": "89289c56a416fa12c3a762318ccd87dac0fe54bb5cbd2afeddc1596fd72f4a5e",
+      "vintage": "2015-02",
+      "release_date": "2015-02-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb16_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb16_base.xlsx",
+      "bytes": 885660,
+      "sha256": "bb24e7bee9eb911b99ea6acad8b4011595708913c4a7eaf8c334ef80100a0c13",
+      "vintage": "2016-02",
+      "release_date": "2016-02-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb17_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb17_base.xlsx",
+      "bytes": 846146,
+      "sha256": "318e2f2df547949a28f2321de0d72cce2c1c8674d4649fcd3e9cfe8b7cb092b1",
+      "vintage": "2017-02",
+      "release_date": "2017-02-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb18_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb18_base.xlsx",
+      "bytes": 873386,
+      "sha256": "c22a730708e4e32363ccaf29c9f482f50a6c12a09b4bad2086615c4479f01cb0",
+      "vintage": "2018-02",
+      "release_date": "2018-02-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb19_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb19_base.xlsx",
+      "bytes": 875512,
+      "sha256": "30eae32361c5032dfec401c142e8d0f03beab7a126c9cabf6206003c8fad53a0",
+      "vintage": "2019-02",
+      "release_date": "2019-02-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb20_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb20_base.xlsx",
+      "bytes": 906981,
+      "sha256": "cee7af768cd959cfa491d244c96b7e6d9f928e7e835d4a434dc7daac6b6bf7d5",
+      "vintage": "2020-02",
+      "release_date": "2020-02-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb21_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb21_base.xlsx",
+      "bytes": 900534,
+      "sha256": "2e3677aa0f4d076d047090daa59953f5f5028c5ccbde29f07ff2850accd068dd",
+      "vintage": "2021-02",
+      "release_date": "2021-02-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb22_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb22_base.xlsx",
+      "bytes": 903361,
+      "sha256": "8b4400f482f6359c8cf26d61c1c2fb17dea65dca77ec6b6bdda5f0a1dbc17336",
+      "vintage": "2022-02",
+      "release_date": "2022-02-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb23_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb23_base.xlsx",
+      "bytes": 876910,
+      "sha256": "aeee3b3d69fbc09f7a64091ad1bf5c8582074fdd7e47a4bdd9b5d2c619ec2661",
+      "vintage": "2023-02",
+      "release_date": "2023-02-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb24_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb24_base.xlsx",
+      "bytes": 895087,
+      "sha256": "dc3742fe43299f5288533d328c86c8435bc8223d92e26ad418ee276b2890aae3",
+      "vintage": "2024-02",
+      "release_date": "2024-02-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb25_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb25_base.xlsx",
+      "bytes": 1066543,
+      "sha256": "64ac0e0d1d7e084745ebd88b4a234c57f7fdc3a6c652a91c79147d199bbbdb01",
+      "vintage": "2025-02",
+      "release_date": "2025-02-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "feb26_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/feb26_base.xlsx",
+      "bytes": 1058803,
+      "sha256": "6137d255d2d794a8862b96b5234a33f8a3e52d2633dff546c82e511fb85847d8",
+      "vintage": "2026-02",
+      "release_date": "2026-02-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan05_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan05_base.xls",
+      "bytes": 471817,
+      "sha256": "19e9e3758886974127430565a286f7bab7c6aaf5740c8b9fbbd0e1ae06647a57",
+      "vintage": "2005-01",
+      "release_date": "2005-01-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan06_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan06_base.xls",
+      "bytes": 815104,
+      "sha256": "0478ed8016e6a1e625ab973952c6e004e12b6a19d751cb42550da78d5880f784",
+      "vintage": "2006-01",
+      "release_date": "2006-01-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan07_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan07_base.xls",
+      "bytes": 877568,
+      "sha256": "87b1606a4d7b6eaaf54808e23acbc32ec1dfda2a4d6e360ad73cbe0ae47ad164",
+      "vintage": "2007-01",
+      "release_date": "2007-01-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan08_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan08_base.xls",
+      "bytes": 1338880,
+      "sha256": "9b89697c5bfcc1fa8ee066708a815ea5cae130414eda0f266621b25e0d62fe4c",
+      "vintage": "2008-01",
+      "release_date": "2008-01-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan09_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan09_base.xls",
+      "bytes": 1451520,
+      "sha256": "c30134a3665b260b3ea8bea427f92244a6afb56557c9e7b5d161d216e0c7bf02",
+      "vintage": "2009-01",
+      "release_date": "2009-01-13"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan10_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan10_base.xls",
+      "bytes": 1437696,
+      "sha256": "54f534bf7d9ccfce447b48f553f11afd00f4a3816a41acb283f2272f742ca4e6",
+      "vintage": "2010-01",
+      "release_date": "2010-01-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan11_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan11_base.xls",
+      "bytes": 1367552,
+      "sha256": "0ca8ea07cd37c45c8f2396225b36685a28e5cdedc6d4a391e16f98b0757682d3",
+      "vintage": "2011-01",
+      "release_date": "2011-01-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan12_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan12_base.xls",
+      "bytes": 1259520,
+      "sha256": "80ceaba368dbdfe213f0d3c8f6d3309e329d0a26bba28d502b851fb8114613d8",
+      "vintage": "2012-01",
+      "release_date": "2012-01-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan13_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan13_base.xls",
+      "bytes": 1287168,
+      "sha256": "5dc53d4795138f742c6c60e2cc17f2c91f4c2cca01e39d64eee1ae71c129671d",
+      "vintage": "2013-01",
+      "release_date": "2013-01-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan14_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan14_base.xlsx",
+      "bytes": 825855,
+      "sha256": "1924b4e0920fcf2f3b94004222277cff0428e072f98999ec31788a0e9f50eda9",
+      "vintage": "2014-01",
+      "release_date": "2014-01-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan15_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan15_base.xlsx",
+      "bytes": 860874,
+      "sha256": "3d00e4fd4dc5887c45a340adbb4bb3f20b5c3e6ac0a6a28c861b60b4a279bf9b",
+      "vintage": "2015-01",
+      "release_date": "2015-01-13"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan16_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan16_base.xlsx",
+      "bytes": 874386,
+      "sha256": "ab88b91bbd10378d56629cc7b97bfc5fc59b26ac7d0e1e89fa65dd950dcbb1ec",
+      "vintage": "2016-01",
+      "release_date": "2016-01-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan17_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan17_base.xlsx",
+      "bytes": 847033,
+      "sha256": "c1bd43ee4174b28bda050260de1568b36ec60ee516c09ac214e5a162edaaca97",
+      "vintage": "2017-01",
+      "release_date": "2017-01-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan18_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan18_base.xlsx",
+      "bytes": 873820,
+      "sha256": "59be9917478488b2b8322eb83385b82668b42324789c356df40e98cff119a98d",
+      "vintage": "2018-01",
+      "release_date": "2018-01-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan19_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan19_base.xlsx",
+      "bytes": 875531,
+      "sha256": "ee98c43cadd6277e252df494ecac718f53cb7af43736630e87b3d8fa51de70e9",
+      "vintage": "2019-01",
+      "release_date": "2019-01-15"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan20_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan20_base.xlsx",
+      "bytes": 907457,
+      "sha256": "a5195b682e7fb4f2ed192d2357524d5a5bf50b4ddeda8bceba9d71196cced539",
+      "vintage": "2020-01",
+      "release_date": "2020-01-14"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan21_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan21_base.xlsx",
+      "bytes": 901176,
+      "sha256": "9182997766bffae3787d266004a521db83fddd4a945cf37a0443945f11cf6218",
+      "vintage": "2021-01",
+      "release_date": "2021-01-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan22_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan22_base.xlsx",
+      "bytes": 902717,
+      "sha256": "b60e88599a48cb8f130c464344c0ce5f58de08b3ad92d51e8721cd4449994a49",
+      "vintage": "2022-01",
+      "release_date": "2022-01-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan23_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan23_base.xlsx",
+      "bytes": 874125,
+      "sha256": "3e9f69db5383c1b81450a60abdf8e3fbf932ca7d7301a6d516515520c12a799d",
+      "vintage": "2023-01",
+      "release_date": "2023-01-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan24_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan24_base.xlsx",
+      "bytes": 895354,
+      "sha256": "663ee3c648d2e88dad48dd1efd2557df99c811afe4afcc2094ed92c988fb53a9",
+      "vintage": "2024-01",
+      "release_date": "2024-01-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan25_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan25_base.xlsx",
+      "bytes": 1062694,
+      "sha256": "67f9f24b6f0bd074bcc92e47f8f5ea23594f2dd6ccbf31b2dff912621bbb5b22",
+      "vintage": "2025-01",
+      "release_date": "2025-01-14"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jan26_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jan26_base.xlsx",
+      "bytes": 1065340,
+      "sha256": "8844e274c26c6d3906bab78c027019e4c39a42322b7a9b911fbe4e19e133f99c",
+      "vintage": "2026-01",
+      "release_date": "2026-01-13"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul05_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul05_base.xls",
+      "bytes": 469142,
+      "sha256": "2aacb8ea8dc8334c354634429e318b05d86b4030f7039127dcef6537ff6b96e9",
+      "vintage": "2005-07",
+      "release_date": "2005-07-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul06_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul06_base.xls",
+      "bytes": 810496,
+      "sha256": "cc42792f65fc05393e6f28745ca9511ca2c2e1147fda987d3b2cf78a9b0c04c7",
+      "vintage": "2006-07",
+      "release_date": "2006-07-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul07_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul07_base.xls",
+      "bytes": 872960,
+      "sha256": "886d85cbe531dcc3b36d6d963363d366df1b2bb9e2e067914136b36b320002e0",
+      "vintage": "2007-07",
+      "release_date": "2007-07-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul08_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul08_base.xls",
+      "bytes": 1371136,
+      "sha256": "df229454e2f3b7f5dc59793a4a0313d62df080a8b7e546899d77c5d3cfc469db",
+      "vintage": "2008-07",
+      "release_date": "2008-07-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul09_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul09_base.xls",
+      "bytes": 1452544,
+      "sha256": "7b3a8c36b5e0021112fa612d293939ca5f365d665b2fedcd0d555bd5c88e98bf",
+      "vintage": "2009-07",
+      "release_date": "2009-07-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul10_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul10_base.xls",
+      "bytes": 1436672,
+      "sha256": "a7ecaf969906f90a7b5d9a72ffc94006190f497f39b36e4987b59ac124e7cb20",
+      "vintage": "2010-07",
+      "release_date": "2010-07-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul11_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul11_base.xls",
+      "bytes": 1261568,
+      "sha256": "af4872505d3982f806f66bafb9bb208c241fcbdfcddc5438abcad8f7d64cad01",
+      "vintage": "2011-07",
+      "release_date": "2011-07-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul12_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul12_base.xls",
+      "bytes": 1271296,
+      "sha256": "7fd3a8069b096357ee701c7535e40fda9bde7ab61c33e36efae54226678cf14e",
+      "vintage": "2012-07",
+      "release_date": "2012-07-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul13_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul13_base.xlsx",
+      "bytes": 827771,
+      "sha256": "583f092aa05de77d7e482161a94984f4fa56de64f887d33d90e539f62a6df901",
+      "vintage": "2013-07",
+      "release_date": "2013-07-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul14_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul14_base.xlsx",
+      "bytes": 842889,
+      "sha256": "c936f6cb9002aa6243d6a78dbe821fce90b84ce078a2a9475b6ac47f28dad25b",
+      "vintage": "2014-07",
+      "release_date": "2014-07-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul15_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul15_base.xlsx",
+      "bytes": 860100,
+      "sha256": "812cd6daa833b3906601928e3051a45f0b33b782499495464a8e52e3c9f0c6f9",
+      "vintage": "2015-07",
+      "release_date": "2015-07-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul16_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul16_base.xlsx",
+      "bytes": 848698,
+      "sha256": "842ce39f1fc0ac85193dfb710b21efedb93ad800b177634a057aaa84e7ee66d9",
+      "vintage": "2016-07",
+      "release_date": "2016-07-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul17_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul17_base.xlsx",
+      "bytes": 868571,
+      "sha256": "d881b0fd53887616cd8ecdd4fb389fa62ccd2832da2940ab7bca04915b17f29f",
+      "vintage": "2017-07",
+      "release_date": "2017-07-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul18_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul18_base.xlsx",
+      "bytes": 872103,
+      "sha256": "16030dac11eceeca4864cd5ba08ab3273f4eb32dfee5093b53662972c59607a8",
+      "vintage": "2018-07",
+      "release_date": "2018-07-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul19_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul19_base.xlsx",
+      "bytes": 876223,
+      "sha256": "752dd4eb7247b32f8d56abd6290030902000a78d1b57c2bcd739b43766638cda",
+      "vintage": "2019-07",
+      "release_date": "2019-07-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul20_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul20_base.xlsx",
+      "bytes": 902310,
+      "sha256": "c41e811ccb85d101b0cd496fe1edc1e229ca0b04cfcb71dc119ef0f2198a71fb",
+      "vintage": "2020-07",
+      "release_date": "2020-07-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul21_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul21_base.xlsx",
+      "bytes": 902884,
+      "sha256": "3c4d6d642a5ac70aa309fc4f7fc5309a569009095bad132a1a11cbc2d66991db",
+      "vintage": "2021-07",
+      "release_date": "2021-07-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul22_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul22_base.xlsx",
+      "bytes": 876707,
+      "sha256": "8555a9e9d04e80e9fec335ca36bb2ce14737a39b552a8f3e890389ee2c62d918",
+      "vintage": "2022-07",
+      "release_date": "2022-07-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul23_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul23_base.xlsx",
+      "bytes": 888635,
+      "sha256": "fdc949682f272ee2235e817c124362fab3b97a6634ea9389dafc5b255ddfb45a",
+      "vintage": "2023-07",
+      "release_date": "2023-07-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul24_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul24_base.xlsx",
+      "bytes": 1029673,
+      "sha256": "066eb3d2691a4ace702483ee4a73f64c6d9899a692edb4b9171d94b986b369dd",
+      "vintage": "2024-07",
+      "release_date": "2024-07-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul25_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul25_base.xlsx",
+      "bytes": 1074641,
+      "sha256": "4231a27728d8c6f99dda0e51796e3b7a18e39f4fdcd2edfb4d8a43eadb0e850e",
+      "vintage": "2025-07",
+      "release_date": "2025-07-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jul26_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jul26_base.xlsx",
+      "bytes": 1094378,
+      "sha256": "67741610f3bb74e011a55a40d9cb571f5ea9108a96ef7d144e65519abd72f490",
+      "vintage": "2026-07",
+      "release_date": "2026-07-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun05_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun05_base.xls",
+      "bytes": 468910,
+      "sha256": "7ba9f56076b15efb3cfd21be13e7e786fa2255dee43993dbcb8a2e529c52a5e4",
+      "vintage": "2005-06",
+      "release_date": "2005-06-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun06_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun06_base.xls",
+      "bytes": 814691,
+      "sha256": "0df770ce6c8030f5ff15e88bec7909e566e56aebbb4f867794ea7a1b7f20d07d",
+      "vintage": "2006-06",
+      "release_date": "2006-06-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun07_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun07_base.xls",
+      "bytes": 872960,
+      "sha256": "790e953a7e94a433aa15869f3209f1c70a37c32f71de22263f17f9e0f4bffca1",
+      "vintage": "2007-06",
+      "release_date": "2007-06-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun08_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun08_base.xls",
+      "bytes": 1364992,
+      "sha256": "2150bebac50bb8885ae066552dc9c3be93c537aeb6ad1b1b955facb13f5f2429",
+      "vintage": "2008-06",
+      "release_date": "2008-06-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun09_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun09_base.xls",
+      "bytes": 1444352,
+      "sha256": "4101098d497b8c82860a707ade2c1e4e6bc0010b69ad3ea99951f024cef991ae",
+      "vintage": "2009-06",
+      "release_date": "2009-06-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun10_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun10_base.xls",
+      "bytes": 1437696,
+      "sha256": "beb6896d69020c26584a56b93f6badab0a4ffd7f57bdf914e43d9c7ed475a176",
+      "vintage": "2010-06",
+      "release_date": "2010-06-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun11_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun11_base.xls",
+      "bytes": 1323520,
+      "sha256": "00b49ecba4986edc8846d8495a5005613bcf7e56775e20f8dfb8761e6585b373",
+      "vintage": "2011-06",
+      "release_date": "2011-06-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun12_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun12_base.xls",
+      "bytes": 1275392,
+      "sha256": "9c3df7a848db515670cd003c8b0c0a947983a2790d7d8421c2c35aed0ffe457d",
+      "vintage": "2012-06",
+      "release_date": "2012-06-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun13_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun13_base.xls",
+      "bytes": 1303040,
+      "sha256": "5ec54cfe649b430109cf9394a148f03b60d69889c32b93c5fb80b96d9596360c",
+      "vintage": "2013-06",
+      "release_date": "2013-06-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun14_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun14_base.xlsx",
+      "bytes": 843102,
+      "sha256": "620b3097deeb288c5bc76676b78233a038076881887c79357fdc5c8290427e44",
+      "vintage": "2014-06",
+      "release_date": "2014-06-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun15_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun15_base.xlsx",
+      "bytes": 858435,
+      "sha256": "cfb372c1c55a2cab7c2477a779ecae10c036db29fa334a2a13d4c6f48b42fe0a",
+      "vintage": "2015-06",
+      "release_date": "2015-06-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun16_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun16_base.xlsx",
+      "bytes": 848578,
+      "sha256": "dd498c641229efbbc46a122136d8f45688021dba5c2183403f248a92ceb9b693",
+      "vintage": "2016-06",
+      "release_date": "2016-06-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun17_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun17_base.xlsx",
+      "bytes": 839821,
+      "sha256": "3102d8107dc31fa384cd26e83c2c57cd9d4029eb1a584dcc8e13429c63b0a8c2",
+      "vintage": "2017-06",
+      "release_date": "2017-06-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun18_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun18_base.xlsx",
+      "bytes": 872406,
+      "sha256": "807baaaaf25fcbef447388c932e42971c708165b12f86264c875e3cc31cbb2f5",
+      "vintage": "2018-06",
+      "release_date": "2018-06-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun19_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun19_base.xlsx",
+      "bytes": 876408,
+      "sha256": "3bd88dbd4b2821d9b45b3ffc2ff904933d4ab49c72eb0fb80477f7c5679e692d",
+      "vintage": "2019-06",
+      "release_date": "2019-06-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun20_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun20_base.xlsx",
+      "bytes": 902031,
+      "sha256": "9c83dc284a71102a292562ad8d2f49964e13eb30a868e399399e5197b58af15c",
+      "vintage": "2020-06",
+      "release_date": "2020-06-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun21_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun21_base.xlsx",
+      "bytes": 902338,
+      "sha256": "a1bb039530d37db12b14974cb9f5eb54f12a62fdb90eedceafd46394794dba5e",
+      "vintage": "2021-06",
+      "release_date": "2021-06-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun22_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun22_base.xlsx",
+      "bytes": 876082,
+      "sha256": "6807e5632b55852f4d1113d0a36ee989bd24e1511cae29a8c6476b87998cb572",
+      "vintage": "2022-06",
+      "release_date": "2022-06-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun23_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun23_base.xlsx",
+      "bytes": 891982,
+      "sha256": "0b01e5c4d270c02b4c37e82d73b24afff498bebbe27510cfec5a9b48d3ddba17",
+      "vintage": "2023-06",
+      "release_date": "2023-06-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun24_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun24_base.xlsx",
+      "bytes": 1024084,
+      "sha256": "12cd939ba0d9d6b559d56d40cc0650e99c57d249fff1ecc691af601a2e0de636",
+      "vintage": "2024-06",
+      "release_date": "2024-06-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun25_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun25_base.xlsx",
+      "bytes": 1072200,
+      "sha256": "332f761e85c7ab3d5f4eded212f30987a409cb19042072e90b3af9bd9bcf5164",
+      "vintage": "2025-06",
+      "release_date": "2025-06-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "jun26_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/jun26_base.xlsx",
+      "bytes": 1092577,
+      "sha256": "ad3fc1618a0fa0b17e4b31d04bacf69c06677387b879f8e1858f1f895a9994c8",
+      "vintage": "2026-06",
+      "release_date": "2026-06-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar05_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar05_base.xls",
+      "bytes": 469890,
+      "sha256": "b8cd44826b881406dc2e45f0f23b51c03f492a6561452cd5e34949a2ded50927",
+      "vintage": "2005-03",
+      "release_date": "2005-03-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar06_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar06_base.xls",
+      "bytes": 809984,
+      "sha256": "b0c29fbbe4c2ecd0505aa4b6102a4153c7adf2422c3e0aebb501b9c62db8b8f7",
+      "vintage": "2006-03",
+      "release_date": "2006-03-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar07_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar07_base.xls",
+      "bytes": 877056,
+      "sha256": "1580ce1e0f556b22448a29c86e57022f36cadec0daf331ea5a1cc62b705d8066",
+      "vintage": "2007-03",
+      "release_date": "2007-03-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar08_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar08_base.xls",
+      "bytes": 1344000,
+      "sha256": "e9aff2997a066795328dead01f6738bef82d4b86d42430f82608d600a4805e6e",
+      "vintage": "2008-03",
+      "release_date": "2008-03-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar09_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar09_base.xls",
+      "bytes": 1452544,
+      "sha256": "b776bfd7108d5d4585a13659a0120609fa614f958f70aa6abf73b178f86f92df",
+      "vintage": "2009-03",
+      "release_date": "2009-03-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar10_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar10_base.xls",
+      "bytes": 1442304,
+      "sha256": "b67c9286e5aa0e2233138cd9a955032b5bafee7f1f33a4b0379a15758a075b20",
+      "vintage": "2010-03",
+      "release_date": "2010-03-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar11_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar11_base.xls",
+      "bytes": 1364480,
+      "sha256": "651e83aa15fba6f3af06ed73ef42b2f43f4c958a2040d7acb12d6b3db3deb625",
+      "vintage": "2011-03",
+      "release_date": "2011-03-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar12_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar12_base.xls",
+      "bytes": 1264640,
+      "sha256": "3c745d26ce776a33e30b254a92d5cb403831aa792995995b08d9affd0a15222c",
+      "vintage": "2012-03",
+      "release_date": "2012-03-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar13_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar13_base.xls",
+      "bytes": 1294336,
+      "sha256": "88530aefd0701480ce6748c54c302cc01b31230d6703c3e9713cbfb247dedafe",
+      "vintage": "2013-03",
+      "release_date": "2013-03-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar14_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar14_base.xlsx",
+      "bytes": 4813566,
+      "sha256": "0df00424cdc064575f3d09b72e0264377a269ca5040bf5b104b68b44fb1eac0e",
+      "vintage": "2014-03",
+      "release_date": "2014-03-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar15_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar15_base.xlsx",
+      "bytes": 855745,
+      "sha256": "7ae2ceae9a4cadd2d1660df44af88ebbb5bc66915b78d35a3af28c987e1c57d4",
+      "vintage": "2015-03",
+      "release_date": "2015-03-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar16_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar16_base.xlsx",
+      "bytes": 849892,
+      "sha256": "afc877e444b465e04fb47aadf792c8f70b64a55ba0043ca640f03b0e8a51ab89",
+      "vintage": "2016-03",
+      "release_date": "2016-03-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar17_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar17_base.xlsx",
+      "bytes": 845808,
+      "sha256": "c9fe1a214ab9f8fcc4c293e7971e9533a4211eb9b369aaf2884495a0fcd71f80",
+      "vintage": "2017-03",
+      "release_date": "2017-03-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar18_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar18_base.xlsx",
+      "bytes": 871493,
+      "sha256": "5135065696460c42a569eccc994a0d3fb303bf373ce8b7748f1bab6b058981e1",
+      "vintage": "2018-03",
+      "release_date": "2018-03-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar19_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar19_base.xlsx",
+      "bytes": 873802,
+      "sha256": "5e83f8d0411e2248153a5f428ed050d0611c83edfb4d19a73ae2c40811ce096e",
+      "vintage": "2019-03",
+      "release_date": "2019-03-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar20_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar20_base.xlsx",
+      "bytes": 904047,
+      "sha256": "8e84b53402bbe3dd9407a0e0c0c5e5ddcc250116ac9d3281c945980be58ffe35",
+      "vintage": "2020-03",
+      "release_date": "2020-03-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar21_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar21_base.xlsx",
+      "bytes": 898952,
+      "sha256": "18cb9b7b596dcfbe34e34bd82074d3a492fc5211c8ff539341351869b9a0fb9c",
+      "vintage": "2021-03",
+      "release_date": "2021-03-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar22_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar22_base.xlsx",
+      "bytes": 901520,
+      "sha256": "55cc3c995dfa86d60d8cd1d8726020cf96acc1917b4187f4017e8dad42a43d7f",
+      "vintage": "2022-03",
+      "release_date": "2022-03-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar23_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar23_base.xlsx",
+      "bytes": 888971,
+      "sha256": "dc4661a7f2ffb83e0c78dd350734bcc8307a28886f8ff114343adcc9ea6b2eda",
+      "vintage": "2023-03",
+      "release_date": "2023-03-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar24_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar24_base.xlsx",
+      "bytes": 893332,
+      "sha256": "0f168cec985f5511c93b6238cfc27cacf4df1f2dd890ce01d23fd1e81c30b513",
+      "vintage": "2024-03",
+      "release_date": "2024-03-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar25_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar25_base.xlsx",
+      "bytes": 1066400,
+      "sha256": "62dc490de708892d24411fe7e6902cc57ad63b60e5c8b864d9f3bdaeea89ce29",
+      "vintage": "2025-03",
+      "release_date": "2025-03-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "mar26_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/mar26_base.xlsx",
+      "bytes": 1078438,
+      "sha256": "0cd3cb78a681757e1ad954e20e061fd04e4e8d14099ab24d9554620c0204badf",
+      "vintage": "2026-03",
+      "release_date": "2026-03-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may05_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may05_base.xls",
+      "bytes": 469340,
+      "sha256": "5047fb817bf647390bb2d1682b71e249ae1f6afccadb017eea1ae6bfd4bd2eb2",
+      "vintage": "2005-05",
+      "release_date": "2005-05-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may06_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may06_base.xls",
+      "bytes": 814753,
+      "sha256": "5e39a9c787752ab91e4654f949d11510ba978d04e10bee3cff167516611bd3e9",
+      "vintage": "2006-05",
+      "release_date": "2006-05-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may07_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may07_base.xls",
+      "bytes": 872448,
+      "sha256": "c495c16bc952aa5e17ed338df8155cb45bb51d1704344fb2aff8b837bb017a39",
+      "vintage": "2007-05",
+      "release_date": "2007-05-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may08_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may08_base.xls",
+      "bytes": 1358336,
+      "sha256": "d5e6bc69ddb16f5b516d073a3b1c6e024dff17f8bafc7abebeedcc4cbeb14141",
+      "vintage": "2008-05",
+      "release_date": "2008-05-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may09_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may09_base.xls",
+      "bytes": 1454080,
+      "sha256": "6cbce208018902a16be6ea427f05a767ba6a37750b052ef504575957778ede2d",
+      "vintage": "2009-05",
+      "release_date": "2009-05-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may10_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may10_base.xls",
+      "bytes": 1438720,
+      "sha256": "22d0cd33d3aa121a05702fff5797231b7a2a3a9bc249cbf022401e4b8accb423",
+      "vintage": "2010-05",
+      "release_date": "2010-05-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may11_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may11_base.xls",
+      "bytes": 1368576,
+      "sha256": "e357f444d8020d96172e4a92e954880755e90a4c3470dfc35701341bbf843128",
+      "vintage": "2011-05",
+      "release_date": "2011-05-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may12_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may12_base.xls",
+      "bytes": 1257472,
+      "sha256": "2105d8048d52d54b50df0ff864460746502acdb9dfa72e38df6fd06031b7013c",
+      "vintage": "2012-05",
+      "release_date": "2012-05-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may13_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may13_base.xls",
+      "bytes": 1294336,
+      "sha256": "9f8e4bfddf3484c613cb28c9d4176ec270092955e11572cf46d7c8cc6a80f565",
+      "vintage": "2013-05",
+      "release_date": "2013-05-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may14_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may14_base.xlsx",
+      "bytes": 838705,
+      "sha256": "4adc90488ebc5967a56541d1feacce35f51d85de4ef7c17b51be0336deb70ab9",
+      "vintage": "2014-05",
+      "release_date": "2014-05-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may15_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may15_base.xlsx",
+      "bytes": 858438,
+      "sha256": "57f1336ac118d076d16f4bed2db6b9e9b045356090ebfc48c26fbb47dd6c962d",
+      "vintage": "2015-05",
+      "release_date": "2015-05-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may16_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may16_base.xlsx",
+      "bytes": 848810,
+      "sha256": "413174efabe93943a752a9c96d8a71b263c0744d7bbf4d6048b33a887e041dea",
+      "vintage": "2016-05",
+      "release_date": "2016-05-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may17_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may17_base.xlsx",
+      "bytes": 841200,
+      "sha256": "88e28f05e5fd817449a06fb20db36a439af61a28f668e0bfb54a026aa503489b",
+      "vintage": "2017-05",
+      "release_date": "2017-05-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may18_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may18_base.xlsx",
+      "bytes": 872957,
+      "sha256": "a5749de60228dc9468ff673b5e831da0556fe5a17dfea3974fed8f8fa94cb047",
+      "vintage": "2018-05",
+      "release_date": "2018-05-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may19_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may19_base.xlsx",
+      "bytes": 875368,
+      "sha256": "890bfccf38042852e6a540f643d86efa158eec32804685c45f5f8e0095bb4beb",
+      "vintage": "2019-05",
+      "release_date": "2019-05-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may20_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may20_base.xlsx",
+      "bytes": 905556,
+      "sha256": "1fcadb4efc6fa854f773c4b737abf924b1891fe7237e1055f4ff92d3d6854528",
+      "vintage": "2020-05",
+      "release_date": "2020-05-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may21_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may21_base.xlsx",
+      "bytes": 901845,
+      "sha256": "bfa44181e59c7dd773506c499fba7d7982e6134dbfb9544adf7feb50ee023668",
+      "vintage": "2021-05",
+      "release_date": "2021-05-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may22_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may22_base.xlsx",
+      "bytes": 906182,
+      "sha256": "80deccb17b45d2426788c398f16b55f924583b2228bb8ec1624dfc0ee1d20683",
+      "vintage": "2022-05",
+      "release_date": "2022-05-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may23_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may23_base.xlsx",
+      "bytes": 892322,
+      "sha256": "c564333f36f85a57f8c96b4deca15a24b935f6d2a2b1b5d472d32245057a6e20",
+      "vintage": "2023-05",
+      "release_date": "2023-05-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may24_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may24_base.xlsx",
+      "bytes": 918789,
+      "sha256": "b26d58c911a0878fd615aedd164a2d4796927146c45654d90edcb457ca57f8ea",
+      "vintage": "2024-05",
+      "release_date": "2024-05-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may25_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may25_base.xlsx",
+      "bytes": 1070549,
+      "sha256": "ea81918222483bafd3bcbdd98f52c2b1f17cb6470c3830a6a0deb8bd213fe228",
+      "vintage": "2025-05",
+      "release_date": "2025-05-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "may26_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/may26_base.xlsx",
+      "bytes": 1092103,
+      "sha256": "713b1a01e46bc8d00c6795fd4d668c9635977631e4071e0819349a151dbd07e2",
+      "vintage": "2026-05",
+      "release_date": "2026-05-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov04_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov04_base.xls",
+      "bytes": 475136,
+      "sha256": "c289bc4a4e62e9cd1b8da125da2113980beefdf8c162518f40761be041d2d217",
+      "vintage": "2004-11",
+      "release_date": "2004-11-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov05_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov05_base.xls",
+      "bytes": 825650,
+      "sha256": "2e0fecc7ca076deecbe3b45c345584012fec28398e8e4475bcba4b0dba623ce6",
+      "vintage": "2005-11",
+      "release_date": "2005-11-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov06_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov06_base.xls",
+      "bytes": 873984,
+      "sha256": "086a320ec85211cb713b205c2d9e260a95f15cce76ac0e9d1f5d60a49d724c81",
+      "vintage": "2006-11",
+      "release_date": "2006-11-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov07_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov07_base.xls",
+      "bytes": 1346048,
+      "sha256": "a0cf367bbf5d12e9d3d8903b0f1c1d82d8300c22badefa96facdad6c58bcb9cb",
+      "vintage": "2007-11",
+      "release_date": "2007-11-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov08_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov08_base.xls",
+      "bytes": 1395200,
+      "sha256": "c6314ab1d2eb5b88dc6fba4f990dc698e0996fdb2ef384ef64187ac6f1e9bde6",
+      "vintage": "2008-11",
+      "release_date": "2008-11-15"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov09_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov09_base.xls",
+      "bytes": 1440768,
+      "sha256": "7b84885f098c624084598a33b1001f6a4669ddc53b46066841fa9b182442b9ac",
+      "vintage": "2009-11",
+      "release_date": "2009-11-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov10_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov10_base.xls",
+      "bytes": 1405440,
+      "sha256": "384296add22eff8388398ecc6a6345ce0c855dc5730deda35c60026c29b936db",
+      "vintage": "2010-11",
+      "release_date": "2010-11-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov11_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov11_base.xls",
+      "bytes": 1255424,
+      "sha256": "0ac1bdfdc2cedb3592ec627ab12a0489aa589c5d9ccbd8071fc9b3e19e8217c9",
+      "vintage": "2011-11",
+      "release_date": "2011-11-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov12_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov12_base.xls",
+      "bytes": 1264128,
+      "sha256": "aaa38ff3f3d44b8586084b9e8682d4ab3a0c8bbbdbdad584c44857c73c21b356",
+      "vintage": "2012-11",
+      "release_date": "2012-11-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov13_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov13_base.xlsx",
+      "bytes": 825762,
+      "sha256": "5c5e8591a50258ad0bab5398c2ba143256c3267b05a4f1f76d776724f5d2fb10",
+      "vintage": "2013-11",
+      "release_date": "2013-11-13"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov14_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov14_base.xlsx",
+      "bytes": 859081,
+      "sha256": "11b3348edcfda16b3b05af1c78602a88e9688c5557e7d54b771806b3ae53be22",
+      "vintage": "2014-11",
+      "release_date": "2014-11-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov15_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov15_base.xlsx",
+      "bytes": 879827,
+      "sha256": "f3147a41f44281317006ca537829ed8db8e7b9693b645cfa077c29f93544d02e",
+      "vintage": "2015-11",
+      "release_date": "2015-11-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov16_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov16_base.xlsx",
+      "bytes": 845396,
+      "sha256": "19171be11cff65a825c550cd969f707c55e23ecc2f10481168c4ac633df8c4fe",
+      "vintage": "2016-11",
+      "release_date": "2016-11-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov17_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov17_base.xlsx",
+      "bytes": 871300,
+      "sha256": "201aaaf69a6de612d010a200eda8e157f41c378cf85a58c3fdd246ea2e5a3b3d",
+      "vintage": "2017-11",
+      "release_date": "2017-11-14"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov18_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov18_base.xlsx",
+      "bytes": 871485,
+      "sha256": "f85dcf4ea1f658951715b87e181ef5ece6bd1445643ec76e569624bc9d1fd036",
+      "vintage": "2018-11",
+      "release_date": "2018-11-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov19_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov19_base.xlsx",
+      "bytes": 906609,
+      "sha256": "2e6cdba1331355f0debf873f6f1f31ede484d70bc5ffb40da829581971b7a8ea",
+      "vintage": "2019-11",
+      "release_date": "2019-11-13"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov20_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov20_base.xlsx",
+      "bytes": 899729,
+      "sha256": "76c6070627c045fe12b16c5413003ff51bf1d8f41da2cecabbdde37daa3086c6",
+      "vintage": "2020-11",
+      "release_date": "2020-11-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov21_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov21_base.xlsx",
+      "bytes": 902823,
+      "sha256": "0689d09ff99eb1ed83bb2766681a4c8045548e3e58df63c1f34edf9fbe4fceb6",
+      "vintage": "2021-11",
+      "release_date": "2021-11-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov22_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov22_base.xlsx",
+      "bytes": 875456,
+      "sha256": "a0a0d4b0cc676aac5eab4f841cdb942c6f3aa6def854c35bd5d5aa8afbaf1c25",
+      "vintage": "2022-11",
+      "release_date": "2022-11-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov23_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov23_base.xlsx",
+      "bytes": 891248,
+      "sha256": "1a5b2a74cb04615e111461dc5fb895951dea41787fab4967968d7e1136c6f966",
+      "vintage": "2023-11",
+      "release_date": "2023-11-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov24_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov24_base.xlsx",
+      "bytes": 1071832,
+      "sha256": "0aea752a8bd2991df43b028a9d10d673ee98710a99cd9e1864d936ba9b7059bb",
+      "vintage": "2024-11",
+      "release_date": "2024-11-13"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov25_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov25_base.xlsx",
+      "bytes": 1083120,
+      "sha256": "23f7044def86525fefcef30dce3e4aeec6b46cf1f56ad9809eb91455f8daceef",
+      "vintage": "2025-11",
+      "release_date": "2025-11-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "nov26_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/nov26_base.xlsx",
+      "bytes": 1096645,
+      "sha256": "7d28012ff726ebeafd584905d842ded42bb3c9922550cb26e005af9cd4e27fb5",
+      "vintage": "2026-11",
+      "release_date": "2026-11-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct04_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct04_base.xls",
+      "bytes": 471552,
+      "sha256": "db66cb0c2530bc66dcc2623631749c95655370bb9e11533852f6e15ea0f7eb19",
+      "vintage": "2004-10",
+      "release_date": "2004-10-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct05_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct05_base.xls",
+      "bytes": 825544,
+      "sha256": "9ba572823a6764f1a27c18218354668e03b6a7aae1050a81727a0bcffb22e2a4",
+      "vintage": "2005-10",
+      "release_date": "2005-10-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct06_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct06_base.xls",
+      "bytes": 813568,
+      "sha256": "f323fd0d3ad97e3cdc033657f1db149790a0e51e3f6bdfc24dec5fc33391476b",
+      "vintage": "2006-10",
+      "release_date": "2006-10-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct07_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct07_base.xls",
+      "bytes": 1338368,
+      "sha256": "19b6d877e54f6e582f40fb4648209d7f8b6b7fd164f3c3a0d4f4a01fdc85630b",
+      "vintage": "2007-10",
+      "release_date": "2007-10-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct08_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct08_base.xls",
+      "bytes": 1395200,
+      "sha256": "39e3ea1b338aa9f9f912c235eb89302e6c43624784ea780b331285633f7a7a2f",
+      "vintage": "2008-10",
+      "release_date": "2008-10-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct09_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct09_base.xls",
+      "bytes": 1442304,
+      "sha256": "8699a8f362a62c423c7890f74caef6f1b0576545d6d86418766c29d3e0a68efe",
+      "vintage": "2009-10",
+      "release_date": "2009-10-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct10_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct10_base.xls",
+      "bytes": 1393152,
+      "sha256": "46631a17719899e59cd58ba601ce73705baa6458db7fec467f8f0df1e5523672",
+      "vintage": "2010-10",
+      "release_date": "2010-10-13"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct11_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct11_base.xls",
+      "bytes": 1263104,
+      "sha256": "795c8e770d6ed155dbd7ad177ed55c3777e58de973eb6b49daf42f603c295cb4",
+      "vintage": "2011-10",
+      "release_date": "2011-10-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct12_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct12_base.xls",
+      "bytes": 1271296,
+      "sha256": "c7b0176a1a4852f02c77b5bd51bbd10b8625026a6bbd78a07534667b6e64333c",
+      "vintage": "2012-10",
+      "release_date": "2012-10-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct13_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct13_base.xlsx",
+      "bytes": 830127,
+      "sha256": "194c8e87be1ee849447a7feb5ee402a044fb16a1597b5c40e3697eff704abae0",
+      "vintage": "2013-10",
+      "release_date": "2013-10-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct14_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct14_base.xlsx",
+      "bytes": 859948,
+      "sha256": "816a69b12cc182f4c8b9d1e0b1d12cc5a62573973bb2668f63e1417be8995afb",
+      "vintage": "2014-10",
+      "release_date": "2014-10-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct15_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct15_base.xlsx",
+      "bytes": 883092,
+      "sha256": "e2bb0c88b1849f93acff71eaffa59bd56aed376486af892c398df72efbd2fa7a",
+      "vintage": "2015-10",
+      "release_date": "2015-10-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct16_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct16_base.xlsx",
+      "bytes": 845440,
+      "sha256": "53ffa5806596bea613c67dd5d59f710c3c51966833ce8eafe6f910489b0cf286",
+      "vintage": "2016-10",
+      "release_date": "2016-10-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct17_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct17_base.xlsx",
+      "bytes": 868487,
+      "sha256": "4118b32316ee45b218416a0e2fdb8283346df5455fb82b1cca4c89e9cdfce0ff",
+      "vintage": "2017-10",
+      "release_date": "2017-10-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct18_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct18_base.xlsx",
+      "bytes": 873736,
+      "sha256": "ed4bc0026f6db2aed60bbc7064a7bde3f08ddf54e8081793187e64f194d9dd37",
+      "vintage": "2018-10",
+      "release_date": "2018-10-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct19_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct19_base.xlsx",
+      "bytes": 907142,
+      "sha256": "7b85ce7a8940eb1406f07f949933e45a000b17f99e09b7f6c662eec689b4e99c",
+      "vintage": "2019-10",
+      "release_date": "2019-10-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct20_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct20_base.xlsx",
+      "bytes": 903115,
+      "sha256": "204b16b3b3a179395e8364fe5aaab052938d823acfe08559bfbef4eef9399922",
+      "vintage": "2020-10",
+      "release_date": "2020-10-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct21_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct21_base.xlsx",
+      "bytes": 902453,
+      "sha256": "115a7cf1c58bf347a7e251a62d7077c0366b4cc5d5a04d926d98556140a73128",
+      "vintage": "2021-10",
+      "release_date": "2021-10-13"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct22_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct22_base.xlsx",
+      "bytes": 875390,
+      "sha256": "630ca3fcb12fba4b25c11247895c552d259604f6911794be213716ee3517519f",
+      "vintage": "2022-10",
+      "release_date": "2022-10-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct23_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct23_base.xlsx",
+      "bytes": 893069,
+      "sha256": "9052f233f79c28dcd9a1cd863adc59b2f39f5bcb266b3cbceb6a1579ee93b757",
+      "vintage": "2023-10",
+      "release_date": "2023-10-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct24_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct24_base.xlsx",
+      "bytes": 1073890,
+      "sha256": "3825256dd82e3347df45632c1320e73d38acb82e4a5f2ebe5197148844dc9ba4",
+      "vintage": "2024-10",
+      "release_date": "2024-10-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct25_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct25_base.xlsx",
+      "bytes": 1085972,
+      "sha256": "01aba5772bdeb3d07ee7b5381bfb0dda6f14275f3ec11c05b9e09f2f8cff24b6",
+      "vintage": "2025-10",
+      "release_date": "2025-10-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "oct26_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/oct26_base.xlsx",
+      "bytes": 1098385,
+      "sha256": "54989362410da4aff5673580396380c3a8f4f111fa6d01c6d4fab05ef90efbf4",
+      "vintage": "2026-10",
+      "release_date": "2026-10-06"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep04_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep04_base.xls",
+      "bytes": 465279,
+      "sha256": "a370e8b341bf54f87a051804e2ee1813066b817d28398e5cdb89c97d944957b9",
+      "vintage": "2004-09",
+      "release_date": "2004-09-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep05_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep05_base.xls",
+      "bytes": 824320,
+      "sha256": "2a8f7342529c662957addad2568b59f9b06288a9d530fbec95428c73522b8ef7",
+      "vintage": "2005-09",
+      "release_date": "2005-09-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep06_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep06_base.xls",
+      "bytes": 812544,
+      "sha256": "6edb9691ba43f0eaba48f688808d2826195816970119d663fcd27065072e22ab",
+      "vintage": "2006-09",
+      "release_date": "2006-09-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep07_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep07_base.xls",
+      "bytes": 870912,
+      "sha256": "42648f7b7d24908ccd49a1603cfdc76098f64f05ded67953c702c13c24d99834",
+      "vintage": "2007-09",
+      "release_date": "2007-09-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep08_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep08_base.xls",
+      "bytes": 1396224,
+      "sha256": "47ddab455f4711de0327512027ecd44528373dc0d03b792c1956daaced309007",
+      "vintage": "2008-09",
+      "release_date": "2008-09-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep09_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep09_base.xls",
+      "bytes": 1442304,
+      "sha256": "25c577ee7ad59a2a889be12b5e682471a9c3a48cc9094c12cf420d4fbb9b9d8c",
+      "vintage": "2009-09",
+      "release_date": "2009-09-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep10_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep10_base.xls",
+      "bytes": 1395712,
+      "sha256": "e6300c91d2721718c822bc6a3a053a6c8660df0c0eef67d1761a1abedca6f6db",
+      "vintage": "2010-09",
+      "release_date": "2010-09-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep11_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep11_base.xls",
+      "bytes": 1264128,
+      "sha256": "7061ef5a43611312915e317400dd7a9201ac117e43595e6b4209bcc126a7d76b",
+      "vintage": "2011-09",
+      "release_date": "2011-09-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep12_base.xls",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep12_base.xls",
+      "bytes": 1271296,
+      "sha256": "38579687b8e5699d2e8c3b6650a61e4f971d699057600227563271f172c26281",
+      "vintage": "2012-09",
+      "release_date": "2012-09-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep13_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep13_base.xlsx",
+      "bytes": 827465,
+      "sha256": "33ebab0e405a58a9ea897c48202a77c8cfb776b0e626493cb29c88ba6de280b7",
+      "vintage": "2013-09",
+      "release_date": "2013-09-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep14_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep14_base.xlsx",
+      "bytes": 842418,
+      "sha256": "67b5753b888c9b008ff8eb49530ef30e402cfad091eff31958c7f07118618fb9",
+      "vintage": "2014-09",
+      "release_date": "2014-09-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep15_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep15_base.xlsx",
+      "bytes": 849827,
+      "sha256": "58c1ccfe2d28efab5201b7e1378fe1483c7f3a3684996cc4578c9b25cdd8fdf0",
+      "vintage": "2015-09",
+      "release_date": "2015-09-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep16_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep16_base.xlsx",
+      "bytes": 848911,
+      "sha256": "9081eae4701f28245ae85a5eb4cce267a56a170225b522cf79273e892c7133d0",
+      "vintage": "2016-09",
+      "release_date": "2016-09-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep17_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep17_base.xlsx",
+      "bytes": 868397,
+      "sha256": "ac2b3317c80f9b9b49154f69a07b540ca61023c38aff0ff94cb7959ea9310abc",
+      "vintage": "2017-09",
+      "release_date": "2017-09-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep18_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep18_base.xlsx",
+      "bytes": 873963,
+      "sha256": "d57bc19da67df50cd38deb9d013999b61fdfec4113d8cc23748ab885ab5b9b10",
+      "vintage": "2018-09",
+      "release_date": "2018-09-11"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep19_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep19_base.xlsx",
+      "bytes": 903739,
+      "sha256": "d7ced23a7def0fafbb5c6abce7a0fa7970ee83795bf2bab325d44a73120568b0",
+      "vintage": "2019-09",
+      "release_date": "2019-09-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep20_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep20_base.xlsx",
+      "bytes": 903341,
+      "sha256": "3befbf986e31157ff4f869ebf3693080488f4b31bae8e9d3f09d99e5c2ddf8ac",
+      "vintage": "2020-09",
+      "release_date": "2020-09-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep21_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep21_base.xlsx",
+      "bytes": 903083,
+      "sha256": "99b038f7ce043fd1bc3772186fa28a7b65b795bcdd66bf2c636ac33dffe09812",
+      "vintage": "2021-09",
+      "release_date": "2021-09-08"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep22_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep22_base.xlsx",
+      "bytes": 874738,
+      "sha256": "13ee3aec3fc65acacab1d958de3d231d49a6594a5fea70236eb5bd0cf03e9058",
+      "vintage": "2022-09",
+      "release_date": "2022-09-07"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep23_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep23_base.xlsx",
+      "bytes": 890187,
+      "sha256": "9afe1f7d73678cfe5c5fc359fd0bbb9d0e3abbe316b0c5ef42643df61aa4ec69",
+      "vintage": "2023-09",
+      "release_date": "2023-09-12"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep24_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep24_base.xlsx",
+      "bytes": 1077707,
+      "sha256": "3b663f40f03a86483340e9cb7fd66c6e05e0b5acd2771c56497728fcb478a7dd",
+      "vintage": "2024-09",
+      "release_date": "2024-09-10"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep25_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep25_base.xlsx",
+      "bytes": 1084923,
+      "sha256": "8f1665eebc7fda9f4bd67c53e6b0e3452f777247d292be4ffbbb9644a03e742e",
+      "vintage": "2025-09",
+      "release_date": "2025-09-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "sep26_base.xlsx",
+      "url": "https://www.eia.gov/outlooks/steo/archives/sep26_base.xlsx",
+      "bytes": 1096855,
+      "sha256": "c06a15243b0d972045ecc59cf9376885f68c7c306c581de5d01e6b8ac1a236c5",
+      "vintage": "2026-09",
+      "release_date": "2026-09-09"
+    },
+    {
+      "fetched": "2026-12-09",
+      "file": "steo_outlook.html",
+      "url": "https://www.eia.gov/outlooks/steo/outlook.php",
+      "bytes": 175564,
+      "sha256": "3debb9656b734c441d46b38b1bb98cc9264ae45bc623f0ff59311a5d28f26acc"
+    }
+  ]
+}
