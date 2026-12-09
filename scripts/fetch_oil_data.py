@@ -39,6 +39,7 @@ PRICE_SERIES = {
     "RCLC2": "Cushing, OK crude oil future contract 2",
     "RCLC3": "Cushing, OK crude oil future contract 3",
     "RCLC4": "Cushing, OK crude oil future contract 4",
+    "EER_EPD2DXL0_PF4_Y35NY_DPG": "New York Harbor ultra-low sulfur No 2 diesel spot price (dollars per gallon)",
 }
 PRICE_URL = "https://www.eia.gov/dnav/pet/hist_xls/{key}d.xls"
 MONTHS = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
@@ -203,10 +204,10 @@ def main(argv: list[str] | None = None) -> int:
     # Daily prices: one long CSV.
     with (OUT / "eia_daily_prices.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
-        w.writerow(["series", "date", "usd_per_bbl"])
+        w.writerow(["series", "date", "usd_per_bbl"])  # the diesel series is in dollars per gallon
         for key in PRICE_SERIES:
             for date, value in extract_prices(RAW / f"{key}d.xls"):
-                w.writerow([key, date, f"{value:.2f}"])
+                w.writerow([key, date, f"{value:.3f}" if key.startswith("EER") else f"{value:.2f}"])
 
     # STEO forecasts: every month each vintage reports, history and forecast alike.
     problems = []
@@ -235,6 +236,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     print("wrote", OUT / "eia_daily_prices.csv", "and", OUT / "steo_crude_price_vintages.csv")
     return 0

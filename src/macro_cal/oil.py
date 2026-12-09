@@ -30,6 +30,8 @@ OVERLAY_HORIZONS = (1, 3)
 MIN_GROUP = 12
 SPLIT_FIRST_LATE_ORIGIN = "2015-01"
 EVENT_CLASSES = ("SPR", "OPEC", "CHINA_QUOTA")
+DIESEL_SERIES = "EER_EPD2DXL0_PF4_Y35NY_DPG"
+GALLONS_PER_BARREL = 42
 
 
 # ---------------------------------------------------------------------------
@@ -412,10 +414,29 @@ def case_2026(steo: dict[str, dict[str, Any]], prices: dict[str, list[tuple[str,
     if not brent:
         return out
     b_avg, w_avg = monthly_averages(prices["RBRTE"]), monthly_averages(prices["RWTC"])
+    d_avg = monthly_averages(prices.get(DIESEL_SERIES, []))  # dollars per gallon
     for m in range(1, 13):
         ym = f"2026-{m:02d}"
         if ym in b_avg:
-            out["monthly"].append({"month": ym, "brent": b_avg[ym], "wti": w_avg.get(ym)})
+            diesel_bbl = d_avg[ym] * GALLONS_PER_BARREL if ym in d_avg else None
+            out["monthly"].append(
+                {
+                    "month": ym,
+                    "brent": b_avg[ym],
+                    "wti": w_avg.get(ym),
+                    "diesel_per_bbl": diesel_bbl,
+                    "diesel_crack": diesel_bbl - b_avg[ym] if diesel_bbl is not None else None,
+                }
+            )
+    base = [d_avg[k] * GALLONS_PER_BARREL - b_avg[k] for k in d_avg if k.startswith("2025") and k in b_avg]
+    out["diesel_crack_2025_mean"] = sum(base) / len(base) if base else None
+    base_bw = [b_avg[k] - w_avg[k] for k in b_avg if k.startswith("2025") and k in w_avg]
+    out["brent_minus_wti_2025_mean"] = sum(base_bw) / len(base_bw) if base_bw else None
+    diesel_2026 = [(d, p * GALLONS_PER_BARREL) for d, p in prices.get(DIESEL_SERIES, []) if d.startswith("2026")]
+    if diesel_2026:
+        dpk = max(diesel_2026, key=lambda t: t[1])
+        out["diesel_peak"] = {"date": dpk[0], "usd_per_bbl": dpk[1]}
+        out["days_diesel_above_200"] = sum(1 for _, p in diesel_2026 if p > 200)
     peak = max(brent, key=lambda t: t[1])
     out["brent_peak"] = {"date": peak[0], "usd": peak[1]}
     if wti:

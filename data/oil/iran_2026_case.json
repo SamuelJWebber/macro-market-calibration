@@ -2,84 +2,712 @@
   "compiled": "2026-12-09",
   "podcast_claim": {
     "source": "The Argument, 2026-12-03, about 52:30-55:00 (paraphrase)",
-    "analyst_target_usd": [210, 220],
-    "futures_usd": [90, 100]
+    "analyst_target_usd": [
+      210,
+      220
+    ],
+    "futures_usd": [
+      90,
+      100
+    ]
   },
   "claim_210_220_sourced": false,
   "claim_210_220_note": "No published source found that gives $210, $220 or $210-220 per barrel as a forecast, target or market-balancing price for Brent or WTI during the 2026 Iran war. The podcast episode itself was not found online, so the claim is checked only against published analyst views; private conversations with analysts cannot be sourced. Search terms tried: '$210 a barrel' oil 2026 Hormuz; '$220 a barrel' oil 2026; oil price $220 OR $210 barrel Hormuz closure balance demand destruction; oil $200 a barrel 2026 Iran Hormuz analyst forecast demand destruction; price needed to destroy enough demand Hormuz 2026 (Energy Aspects, Rapidan, Amrita Sen); Goldman, JPMorgan, Citi, Morgan Stanley, Barclays Brent scenarios; Kazokoglu FGE $250; The Argument podcast Demsas oil China. The only $210 found is an unsourced blog line (Economics Help, 2026-05-02) saying a barrel of physical oil traded at $210 in Singapore during Asian shortages; it gives no grade, date or source and is not a forecast. Closest published balancing-price figures: FGE NexantECA said 4-8 more weeks of ~90% Hormuz closure would push oil to $150-200 to force enough demand destruction to balance the market (2026-03-31); FGE estimated crude would need about $250 in extreme scenarios where price alone balances the market (Bloomberg via Transport Topics, 2026-04-27); Wood Mackenzie's extended-disruption scenario had Brent approaching $200 by end-2026 (2026-05-20); JPMorgan's September-reopening scenario had Brent averaging $151 in 4Q26 (2026-05-14); Rapidan's Bob McNally said demand destruction might begin above the $147 nominal record but that nobody knows the level (2026-03-19). So a $200-250 balancing price was published by at least one consultancy (FGE); the specific $210-220 range was not found.",
   "timeline": [
-    {"date": "2026-02-27", "kind": "price", "summary": "Last trading day before the war. EIA daily Europe Brent spot price $71.32.", "value_usd_bbl": 71.32, "benchmark": "Brent", "who": "EIA (Europe Brent spot FOB, daily)", "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-02-27", "kind": "price", "summary": "Brent futures at $72.48 on the eve of the war, per an Al Majalla infographic (it also says Brent started 2026 at $60.75).", "value_usd_bbl": 72.48, "benchmark": "Brent", "who": "Al Majalla", "source_url": "https://en.majalla.com/node/332465/infographics/how-us-iran-war-took-oil-prices-wild-ride", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-02-27", "kind": "price", "summary": "EIA daily WTI Cushing spot price $66.96.", "value_usd_bbl": 66.96, "benchmark": "WTI", "who": "EIA (WTI Cushing spot, daily)", "source_url": "https://www.eia.gov/dnav/pet/hist/RWTCD.htm", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-02-28", "kind": "war", "summary": "The US and Israel struck Iran on 28 February 2026, starting the war (IEA March Oil Market Report; Al Jazeera of 1 March dates the attack to the preceding Saturday).", "value_usd_bbl": null, "benchmark": null, "who": "IEA; Al Jazeera", "source_url": "https://www.iea.org/reports/oil-market-report-march-2026", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-03-01", "kind": "supply", "summary": "Iran's IRGC radioed ships that passage through the Strait of Hormuz was not allowed; Iran had not formally closed the strait, but several tanker owners suspended shipments and at least 150 tankers anchored in the Gulf. About 20 mb/d of oil transited the strait in 2024 (EIA figure cited).", "value_usd_bbl": null, "benchmark": null, "who": "Al Jazeera", "source_url": "https://www.aljazeera.com/news/2026/3/1/how-us-israel-attacks-on-iran-threaten-the-strait-of-hormuz-oil-markets", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-03-09", "kind": "price", "summary": "Brent futures came close to $120 (nearly $120 on 9 March per Al Jazeera; IEA said Brent futures came within a whisker of $120 after the strikes).", "value_usd_bbl": 120, "benchmark": "Brent", "who": "Al Jazeera; IEA", "source_url": "https://www.aljazeera.com/news/2026/3/19/could-oil-hit-200-a-barrel-analysts-no-longer-think-its-far-fetched", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-03-11", "kind": "policy", "summary": "IEA member countries unanimously agreed to make 400 million barrels of emergency oil stocks available, the largest collective release in IEA history.", "value_usd_bbl": null, "benchmark": null, "who": "IEA", "source_url": "https://www.iea.org/reports/oil-market-report-march-2026", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-03-12", "kind": "supply", "summary": "IEA March OMR: largest supply disruption in the history of the oil market. Gulf producers cut total oil output by at least 10 mb/d (at least 8 mb/d crude plus about 2 mb/d condensate and NGLs); Hormuz flows fell from about 20 mb/d to a trickle; nearly 20 mb/d of crude and product exports disrupted. Brent around $92 at time of writing.", "value_usd_bbl": 92, "benchmark": "Brent", "who": "IEA", "source_url": "https://www.iea.org/reports/oil-market-report-march-2026", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-03-17", "kind": "price", "summary": "Brent futures curve (Bloomberg data as of 17 March, MUFG chart): March 2026 contract about $104, December 2026 about $83, December 2027 about $75. MUFG described very steep backwardation, i.e. the market priced the disruption as sharp but short-lived.", "value_usd_bbl": 104, "benchmark": "Brent", "who": "MUFG Americas (Chart of the Day, Bloomberg data)", "source_url": "https://www.mufgamericas.com/sites/default/files/document/mufgamericas_com/2026-03/Chart_of_the_Day_3_18_Brent_Forward_Curve_Believes_Hormuz_Closure_is_Relatively_Transitory.pdf", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-03-18", "kind": "war", "summary": "Israeli strike on Iran's South Pars gas field; Brent above $108.", "value_usd_bbl": 108, "benchmark": "Brent", "who": "Al Jazeera", "source_url": "https://www.aljazeera.com/news/2026/3/19/could-oil-hit-200-a-barrel-analysts-no-longer-think-its-far-fetched", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-03-20", "kind": "price", "summary": "Al Majalla gives a Brent peak of $112.19 on 20 March (apparently a futures level; EIA dated Brent spot that day was $118.42, and later futures went higher). Sources disagree; recorded as published.", "value_usd_bbl": 112.19, "benchmark": "Brent", "who": "Al Majalla", "source_url": "https://en.majalla.com/node/332465/infographics/how-us-iran-war-took-oil-prices-wild-ride", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-03-31", "kind": "price", "summary": "March 2026 monthly averages: Brent front-month futures $99.60 with a Brent 1st-13th month futures spread of $24.16 (February: $69.37 and $4.03). Implies the 13th-month contract near $75. EIA said Brent spot averaged $103 in March.", "value_usd_bbl": 99.60, "benchmark": "Brent", "who": "EIA STEO April 2026, Table a2", "source_url": "https://www.eia.gov/outlooks/steo/archives/apr26.pdf", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-04-07", "kind": "supply", "summary": "EIA April STEO: Gulf producers (Iraq, Saudi Arabia, Kuwait, UAE, Qatar, Bahrain) shut in an estimated 7.5 mb/d in March, rising to 9.1 mb/d in April; assumed the conflict would not persist past April.", "value_usd_bbl": null, "benchmark": null, "who": "EIA", "source_url": "https://www.eia.gov/pressroom/releases/press586.php", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-04-07", "kind": "price", "summary": "Highest EIA daily Brent spot price of 2026: $138.21. WTI Cushing spot also peaked that day at $114.58. Note this is dated (physical) Brent spot, not front-month futures.", "value_usd_bbl": 138.21, "benchmark": "Brent", "who": "EIA (Europe Brent spot FOB, daily)", "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-04-14", "kind": "supply", "summary": "IEA April OMR: global supply fell 10.1 mb/d to 97 mb/d in March; export losses above 13 mb/d; Hormuz loadings about 3.8 mb/d in early April versus over 20 mb/d in February; alternative routes 7.2 mb/d. North Sea Dated about $130, physical crude records near $150, Singapore middle distillates above $290. China added 40 mb of crude to its tanks in March. (Publication day not shown on page; mid-April.)", "value_usd_bbl": 130, "benchmark": "Brent", "who": "IEA", "source_url": "https://www.iea.org/reports/oil-market-report-april-2026", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-04-15", "kind": "war", "summary": "A US naval blockade of Iranian oil began in mid-April (exact day not given); China's independent refiners lost access to Iranian crude as a result.", "value_usd_bbl": null, "benchmark": null, "who": "Columbia CGEP (Energy Exchange podcast, Downs and Meidan)", "source_url": "https://www.energypolicy.columbia.edu/erica-downs-and-michal-meidan-on-chinas-oil-shock-that-wasnt/", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-04-17", "kind": "price", "summary": "Oil fell sharply after Iran declared the strait open (headlines: oil falls 11 percent; oil settles down 9%). EIA Brent spot dropped from $116.63 on 16 April to $98.63 on 17 April.", "value_usd_bbl": 98.63, "benchmark": "Brent", "who": "Bangor Daily News / The Daily Star headlines; EIA spot", "source_url": "https://www.bangordailynews.com/2026/04/17/nation/oil-falls-11-percent-hormuz-open/", "source_checked": "snippet", "retrieved": "2026-12-09"},
-    {"date": "2026-04-30", "kind": "price", "summary": "Brent June futures briefly surged to about $126 intraday, the highest intraday level since 2022, before slipping below $115; WTI touched over $110. This is the highest front-month futures level found for the war.", "value_usd_bbl": 126, "benchmark": "Brent", "who": "Euronews", "source_url": "https://www.euronews.com/business/2026/04/30/oil-temporarily-surges-above-126-per-barrel-as-us-iran-conflict-seemingly-intensifies", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-05-07", "kind": "price", "summary": "One month after the spot peak: EIA Brent spot $101.82.", "value_usd_bbl": 101.82, "benchmark": "Brent", "who": "EIA (Europe Brent spot FOB, daily)", "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-05-31", "kind": "supply", "summary": "Middle East crude production shut-ins peaked at 10.9 mb/d in May (EIA December STEO). The June STEO put Middle Eastern output cuts at over 11 mb/d and global stock draws at 6.3 mb/d in 2Q26.", "value_usd_bbl": null, "benchmark": null, "who": "EIA STEO December 2026", "source_url": "https://www.eia.gov/outlooks/steo/report/global_oil.php", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-05-31", "kind": "price", "summary": "April and May 2026 monthly averages: Brent front-month futures $102.46 and $103.71; Brent 1st-13th month spread $24.99 and $23.51 (13th-month contract roughly $78-80).", "value_usd_bbl": 103.71, "benchmark": "Brent", "who": "EIA STEO June 2026, Table a2", "source_url": "https://www.eia.gov/outlooks/steo/archives/jun26.pdf", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-06-18", "kind": "war", "summary": "US-Iran memorandum of understanding; Hormuz shipping increased afterwards. Brent averaged $85 in June, $32 below the April peak month. (Some press reports date the MOU to 17 June.)", "value_usd_bbl": 85, "benchmark": "Brent", "who": "EIA STEO July 2026", "source_url": "https://www.eia.gov/pressroom/releases/press590.php", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-07-02", "kind": "price", "summary": "Post-MOU low: EIA Brent spot $68.53, below the pre-war level.", "value_usd_bbl": 68.53, "benchmark": "Brent", "who": "EIA (Europe Brent spot FOB, daily)", "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-07-07", "kind": "price", "summary": "Three months after the spot peak: EIA Brent spot $71.78.", "value_usd_bbl": 71.78, "benchmark": "Brent", "who": "EIA (Europe Brent spot FOB, daily)", "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-07-08", "kind": "war", "summary": "Interim deal broke down: US launched new strikes on Iran after three ships were hit in the Strait of Hormuz; days of back-and-forth strikes followed into mid-July.", "value_usd_bbl": null, "benchmark": null, "who": "NPR (headline)", "source_url": "https://www.npr.org/2026/07/08/g-s1-132265/iran-ceasefire-collapse-trump", "source_checked": "snippet", "retrieved": "2026-12-09"},
-    {"date": "2026-07-23", "kind": "price", "summary": "Brent spot back to $105.32 after renewed fighting.", "value_usd_bbl": 105.32, "benchmark": "Brent", "who": "EIA (Europe Brent spot FOB, daily)", "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-10-02", "kind": "price", "summary": "Second spot spike: EIA Brent spot $135.51 (WTI spot $97.89 the same day). Brent spot stayed roughly $115-130 through October.", "value_usd_bbl": 135.51, "benchmark": "Brent", "who": "EIA (daily spot)", "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-10-30", "kind": "price", "summary": "Brent December futures $117.15 and January $112.99 (backwardation); WTI $103.79. A tanker in Hormuz was hit; Houthis claimed attacks on Saudi refineries and Abqaiq. Brent on track for about a 13% monthly gain.", "value_usd_bbl": 117.15, "benchmark": "Brent", "who": "Reuters via Express Tribune", "source_url": "https://tribune.com.pk/story/2637734/oil-set-for-fourth-monthly-gain-as-hormuz-tanker-attack-highlights-supply-risks-from-war", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-10-31", "kind": "price", "summary": "October 2026 monthly averages: Brent front-month futures $108.34 with a 1st-13th month spread of $22.89 (13th month roughly $85); Brent spot averaged about $124 (EIA says November's $96 average was $28 below October). Middle East shut-ins 1.8 mb/d in October.", "value_usd_bbl": 108.34, "benchmark": "Brent", "who": "EIA STEO December 2026, Table a2 and text", "source_url": "https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-11-02", "kind": "war", "summary": "Brent futures fell 8.2% ($9.32) to $104.10 and WTI to $96.02 after Iran-Qatar mediation talks and a draft proposal to end the war centred on reopening Hormuz; no deal was signed.", "value_usd_bbl": 104.10, "benchmark": "Brent", "who": "Gulf News", "source_url": "https://gulfnews.com/business/energy/oil-plunges-8-as-us-iran-peace-hopes-ease-hormuz-fears-1.500733408", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-11-30", "kind": "price", "summary": "November 2026 averages: Brent spot $96; Brent front-month futures $94.91; 1st-13th spread $17.05. Shut-ins rose to 3.2 mb/d in November. EIA attributes November's fall partly to higher Middle East exports in October; global stocks building by more than 1.2 mb/d in 4Q26.", "value_usd_bbl": 96, "benchmark": "Brent", "who": "EIA STEO December 2026", "source_url": "https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-12-08", "kind": "price", "summary": "Latest EIA daily data: Brent spot $101.36, WTI Cushing spot $84.21. EIA expects Brent to average about $95 in December, $96 for 2026 and $85 for 2027.", "value_usd_bbl": 101.36, "benchmark": "Brent", "who": "EIA (daily spot; STEO December 2026)", "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-03-01", "kind": "policy", "summary": "OPEC+ (eight members) agreed a 206,000 b/d quota increase for April at its 1 March meeting, then the same increase for May on 5 April; analysts called it largely symbolic because key Gulf members could not raise output. Al Jazeera put the war's disruption at 12-15 mb/d.", "value_usd_bbl": null, "benchmark": null, "who": "Al Jazeera (Reuters sources)", "source_url": "https://www.aljazeera.com/news/2026/4/5/opec-agrees-to-hike-oil-output-warns-of-slow-recovery-after-attacks", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-05-03", "kind": "policy", "summary": "OPEC+ announced another symbolic output rise (for June) during the Hormuz closure.", "value_usd_bbl": null, "benchmark": null, "who": "Al Jazeera (headline)", "source_url": "https://www.aljazeera.com/news/2026/5/3/opec-announces-symbolic-oil-output-rise-during-strait-of-hormuz-closure", "source_checked": "snippet", "retrieved": "2026-12-09"},
-    {"date": "2026-09-06", "kind": "policy", "summary": "OPEC+ kept October production quotas unchanged amid the war.", "value_usd_bbl": null, "benchmark": null, "who": "World Oil (headline)", "source_url": "https://www.worldoil.com/news/2026/9/6/opec-keeps-october-oil-production-quotas-unchanged-amid-iran-war/", "source_checked": "snippet", "retrieved": "2026-12-09"},
-    {"date": "2026-11-01", "kind": "policy", "summary": "OPEC+ kept December output targets steady amid the Iran war.", "value_usd_bbl": null, "benchmark": null, "who": "Star-Advertiser (headline, Reuters)", "source_url": "https://www.staradvertiser.com/2026/11/01/breaking-news/opec-keeps-december-oil-output-targets-steady-as-iran-war-disrupt-flows/", "source_checked": "snippet", "retrieved": "2026-12-09"},
-    {"date": "2026-04-30", "kind": "policy", "summary": "US SPR: 17.5 million barrels released between the weeks ending 20 March and 24 April, as part of a planned 172 million barrel US contribution to the IEA's 400 million barrel action; structured as an exchange (barrels plus a premium returned later). SPR stocks 397.9 million barrels.", "value_usd_bbl": null, "benchmark": null, "who": "EIA Today in Energy", "source_url": "https://www.eia.gov/todayinenergy/detail.php?id=67625", "source_checked": "fetched", "retrieved": "2026-12-09"},
-    {"date": "2026-10-29", "kind": "policy", "summary": "DOE awarded exchange contracts for over 40 million more SPR barrels, which it said completes the 172 million barrel commitment; deliveries scheduled for November and December 2026. (First tranche of 45 million barrels awarded 20 March per DOE.)", "value_usd_bbl": null, "benchmark": null, "who": "US Department of Energy", "source_url": "https://www.energy.gov/hgeo/opr/articles/energy-department-awards-contracts-strategic-petroleum-reserve-part-president", "source_checked": "snippet", "retrieved": "2026-12-09"}
+    {
+      "date": "2026-02-27",
+      "kind": "price",
+      "summary": "Last trading day before the war. EIA daily Europe Brent spot price $71.32.",
+      "value_usd_bbl": 71.32,
+      "benchmark": "Brent",
+      "who": "EIA (Europe Brent spot FOB, daily)",
+      "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-02-27",
+      "kind": "price",
+      "summary": "Brent futures at $72.48 on the eve of the war, per an Al Majalla infographic (it also says Brent started 2026 at $60.75).",
+      "value_usd_bbl": 72.48,
+      "benchmark": "Brent",
+      "who": "Al Majalla",
+      "source_url": "https://en.majalla.com/node/332465/infographics/how-us-iran-war-took-oil-prices-wild-ride",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-02-27",
+      "kind": "price",
+      "summary": "EIA daily WTI Cushing spot price $66.96.",
+      "value_usd_bbl": 66.96,
+      "benchmark": "WTI",
+      "who": "EIA (WTI Cushing spot, daily)",
+      "source_url": "https://www.eia.gov/dnav/pet/hist/RWTCD.htm",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-02-28",
+      "kind": "war",
+      "summary": "The US and Israel struck Iran on 28 February 2026, starting the war (IEA March Oil Market Report; Al Jazeera of 1 March dates the attack to the preceding Saturday).",
+      "value_usd_bbl": null,
+      "benchmark": null,
+      "who": "IEA; Al Jazeera",
+      "source_url": "https://www.iea.org/reports/oil-market-report-march-2026",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-03-01",
+      "kind": "supply",
+      "summary": "Iran's IRGC radioed ships that passage through the Strait of Hormuz was not allowed; Iran had not formally closed the strait, but several tanker owners suspended shipments and at least 150 tankers anchored in the Gulf. About 20 mb/d of oil transited the strait in 2024 (EIA figure cited).",
+      "value_usd_bbl": null,
+      "benchmark": null,
+      "who": "Al Jazeera",
+      "source_url": "https://www.aljazeera.com/news/2026/3/1/how-us-israel-attacks-on-iran-threaten-the-strait-of-hormuz-oil-markets",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-03-09",
+      "kind": "price",
+      "summary": "Brent futures came close to $120 (nearly $120 on 9 March per Al Jazeera; IEA said Brent futures came within a whisker of $120 after the strikes).",
+      "value_usd_bbl": 120,
+      "benchmark": "Brent",
+      "who": "Al Jazeera; IEA",
+      "source_url": "https://www.aljazeera.com/news/2026/3/19/could-oil-hit-200-a-barrel-analysts-no-longer-think-its-far-fetched",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-03-11",
+      "kind": "policy",
+      "summary": "IEA member countries unanimously agreed to make 400 million barrels of emergency oil stocks available, the largest collective release in IEA history.",
+      "value_usd_bbl": null,
+      "benchmark": null,
+      "who": "IEA",
+      "source_url": "https://www.iea.org/reports/oil-market-report-march-2026",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-03-12",
+      "kind": "supply",
+      "summary": "IEA March OMR: largest supply disruption in the history of the oil market. Gulf producers cut total oil output by at least 10 mb/d (at least 8 mb/d crude plus about 2 mb/d condensate and NGLs); Hormuz flows fell from about 20 mb/d to a trickle; nearly 20 mb/d of crude and product exports disrupted. Brent around $92 at time of writing.",
+      "value_usd_bbl": 92,
+      "benchmark": "Brent",
+      "who": "IEA",
+      "source_url": "https://www.iea.org/reports/oil-market-report-march-2026",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-03-17",
+      "kind": "price",
+      "summary": "Brent futures curve (Bloomberg data as of 17 March, MUFG chart): March 2026 contract about $104, December 2026 about $83, December 2027 about $75. MUFG described very steep backwardation, i.e. the market priced the disruption as sharp but short-lived.",
+      "value_usd_bbl": 104,
+      "benchmark": "Brent",
+      "who": "MUFG Americas (Chart of the Day, Bloomberg data)",
+      "source_url": "https://www.mufgamericas.com/sites/default/files/document/mufgamericas_com/2026-03/Chart_of_the_Day_3_18_Brent_Forward_Curve_Believes_Hormuz_Closure_is_Relatively_Transitory.pdf",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-03-18",
+      "kind": "war",
+      "summary": "Israeli strike on Iran's South Pars gas field; Brent above $108.",
+      "value_usd_bbl": 108,
+      "benchmark": "Brent",
+      "who": "Al Jazeera",
+      "source_url": "https://www.aljazeera.com/news/2026/3/19/could-oil-hit-200-a-barrel-analysts-no-longer-think-its-far-fetched",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-03-20",
+      "kind": "price",
+      "summary": "Al Majalla gives a Brent peak of $112.19 on 20 March (apparently a futures level; EIA dated Brent spot that day was $118.42, and later futures went higher). Sources disagree; recorded as published.",
+      "value_usd_bbl": 112.19,
+      "benchmark": "Brent",
+      "who": "Al Majalla",
+      "source_url": "https://en.majalla.com/node/332465/infographics/how-us-iran-war-took-oil-prices-wild-ride",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-03-31",
+      "kind": "price",
+      "summary": "March 2026 monthly averages: Brent front-month futures $99.60 with a Brent 1st-13th month futures spread of $24.16 (February: $69.37 and $4.03). Implies the 13th-month contract near $75. EIA said Brent spot averaged $103 in March.",
+      "value_usd_bbl": 99.6,
+      "benchmark": "Brent",
+      "who": "EIA STEO April 2026, Table a2",
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/apr26.pdf",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-04-07",
+      "kind": "supply",
+      "summary": "EIA April STEO: Gulf producers (Iraq, Saudi Arabia, Kuwait, UAE, Qatar, Bahrain) shut in an estimated 7.5 mb/d in March, rising to 9.1 mb/d in April; assumed the conflict would not persist past April.",
+      "value_usd_bbl": null,
+      "benchmark": null,
+      "who": "EIA",
+      "source_url": "https://www.eia.gov/pressroom/releases/press586.php",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-04-07",
+      "kind": "price",
+      "summary": "Highest EIA daily Brent spot price of 2026: $138.21. WTI Cushing spot also peaked that day at $114.58. Note this is dated (physical) Brent spot, not front-month futures.",
+      "value_usd_bbl": 138.21,
+      "benchmark": "Brent",
+      "who": "EIA (Europe Brent spot FOB, daily)",
+      "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-04-14",
+      "kind": "supply",
+      "summary": "IEA April OMR: global supply fell 10.1 mb/d to 97 mb/d in March; export losses above 13 mb/d; Hormuz loadings about 3.8 mb/d in early April versus over 20 mb/d in February; alternative routes 7.2 mb/d. North Sea Dated about $130, physical crude records near $150, Singapore middle distillates above $290. China added 40 mb of crude to its tanks in March. (Publication day not shown on page; mid-April.)",
+      "value_usd_bbl": 130,
+      "benchmark": "Brent",
+      "who": "IEA",
+      "source_url": "https://www.iea.org/reports/oil-market-report-april-2026",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-04-15",
+      "kind": "war",
+      "summary": "A US naval blockade of Iranian oil began in mid-April (exact day not given); China's independent refiners lost access to Iranian crude as a result.",
+      "value_usd_bbl": null,
+      "benchmark": null,
+      "who": "Columbia CGEP (Energy Exchange podcast, Downs and Meidan)",
+      "source_url": "https://www.energypolicy.columbia.edu/erica-downs-and-michal-meidan-on-chinas-oil-shock-that-wasnt/",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-04-17",
+      "kind": "price",
+      "summary": "Oil fell sharply after Iran declared the strait open (headlines: oil falls 11 percent; oil settles down 9%). EIA Brent spot dropped from $116.63 on 16 April to $98.63 on 17 April.",
+      "value_usd_bbl": 98.63,
+      "benchmark": "Brent",
+      "who": "Bangor Daily News / The Daily Star headlines; EIA spot",
+      "source_url": "https://www.bangordailynews.com/2026/04/17/nation/oil-falls-11-percent-hormuz-open/",
+      "source_checked": "snippet",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-04-30",
+      "kind": "price",
+      "summary": "Brent June futures briefly surged to about $126 intraday, the highest intraday level since 2022, before slipping below $115; WTI touched over $110. This is the highest front-month futures level found for the war.",
+      "value_usd_bbl": 126,
+      "benchmark": "Brent",
+      "who": "Euronews",
+      "source_url": "https://www.euronews.com/business/2026/04/30/oil-temporarily-surges-above-126-per-barrel-as-us-iran-conflict-seemingly-intensifies",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-05-07",
+      "kind": "price",
+      "summary": "One month after the spot peak: EIA Brent spot $101.82.",
+      "value_usd_bbl": 101.82,
+      "benchmark": "Brent",
+      "who": "EIA (Europe Brent spot FOB, daily)",
+      "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-05-31",
+      "kind": "supply",
+      "summary": "Middle East crude production shut-ins peaked at 10.9 mb/d in May (EIA December STEO). The June STEO put Middle Eastern output cuts at over 11 mb/d and global stock draws at 6.3 mb/d in 2Q26.",
+      "value_usd_bbl": null,
+      "benchmark": null,
+      "who": "EIA STEO December 2026",
+      "source_url": "https://www.eia.gov/outlooks/steo/report/global_oil.php",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-05-31",
+      "kind": "price",
+      "summary": "April and May 2026 monthly averages: Brent front-month futures $102.46 and $103.71; Brent 1st-13th month spread $24.99 and $23.51 (13th-month contract roughly $78-80).",
+      "value_usd_bbl": 103.71,
+      "benchmark": "Brent",
+      "who": "EIA STEO June 2026, Table a2",
+      "source_url": "https://www.eia.gov/outlooks/steo/archives/jun26.pdf",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-06-18",
+      "kind": "war",
+      "summary": "US-Iran memorandum of understanding; Hormuz shipping increased afterwards. Brent averaged $85 in June, $32 below the April peak month. (Some press reports date the MOU to 17 June.)",
+      "value_usd_bbl": 85,
+      "benchmark": "Brent",
+      "who": "EIA STEO July 2026",
+      "source_url": "https://www.eia.gov/pressroom/releases/press590.php",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-07-02",
+      "kind": "price",
+      "summary": "Post-MOU low: EIA Brent spot $68.53, below the pre-war level.",
+      "value_usd_bbl": 68.53,
+      "benchmark": "Brent",
+      "who": "EIA (Europe Brent spot FOB, daily)",
+      "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-07-07",
+      "kind": "price",
+      "summary": "Three months after the spot peak: EIA Brent spot $71.78.",
+      "value_usd_bbl": 71.78,
+      "benchmark": "Brent",
+      "who": "EIA (Europe Brent spot FOB, daily)",
+      "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-07-08",
+      "kind": "war",
+      "summary": "Interim deal broke down: US launched new strikes on Iran after three ships were hit in the Strait of Hormuz; days of back-and-forth strikes followed into mid-July.",
+      "value_usd_bbl": null,
+      "benchmark": null,
+      "who": "NPR (headline)",
+      "source_url": "https://www.npr.org/2026/07/08/g-s1-132265/iran-ceasefire-collapse-trump",
+      "source_checked": "snippet",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-07-23",
+      "kind": "price",
+      "summary": "Brent spot back to $105.32 after renewed fighting.",
+      "value_usd_bbl": 105.32,
+      "benchmark": "Brent",
+      "who": "EIA (Europe Brent spot FOB, daily)",
+      "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-10-02",
+      "kind": "price",
+      "summary": "Second spot spike: EIA Brent spot $135.51 (WTI spot $97.89 the same day). Brent spot stayed roughly $115-130 through October.",
+      "value_usd_bbl": 135.51,
+      "benchmark": "Brent",
+      "who": "EIA (daily spot)",
+      "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-10-30",
+      "kind": "price",
+      "summary": "Brent December futures $117.15 and January $112.99 (backwardation); WTI $103.79. A tanker in Hormuz was hit; Houthis claimed attacks on Saudi refineries and Abqaiq. Brent on track for about a 13% monthly gain.",
+      "value_usd_bbl": 117.15,
+      "benchmark": "Brent",
+      "who": "Reuters via Express Tribune",
+      "source_url": "https://tribune.com.pk/story/2637734/oil-set-for-fourth-monthly-gain-as-hormuz-tanker-attack-highlights-supply-risks-from-war",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-10-31",
+      "kind": "price",
+      "summary": "October 2026 monthly averages: Brent front-month futures $108.34 with a 1st-13th month spread of $22.89 (13th month roughly $85); Brent spot averaged about $124 (EIA says November's $96 average was $28 below October). Middle East shut-ins 1.8 mb/d in October.",
+      "value_usd_bbl": 108.34,
+      "benchmark": "Brent",
+      "who": "EIA STEO December 2026, Table a2 and text",
+      "source_url": "https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-11-02",
+      "kind": "war",
+      "summary": "Brent futures fell 8.2% ($9.32) to $104.10 and WTI to $96.02 after Iran-Qatar mediation talks and a draft proposal to end the war centred on reopening Hormuz; no deal was signed.",
+      "value_usd_bbl": 104.1,
+      "benchmark": "Brent",
+      "who": "Gulf News",
+      "source_url": "https://gulfnews.com/business/energy/oil-plunges-8-as-us-iran-peace-hopes-ease-hormuz-fears-1.500733408",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "price",
+      "summary": "November 2026 averages: Brent spot $96; Brent front-month futures $94.91; 1st-13th spread $17.05. Shut-ins rose to 3.2 mb/d in November. EIA attributes November's fall partly to higher Middle East exports in October; global stocks building by more than 1.2 mb/d in 4Q26.",
+      "value_usd_bbl": 96,
+      "benchmark": "Brent",
+      "who": "EIA STEO December 2026",
+      "source_url": "https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-12-08",
+      "kind": "price",
+      "summary": "Latest EIA daily data: Brent spot $101.36, WTI Cushing spot $84.21. EIA expects Brent to average about $95 in December, $96 for 2026 and $85 for 2027.",
+      "value_usd_bbl": 101.36,
+      "benchmark": "Brent",
+      "who": "EIA (daily spot; STEO December 2026)",
+      "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-03-01",
+      "kind": "policy",
+      "summary": "OPEC+ (eight members) agreed a 206,000 b/d quota increase for April at its 1 March meeting, then the same increase for May on 5 April; analysts called it largely symbolic because key Gulf members could not raise output. Al Jazeera put the war's disruption at 12-15 mb/d.",
+      "value_usd_bbl": null,
+      "benchmark": null,
+      "who": "Al Jazeera (Reuters sources)",
+      "source_url": "https://www.aljazeera.com/news/2026/4/5/opec-agrees-to-hike-oil-output-warns-of-slow-recovery-after-attacks",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-05-03",
+      "kind": "policy",
+      "summary": "OPEC+ announced another symbolic output rise (for June) during the Hormuz closure.",
+      "value_usd_bbl": null,
+      "benchmark": null,
+      "who": "Al Jazeera (headline)",
+      "source_url": "https://www.aljazeera.com/news/2026/5/3/opec-announces-symbolic-oil-output-rise-during-strait-of-hormuz-closure",
+      "source_checked": "snippet",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-09-06",
+      "kind": "policy",
+      "summary": "OPEC+ kept October production quotas unchanged amid the war.",
+      "value_usd_bbl": null,
+      "benchmark": null,
+      "who": "World Oil (headline)",
+      "source_url": "https://www.worldoil.com/news/2026/9/6/opec-keeps-october-oil-production-quotas-unchanged-amid-iran-war/",
+      "source_checked": "snippet",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-11-01",
+      "kind": "policy",
+      "summary": "OPEC+ kept December output targets steady amid the Iran war.",
+      "value_usd_bbl": null,
+      "benchmark": null,
+      "who": "Star-Advertiser (headline, Reuters)",
+      "source_url": "https://www.staradvertiser.com/2026/11/01/breaking-news/opec-keeps-december-oil-output-targets-steady-as-iran-war-disrupt-flows/",
+      "source_checked": "snippet",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-04-30",
+      "kind": "policy",
+      "summary": "US SPR: 17.5 million barrels released between the weeks ending 20 March and 24 April, as part of a planned 172 million barrel US contribution to the IEA's 400 million barrel action; structured as an exchange (barrels plus a premium returned later). SPR stocks 397.9 million barrels.",
+      "value_usd_bbl": null,
+      "benchmark": null,
+      "who": "EIA Today in Energy",
+      "source_url": "https://www.eia.gov/todayinenergy/detail.php?id=67625",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-10-29",
+      "kind": "policy",
+      "summary": "DOE awarded exchange contracts for over 40 million more SPR barrels, which it said completes the 172 million barrel commitment; deliveries scheduled for November and December 2026. (First tranche of 45 million barrels awarded 20 March per DOE.)",
+      "value_usd_bbl": null,
+      "benchmark": null,
+      "who": "US Department of Energy",
+      "source_url": "https://www.energy.gov/hgeo/opr/articles/energy-department-awards-contracts-strategic-petroleum-reserve-part-president",
+      "source_checked": "snippet",
+      "retrieved": "2026-12-09"
+    }
   ],
   "analyst_targets": [
-    {"date": "2026-03-19", "who": "Wood Mackenzie analysts (as reported by Al Jazeera)", "target_usd_bbl": [150, 200], "horizon_or_condition": "Brent could soon reach $150; $200 not ruled out in 2026. No conditions stated.", "benchmark": "Brent", "source_url": "https://www.aljazeera.com/news/2026/3/19/could-oil-hit-200-a-barrel-analysts-no-longer-think-its-far-fetched", "source_checked": "fetched"},
-    {"date": "2026-03-19", "who": "Vandana Hari, Vanda Insights", "target_usd_bbl": 200, "horizon_or_condition": "Said $200 was within sight for Oman and Dubai crude (already above $150), not for Brent or WTI; depends on how long Hormuz stays closed.", "benchmark": "Dubai/Oman", "source_url": "https://www.aljazeera.com/news/2026/3/19/could-oil-hit-200-a-barrel-analysts-no-longer-think-its-far-fetched", "source_checked": "fetched"},
-    {"date": "2026-03-19", "who": "Adi Imsirovic, University of Oxford", "target_usd_bbl": 200, "horizon_or_condition": "Said $200 oil was perfectly possible; no horizon.", "benchmark": "Brent", "source_url": "https://www.aljazeera.com/news/2026/3/19/could-oil-hit-200-a-barrel-analysts-no-longer-think-its-far-fetched", "source_checked": "fetched"},
-    {"date": "2026-03-19", "who": "Bob McNally, Rapidan Energy Group", "target_usd_bbl": 147, "horizon_or_condition": "Not a target: demand destruction may begin only above the prior nominal high of $147; he said nobody knows the exact level.", "benchmark": "Brent", "source_url": "https://www.aljazeera.com/news/2026/3/19/could-oil-hit-200-a-barrel-analysts-no-longer-think-its-far-fetched", "source_checked": "fetched"},
-    {"date": "2026-03-19", "who": "Sasha Foss, Marex", "target_usd_bbl": null, "horizon_or_condition": "Called $200 Brent outlandish, citing non-Gulf output growth and bypass routes.", "benchmark": "Brent", "source_url": "https://www.aljazeera.com/news/2026/3/19/could-oil-hit-200-a-barrel-analysts-no-longer-think-its-far-fetched", "source_checked": "fetched"},
-    {"date": "2026-03-31", "who": "Fereidun Fesharaki / FGE NexantECA (to Bloomberg)", "target_usd_bbl": [150, 200], "horizon_or_condition": "If Hormuz flows stay at about 10% of normal for another 4-8 weeks, oil reaches $150-200, enough demand destruction to balance the market; $150 first, then $200 and beyond.", "benchmark": "Brent", "source_url": "https://oilprice.com/Latest-Energy-News/World-News/Six-More-Weeks-of-Choked-Hormuz-Supply-Could-Send-Oil-to-200.html", "source_checked": "fetched"},
-    {"date": "2026-03-31", "who": "Macquarie (as reported by OilPrice.com)", "target_usd_bbl": 200, "horizon_or_condition": "Record $200 if the war lasts through the entire second quarter.", "benchmark": "Brent", "source_url": "https://oilprice.com/Latest-Energy-News/World-News/Six-More-Weeks-of-Choked-Hormuz-Supply-Could-Send-Oil-to-200.html", "source_checked": "fetched"},
-    {"date": "2026-04-07", "who": "EIA STEO (April)", "target_usd_bbl": 115, "horizon_or_condition": "Brent spot peaks at $115 in 2Q26, falls below $90 in 4Q26; $76 average in 2027. Assumed conflict ends by end-April.", "benchmark": "Brent", "source_url": "https://www.eia.gov/pressroom/releases/press586.php", "source_checked": "fetched"},
-    {"date": "2026-04-09", "who": "Goldman Sachs (Bloomberg headline)", "target_usd_bbl": 100, "horizon_or_condition": "Brent above $100 if Hormuz stays shut for another month.", "benchmark": "Brent", "source_url": "https://www.bloomberg.com/news/articles/2026-04-09/goldman-flags-100-plus-brent-if-hormuz-shut-for-another-month", "source_checked": "snippet"},
-    {"date": "2026-04-27", "who": "FGE NexantECA (Bloomberg, via Transport Topics)", "target_usd_bbl": 250, "horizon_or_condition": "In extreme scenarios where price alone has to balance the market, crude would need to reach about $250. Separately, a 12-week disruption would lift Dated Brent to a record $154. Gunvor stress-tested $200 and $300.", "benchmark": "Brent", "source_url": "https://www.ttnews.com/articles/hormuz-loss-crash-oil-demand", "source_checked": "fetched"},
-    {"date": "2026-05-07", "who": "World Bank (Commodity Markets Outlook blog)", "target_usd_bbl": 86, "horizon_or_condition": "2026 Brent average $86 baseline; $95-115 if acute disruption extends; $70 in 2027.", "benchmark": "Brent", "source_url": "https://blogs.worldbank.org/en/opendata/strait-of-hormuz-disruption-sends-oil-prices-surging", "source_checked": "fetched"},
-    {"date": "2026-05-14", "who": "JPMorgan (as reported by Rigzone)", "target_usd_bbl": [96, 151], "horizon_or_condition": "Base case (Hormuz reopens 1 June): 2026 Brent average $96. If reopening slips to 1 September: 4Q26 $151, 2026 average $115, 1Q27 $147.", "benchmark": "Brent", "source_url": "https://www.rigzone.com/news/jp_morgan_warns_oil_could_average_151_in_q4-14-may-2026-183691-article/", "source_checked": "fetched"},
-    {"date": "2026-05-20", "who": "Wood Mackenzie (Horizons report, via gCaptain)", "target_usd_bbl": 200, "horizon_or_condition": "Extended-disruption scenario (strait largely closed through end-2026): Brent approaches $200 by end-2026 even as global demand falls 6 mb/d in 2H26. Quick-peace scenario: about $80 by end-2026, $65 in 2027.", "benchmark": "Brent", "source_url": "https://gcaptain.com/hormuz-closure-could-send-oil-to-200-and-trigger-global-recession-wood-mackenzie-warns", "source_checked": "fetched"},
-    {"date": "2026-05-20", "who": "Citi (InvestingLive headline)", "target_usd_bbl": 150, "horizon_or_condition": "Bull case: Brent hits $150 near term.", "benchmark": "Brent", "source_url": "https://investinglive.com/commodities/citi-bull-case-brent-hitting-150-near-term-as-oil-markets-under-price-disruption-risk-20260520/", "source_checked": "snippet"},
-    {"date": "2026-06-09", "who": "EIA STEO (June)", "target_usd_bbl": 105, "horizon_or_condition": "Brent about $105 in June and July with the strait effectively closed; $95 for 2026, $79 for 2027.", "benchmark": "Brent", "source_url": "https://www.eia.gov/pressroom/releases/press589.php", "source_checked": "fetched"},
-    {"date": "2026-07-07", "who": "EIA STEO (July)", "target_usd_bbl": 74, "horizon_or_condition": "After the 18 June MOU: 3Q26 Brent $74 ($27 below prior forecast); $82 for 2026, $65 for 2027.", "benchmark": "Brent", "source_url": "https://www.eia.gov/pressroom/releases/press590.php", "source_checked": "fetched"},
-    {"date": "2026-07-21", "who": "Goldman Sachs (Engineering News headline)", "target_usd_bbl": 120, "horizon_or_condition": "Brent above $120 in 4Q26 if Hormuz disruptions persist (risk case).", "benchmark": "Brent", "source_url": "https://www.engineeringnews.co.za/print-version/goldman-sees-brent-exceeding-120bbl-in-q4-if-hormuz-disruptions-persist-2026-07-21", "source_checked": "snippet"},
-    {"date": "2026-07-29", "who": "Rory Johnston (ChinaTalk, retrospective)", "target_usd_bbl": [150, 200], "horizon_or_condition": "Said in March he had expected $150 and may have said $200; prices of $120-130 would destroy only 1-2 mb/d of demand versus 5-7 mb/d needed.", "benchmark": "Brent", "source_url": "https://www.chinatalk.media/p/china-and-the-iran-war-oil-shock", "source_checked": "fetched"},
-    {"date": "2026-08-11", "who": "EIA STEO (August; S&P Global headline)", "target_usd_bbl": 87, "horizon_or_condition": "2026 Brent outlook raised to $87 on Hormuz shipping constraints.", "benchmark": "Brent", "source_url": "https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/081126-us-eia-raises-brent-outlook-to-87b-on-hormuz-shipping-constraints", "source_checked": "snippet"},
-    {"date": "2026-12-08", "who": "EIA STEO (December)", "target_usd_bbl": 95, "horizon_or_condition": "About $95 in December 2026; below $90 in 2Q27; $77 in 4Q27; annual $96 (2026) and $85 (2027).", "benchmark": "Brent", "source_url": "https://www.eia.gov/outlooks/steo/report/global_oil.php", "source_checked": "fetched"}
+    {
+      "date": "2026-03-19",
+      "who": "Wood Mackenzie analysts (as reported by Al Jazeera)",
+      "target_usd_bbl": [
+        150,
+        200
+      ],
+      "horizon_or_condition": "Brent could soon reach $150; $200 not ruled out in 2026. No conditions stated.",
+      "benchmark": "Brent",
+      "source_url": "https://www.aljazeera.com/news/2026/3/19/could-oil-hit-200-a-barrel-analysts-no-longer-think-its-far-fetched",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-03-19",
+      "who": "Vandana Hari, Vanda Insights",
+      "target_usd_bbl": 200,
+      "horizon_or_condition": "Said $200 was within sight for Oman and Dubai crude (already above $150), not for Brent or WTI; depends on how long Hormuz stays closed.",
+      "benchmark": "Dubai/Oman",
+      "source_url": "https://www.aljazeera.com/news/2026/3/19/could-oil-hit-200-a-barrel-analysts-no-longer-think-its-far-fetched",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-03-19",
+      "who": "Adi Imsirovic, University of Oxford",
+      "target_usd_bbl": 200,
+      "horizon_or_condition": "Said $200 oil was perfectly possible; no horizon.",
+      "benchmark": "Brent",
+      "source_url": "https://www.aljazeera.com/news/2026/3/19/could-oil-hit-200-a-barrel-analysts-no-longer-think-its-far-fetched",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-03-19",
+      "who": "Bob McNally, Rapidan Energy Group",
+      "target_usd_bbl": 147,
+      "horizon_or_condition": "Not a target: demand destruction may begin only above the prior nominal high of $147; he said nobody knows the exact level.",
+      "benchmark": "Brent",
+      "source_url": "https://www.aljazeera.com/news/2026/3/19/could-oil-hit-200-a-barrel-analysts-no-longer-think-its-far-fetched",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-03-19",
+      "who": "Sasha Foss, Marex",
+      "target_usd_bbl": null,
+      "horizon_or_condition": "Called $200 Brent outlandish, citing non-Gulf output growth and bypass routes.",
+      "benchmark": "Brent",
+      "source_url": "https://www.aljazeera.com/news/2026/3/19/could-oil-hit-200-a-barrel-analysts-no-longer-think-its-far-fetched",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-03-24",
+      "who": "Matthew Yglesias, Slow Boring, 'Why hasn't oil gotten even more expensive?'",
+      "target_usd_bbl": 150,
+      "horizon_or_condition": "Not a forecast: a short-run-elasticity estimate of the price needed to cut world oil use by about a fifth with Hormuz shut, against about $100 trading. He explains the gap partly by traders expecting the US president to back down if prices spike, and partly by the shortage showing up outside the headline benchmarks (heavier Asian grades, Russian crude, refined products).",
+      "benchmark": "crude oil, benchmark not specified",
+      "source_url": "https://www.slowboring.com/p/why-hasnt-oil-gotten-even-more-expensive",
+      "source_checked": "fetched",
+      "retrieved": "2026-12-09"
+    },
+    {
+      "date": "2026-03-31",
+      "who": "Fereidun Fesharaki / FGE NexantECA (to Bloomberg)",
+      "target_usd_bbl": [
+        150,
+        200
+      ],
+      "horizon_or_condition": "If Hormuz flows stay at about 10% of normal for another 4-8 weeks, oil reaches $150-200, enough demand destruction to balance the market; $150 first, then $200 and beyond.",
+      "benchmark": "Brent",
+      "source_url": "https://oilprice.com/Latest-Energy-News/World-News/Six-More-Weeks-of-Choked-Hormuz-Supply-Could-Send-Oil-to-200.html",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-03-31",
+      "who": "Macquarie (as reported by OilPrice.com)",
+      "target_usd_bbl": 200,
+      "horizon_or_condition": "Record $200 if the war lasts through the entire second quarter.",
+      "benchmark": "Brent",
+      "source_url": "https://oilprice.com/Latest-Energy-News/World-News/Six-More-Weeks-of-Choked-Hormuz-Supply-Could-Send-Oil-to-200.html",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-04-07",
+      "who": "EIA STEO (April)",
+      "target_usd_bbl": 115,
+      "horizon_or_condition": "Brent spot peaks at $115 in 2Q26, falls below $90 in 4Q26; $76 average in 2027. Assumed conflict ends by end-April.",
+      "benchmark": "Brent",
+      "source_url": "https://www.eia.gov/pressroom/releases/press586.php",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-04-09",
+      "who": "Goldman Sachs (Bloomberg headline)",
+      "target_usd_bbl": 100,
+      "horizon_or_condition": "Brent above $100 if Hormuz stays shut for another month.",
+      "benchmark": "Brent",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-04-09/goldman-flags-100-plus-brent-if-hormuz-shut-for-another-month",
+      "source_checked": "snippet"
+    },
+    {
+      "date": "2026-04-27",
+      "who": "FGE NexantECA (Bloomberg, via Transport Topics)",
+      "target_usd_bbl": 250,
+      "horizon_or_condition": "In extreme scenarios where price alone has to balance the market, crude would need to reach about $250. Separately, a 12-week disruption would lift Dated Brent to a record $154. Gunvor stress-tested $200 and $300.",
+      "benchmark": "Brent",
+      "source_url": "https://www.ttnews.com/articles/hormuz-loss-crash-oil-demand",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-05-07",
+      "who": "World Bank (Commodity Markets Outlook blog)",
+      "target_usd_bbl": 86,
+      "horizon_or_condition": "2026 Brent average $86 baseline; $95-115 if acute disruption extends; $70 in 2027.",
+      "benchmark": "Brent",
+      "source_url": "https://blogs.worldbank.org/en/opendata/strait-of-hormuz-disruption-sends-oil-prices-surging",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-05-14",
+      "who": "JPMorgan (as reported by Rigzone)",
+      "target_usd_bbl": [
+        96,
+        151
+      ],
+      "horizon_or_condition": "Base case (Hormuz reopens 1 June): 2026 Brent average $96. If reopening slips to 1 September: 4Q26 $151, 2026 average $115, 1Q27 $147.",
+      "benchmark": "Brent",
+      "source_url": "https://www.rigzone.com/news/jp_morgan_warns_oil_could_average_151_in_q4-14-may-2026-183691-article/",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-05-20",
+      "who": "Wood Mackenzie (Horizons report, via gCaptain)",
+      "target_usd_bbl": 200,
+      "horizon_or_condition": "Extended-disruption scenario (strait largely closed through end-2026): Brent approaches $200 by end-2026 even as global demand falls 6 mb/d in 2H26. Quick-peace scenario: about $80 by end-2026, $65 in 2027.",
+      "benchmark": "Brent",
+      "source_url": "https://gcaptain.com/hormuz-closure-could-send-oil-to-200-and-trigger-global-recession-wood-mackenzie-warns",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-05-20",
+      "who": "Citi (InvestingLive headline)",
+      "target_usd_bbl": 150,
+      "horizon_or_condition": "Bull case: Brent hits $150 near term.",
+      "benchmark": "Brent",
+      "source_url": "https://investinglive.com/commodities/citi-bull-case-brent-hitting-150-near-term-as-oil-markets-under-price-disruption-risk-20260520/",
+      "source_checked": "snippet"
+    },
+    {
+      "date": "2026-06-09",
+      "who": "EIA STEO (June)",
+      "target_usd_bbl": 105,
+      "horizon_or_condition": "Brent about $105 in June and July with the strait effectively closed; $95 for 2026, $79 for 2027.",
+      "benchmark": "Brent",
+      "source_url": "https://www.eia.gov/pressroom/releases/press589.php",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-07-07",
+      "who": "EIA STEO (July)",
+      "target_usd_bbl": 74,
+      "horizon_or_condition": "After the 18 June MOU: 3Q26 Brent $74 ($27 below prior forecast); $82 for 2026, $65 for 2027.",
+      "benchmark": "Brent",
+      "source_url": "https://www.eia.gov/pressroom/releases/press590.php",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-07-21",
+      "who": "Goldman Sachs (Engineering News headline)",
+      "target_usd_bbl": 120,
+      "horizon_or_condition": "Brent above $120 in 4Q26 if Hormuz disruptions persist (risk case).",
+      "benchmark": "Brent",
+      "source_url": "https://www.engineeringnews.co.za/print-version/goldman-sees-brent-exceeding-120bbl-in-q4-if-hormuz-disruptions-persist-2026-07-21",
+      "source_checked": "snippet"
+    },
+    {
+      "date": "2026-07-29",
+      "who": "Rory Johnston (ChinaTalk, retrospective)",
+      "target_usd_bbl": [
+        150,
+        200
+      ],
+      "horizon_or_condition": "Said in March he had expected $150 and may have said $200; prices of $120-130 would destroy only 1-2 mb/d of demand versus 5-7 mb/d needed.",
+      "benchmark": "Brent",
+      "source_url": "https://www.chinatalk.media/p/china-and-the-iran-war-oil-shock",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-08-11",
+      "who": "EIA STEO (August; S&P Global headline)",
+      "target_usd_bbl": 87,
+      "horizon_or_condition": "2026 Brent outlook raised to $87 on Hormuz shipping constraints.",
+      "benchmark": "Brent",
+      "source_url": "https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/081126-us-eia-raises-brent-outlook-to-87b-on-hormuz-shipping-constraints",
+      "source_checked": "snippet"
+    },
+    {
+      "date": "2026-12-08",
+      "who": "EIA STEO (December)",
+      "target_usd_bbl": 95,
+      "horizon_or_condition": "About $95 in December 2026; below $90 in 2Q27; $77 in 4Q27; annual $96 (2026) and $85 (2027).",
+      "benchmark": "Brent",
+      "source_url": "https://www.eia.gov/outlooks/steo/report/global_oil.php",
+      "source_checked": "fetched"
+    }
   ],
   "china": [
-    {"date": "2026-03-12", "summary": "Before the war China was stockpiling: Chinese crude stocks were 15% of global observed oil stocks in January 2026 (IEA). China added 40 mb of crude to tanks in March (IEA April OMR).", "volume": "15% of global observed stocks (Jan 2026); +40 mb in March", "source_url": "https://www.iea.org/reports/oil-market-report-march-2026", "source_checked": "fetched"},
-    {"date": "2026-05-15", "summary": "OIES (Meidan, May 2026): imports averaged close to 11 mb/d over five years and fell to 9.3 mb/d in April. Beijing reportedly refused refiners' requests to draw the SPR but allowed commercial stock draws; it limited oil product exports; Sinopec cut runs pre-emptively in March; the government reportedly told Shandong independents to keep gasoline and diesel output at 2024-25 levels and gave them extra import quotas for sanctioned crude. OIES says there was no overarching government guidance on run levels. Publication day within May not shown; recorded as mid-May.", "volume": "~11 mb/d five-year average; 9.3 mb/d April 2026", "source_url": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/05/Comment-Chinas-crude-levers-.pdf", "source_checked": "fetched"},
-    {"date": "2026-07-29", "summary": "Rory Johnston (ChinaTalk): China's imports still about 5 mb/d below pre-war pace; refining down about 3 mb/d; about 450 million barrels less imported than the December-February pace through June; China covered roughly two-thirds of Asia's spot deficit. Administrative tools mentioned: regulated pump prices.", "volume": "~5 mb/d below pre-war; ~450 mb cumulative", "source_url": "https://www.chinatalk.media/p/china-and-the-iran-war-oil-shock", "source_checked": "fetched"},
-    {"date": "2026-07-31", "summary": "EIA customs-based data: imports averaged 12.0 mb/d in 2H25 through February 2026; 2Q26 imports 8.1 mb/d, 32% below 1Q26; May and June each below 8.0 mb/d for the first time since 2016. Runs fell 2.2 mb/d q/q while imports fell 3.9 mb/d, implying stock draws. China described as the world's largest crude importer; 2025 imports a record 11.6 mb/d.", "volume": "12.0 mb/d (2H25) to 8.1 mb/d (2Q26)", "source_url": "https://www.eia.gov/todayinenergy/detail.php?id=67905", "source_checked": "fetched"},
-    {"date": "2026-08-13", "summary": "Columbia CGEP (Downs and Meidan): Q2 2026 net crude imports down 30% y/y, or 3.5 mb/d. 54% of the fall came from swinging from stock builds (1.57 mb/d in Q2 2025) to draws (0.363 mb/d in Q2 2026); runs averaged 12.8 mb/d, down 1.6 mb/d (June 12.5 mb/d, lowest since early 2020). The NDRC capped retail fuel price increases; diesel, gasoline and jet exports fell about 60% in Q2 after Beijing restricted product exports early in the crisis; Beijing reportedly resisted early crude stock draws.", "volume": "-3.5 mb/d y/y in Q2 2026 (-30%)", "source_url": "https://www.energypolicy.columbia.edu/how-china-is-managing-lower-oil-imports/", "source_checked": "fetched"},
-    {"date": "2026-09-22", "summary": "Columbia Energy Exchange podcast: Meidan puts the drop at close to 5 mb/d from February to April-May (Downs' 3.5 mb/d is y/y). They say China did not impose fuel rationing; Meidan mentions an informal cap keeping Middle East crude at about 50% of imports and a product export ban later partly eased. Strategic and commercial stocks put at 1.1-1.4 billion barrels; Meidan's highest estimate of draws about 100 million barrels.", "volume": "~5 mb/d (Feb to Apr/May); stocks 1.1-1.4 bn bbl", "source_url": "https://www.energypolicy.columbia.edu/erica-downs-and-michal-meidan-on-chinas-oil-shock-that-wasnt/", "source_checked": "fetched"},
-    {"date": "2026-09-26", "summary": "Banchero Costa: China's share of global seaborne crude imports was 19.0% in January-August 2026 (EU27 22.6%); China's seaborne crude imports down 20.0% y/y to 261.7 million tonnes. Earlier report, January-July 2025: China 22.5% share.", "volume": "19.0% of seaborne crude trade (Jan-Aug 2026)", "source_url": "https://www.hellenicshippingnews.com/china-accounting-for-19-of-global-crude-oil-trade/", "source_checked": "fetched"},
-    {"date": "2026-10-02", "summary": "Foreign Policy (Zongyuan Zoe Liu): Beijing did not directly order the import cut; refiners cut on their own economics. The NDRC warned independent refiners in early April that cutting throughput could cost them import quotas; by June some loss-making Shandong refiners could cut to no less than 80% of 2025 output. Product exports restricted in early March; regulated pump price ceilings raised but without full pass-through. Imports fell from about 12 mb/d pre-war to 8.1 mb/d in Q2, bottoming at 7.12 mb/d in June; about 355 million fewer barrels bought over three months.", "volume": "~12 to 8.1 mb/d; June low 7.12 mb/d", "source_url": "https://foreignpolicy.com/2026/10/02/china-oil-reserves-refiners-energy-crisis-coal-petrochemicals/", "source_checked": "fetched"},
-    {"date": "2026-11-10", "summary": "Customs data (Reuters via Baird Maritime): October imports 41.94 million tonnes, 9.88 mb/d, a seven-month high, up 9.4% from September but 13.3% below October 2025; January-October imports down 15.1% y/y. Refiners held back runs on uncertainty about export policy.", "volume": "9.88 mb/d (Oct 2026)", "source_url": "https://www.bairdmaritime.com/shipping/tankers/china-crude-oil-imports-hit-seven-month-high-in-october", "source_checked": "fetched"},
-    {"date": "2026-12-08", "summary": "Share check from EIA STEO December 2026 Table 3a (derived by the compiler): China consumption 17.16 mb/d of world 104.79 mb/d in 2025 (about 16.4%). For 2026 EIA has China at 16.54 and world at 102.45, so China supplies about 0.62 of a 2.34 mb/d fall (about 26%). In 2Q26 China fell 1.04 mb/d y/y against a world fall of 4.82 mb/d (about 22%). EIA text: lower consumption, particularly in China, limited the price impact of lost supply. By contrast China's crude import cut (3.5 mb/d y/y in Q2, or about 4-5 mb/d from February) was roughly a third or more of the ~10-13 mb/d gross supply loss estimated by the IEA, against a ~16% share of world consumption and ~19-22% of seaborne crude imports.", "volume": "~16.4% of world oil consumption (2025)", "source_url": "https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf", "source_checked": "fetched"}
+    {
+      "date": "2026-03-12",
+      "summary": "Before the war China was stockpiling: Chinese crude stocks were 15% of global observed oil stocks in January 2026 (IEA). China added 40 mb of crude to tanks in March (IEA April OMR).",
+      "volume": "15% of global observed stocks (Jan 2026); +40 mb in March",
+      "source_url": "https://www.iea.org/reports/oil-market-report-march-2026",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-05-15",
+      "summary": "OIES (Meidan, May 2026): imports averaged close to 11 mb/d over five years and fell to 9.3 mb/d in April. Beijing reportedly refused refiners' requests to draw the SPR but allowed commercial stock draws; it limited oil product exports; Sinopec cut runs pre-emptively in March; the government reportedly told Shandong independents to keep gasoline and diesel output at 2024-25 levels and gave them extra import quotas for sanctioned crude. OIES says there was no overarching government guidance on run levels. Publication day within May not shown; recorded as mid-May.",
+      "volume": "~11 mb/d five-year average; 9.3 mb/d April 2026",
+      "source_url": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/05/Comment-Chinas-crude-levers-.pdf",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-07-29",
+      "summary": "Rory Johnston (ChinaTalk): China's imports still about 5 mb/d below pre-war pace; refining down about 3 mb/d; about 450 million barrels less imported than the December-February pace through June; China covered roughly two-thirds of Asia's spot deficit. Administrative tools mentioned: regulated pump prices.",
+      "volume": "~5 mb/d below pre-war; ~450 mb cumulative",
+      "source_url": "https://www.chinatalk.media/p/china-and-the-iran-war-oil-shock",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-07-31",
+      "summary": "EIA customs-based data: imports averaged 12.0 mb/d in 2H25 through February 2026; 2Q26 imports 8.1 mb/d, 32% below 1Q26; May and June each below 8.0 mb/d for the first time since 2016. Runs fell 2.2 mb/d q/q while imports fell 3.9 mb/d, implying stock draws. China described as the world's largest crude importer; 2025 imports a record 11.6 mb/d.",
+      "volume": "12.0 mb/d (2H25) to 8.1 mb/d (2Q26)",
+      "source_url": "https://www.eia.gov/todayinenergy/detail.php?id=67905",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-08-13",
+      "summary": "Columbia CGEP (Downs and Meidan): Q2 2026 net crude imports down 30% y/y, or 3.5 mb/d. 54% of the fall came from swinging from stock builds (1.57 mb/d in Q2 2025) to draws (0.363 mb/d in Q2 2026); runs averaged 12.8 mb/d, down 1.6 mb/d (June 12.5 mb/d, lowest since early 2020). The NDRC capped retail fuel price increases; diesel, gasoline and jet exports fell about 60% in Q2 after Beijing restricted product exports early in the crisis; Beijing reportedly resisted early crude stock draws.",
+      "volume": "-3.5 mb/d y/y in Q2 2026 (-30%)",
+      "source_url": "https://www.energypolicy.columbia.edu/how-china-is-managing-lower-oil-imports/",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-09-22",
+      "summary": "Columbia Energy Exchange podcast: Meidan puts the drop at close to 5 mb/d from February to April-May (Downs' 3.5 mb/d is y/y). They say China did not impose fuel rationing; Meidan mentions an informal cap keeping Middle East crude at about 50% of imports and a product export ban later partly eased. Strategic and commercial stocks put at 1.1-1.4 billion barrels; Meidan's highest estimate of draws about 100 million barrels.",
+      "volume": "~5 mb/d (Feb to Apr/May); stocks 1.1-1.4 bn bbl",
+      "source_url": "https://www.energypolicy.columbia.edu/erica-downs-and-michal-meidan-on-chinas-oil-shock-that-wasnt/",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-09-26",
+      "summary": "Banchero Costa: China's share of global seaborne crude imports was 19.0% in January-August 2026 (EU27 22.6%); China's seaborne crude imports down 20.0% y/y to 261.7 million tonnes. Earlier report, January-July 2025: China 22.5% share.",
+      "volume": "19.0% of seaborne crude trade (Jan-Aug 2026)",
+      "source_url": "https://www.hellenicshippingnews.com/china-accounting-for-19-of-global-crude-oil-trade/",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-10-02",
+      "summary": "Foreign Policy (Zongyuan Zoe Liu): Beijing did not directly order the import cut; refiners cut on their own economics. The NDRC warned independent refiners in early April that cutting throughput could cost them import quotas; by June some loss-making Shandong refiners could cut to no less than 80% of 2025 output. Product exports restricted in early March; regulated pump price ceilings raised but without full pass-through. Imports fell from about 12 mb/d pre-war to 8.1 mb/d in Q2, bottoming at 7.12 mb/d in June; about 355 million fewer barrels bought over three months.",
+      "volume": "~12 to 8.1 mb/d; June low 7.12 mb/d",
+      "source_url": "https://foreignpolicy.com/2026/10/02/china-oil-reserves-refiners-energy-crisis-coal-petrochemicals/",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-11-10",
+      "summary": "Customs data (Reuters via Baird Maritime): October imports 41.94 million tonnes, 9.88 mb/d, a seven-month high, up 9.4% from September but 13.3% below October 2025; January-October imports down 15.1% y/y. Refiners held back runs on uncertainty about export policy.",
+      "volume": "9.88 mb/d (Oct 2026)",
+      "source_url": "https://www.bairdmaritime.com/shipping/tankers/china-crude-oil-imports-hit-seven-month-high-in-october",
+      "source_checked": "fetched"
+    },
+    {
+      "date": "2026-12-08",
+      "summary": "Share check from EIA STEO December 2026 Table 3a (derived by the compiler): China consumption 17.16 mb/d of world 104.79 mb/d in 2025 (about 16.4%). For 2026 EIA has China at 16.54 and world at 102.45, so China supplies about 0.62 of a 2.34 mb/d fall (about 26%). In 2Q26 China fell 1.04 mb/d y/y against a world fall of 4.82 mb/d (about 22%). EIA text: lower consumption, particularly in China, limited the price impact of lost supply. By contrast China's crude import cut (3.5 mb/d y/y in Q2, or about 4-5 mb/d from February) was roughly a third or more of the ~10-13 mb/d gross supply loss estimated by the IEA, against a ~16% share of world consumption and ~19-22% of seaborne crude imports.",
+      "volume": "~16.4% of world oil consumption (2025)",
+      "source_url": "https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf",
+      "source_checked": "fetched"
+    }
   ],
   "limits": [
     "The podcast episode itself was not found online; its claims are taken from the requester's paraphrase.",

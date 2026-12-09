@@ -69,6 +69,31 @@ FRED_API_KEY="your-key-here" macro-cal fetch-fred --json
 | **Consumer Credit (G.19)** | 13 | 0.1999 (+6.2%) | 0.1446 (+32.1%) | 0.1058 (+50.3%) | -0.0941 | +44.2% | 100% (+7.85) | `fixture-proven` |
 | **Portfolio Rollup (ALL)** | **52** | **0.1989 (+12.1%)** | **0.1445 (+36.2%)** | **0.1103 (+51.3%)** | **-0.0886** | **+39.1%** | **92% (+7.14)** | `fixture-proven` |
 
+## Oil: experts against futures, and the self-fulfilling problem (scored 2026-12-09)
+
+Page: [`docs/oil.html`](docs/oil.html). Method, frozen before scoring: [`docs/SPEC-oil-experts-vs-futures.md`](docs/SPEC-oil-experts-vs-futures.md). Unlike the benchmark above, these scores use real data and are `seen on the data`.
+
+If a policy maker only ever does what a market prices, the market is always right and has forecast nothing. A fair test of "markets beat experts" needs outcomes the price cannot move. Oil is part-way there: reserve releases, OPEC targets and import controls are set by people who watch the futures price.
+
+**What was scored.** 269 monthly EIA Short-Term Energy Outlook vintages (August 2004 to December 2026) against NYMEX WTI futures (EIA contracts 1 to 4) and a no-change forecast, on the monthly average WTI spot price. This is the comparison of Alquist and Kilian (2010, *Journal of Applied Econometrics* 25(4)) with an expert forecast added. EIA stopped publishing futures settlements on 2024-04-05, so comparisons with futures end with the March 2024 outlook and cover 1 to 4 months only.
+
+| Months ahead | Futures / EIA outlook (MSFE ratio, p) | Futures / no-change | EIA outlook / no-change |
+| ---: | --- | --- | --- |
+| 1 | 0.821 (p=0.041, n=223) | 0.991 (p=0.074) | 1.200 (p=0.031, n=267) |
+| 3 | 0.851 (p=0.090, n=227) | 0.961 (p=0.072) | 1.158 (p=0.107, n=265) |
+| 6 | no futures data | no futures data | 1.127 (p=0.186, n=262) |
+| 12 | no futures data | no futures data | 0.932 (p=0.407, n=256) |
+
+Below 1 favours the first forecaster. p is a two-sided Diebold-Mariano test with a Newey-West variance. Futures beat the EIA outlook by about a sixth of squared error and beat no-change by 1% to 5%; the outlook is worse than no-change up to six months.
+
+**The reflexivity test.** 91 dated, sourced policy responses, 2003 to 2026 (23 reserve releases, 62 OPEC or OPEC+ target changes, 6 China import-quota changes; [`data/oil/policy_events.json`](data/oil/policy_events.json)). Hypothesis, stated before scoring: the futures' edge over the outlook is larger for forecasts whose window contains a response. **Not supported**: one-sided p = 0.57 at one month (72 windows with a response, 151 without) and 0.31 at three months (122 and 105). This is a weak test. Responses come when prices are moving, the outlook is itself built from futures, windows overlap, and the sample stops before 2026. A null does not show the channel is absent.
+
+**2026 Iran shock.** The $210-220 "price needed to balance the market" quoted on The Argument (2026-12-03) could not be found in any published source. The closest are FGE's $150-200 and about $250, Wood Mackenzie's "approaching $200" scenario, and Matthew Yglesias's $150 against $100 trading (Slow Boring, 2026-03-24). In EIA daily data Brent spot peaked at $138.21 on 2026-04-07 and never closed above $150, while New York Harbor diesel peaked at $225 a barrel-equivalent and was above $200 on 32 days. China's crude imports fell by about a third, but the sources found say Beijing did not order the cut. Timeline and sources: [`data/oil/iran_2026_case.json`](data/oil/iran_2026_case.json). Futures are not scored for 2026: no settlements are stored after April 2024.
+
+**FOMC as the limit case.** Across the 15 scheduled decisions from 2025-01-29 to 2026-10-28, none went against an outcome priced at 80% or more a day or two before; 14 were priced at 80% or more and happened ([`data/fomc/surprise_evidence.json`](data/fomc/surprise_evidence.json), one news-reported figure per meeting). The Committee guides the price before it decides, so this repository's FOMC Brier score (0.0646, illustrative probabilities) is not evidence of foresight. No Kalshi, Polymarket or CME FedWatch series is stored.
+
+To refresh the EIA extracts (needs `xlrd` and `openpyxl`; about 280 MB of raw workbooks, cached outside git): `python scripts/fetch_oil_data.py`.
+
 ## Notices
 
 This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. ([FRED® API Terms of Use](https://fred.stlouisfed.org/docs/api/terms_of_use.html))

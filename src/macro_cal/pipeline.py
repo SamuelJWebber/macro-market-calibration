@@ -736,6 +736,7 @@ def _cmd_build(argv: Sequence[str]) -> int:
     report = run_pipeline(fixture_path=args.fixture, n_bins=args.bins)
     export_summary_json(report, output_path=args.summary_json)
     render_dashboard(report, output_path=args.output)
+    oil_note = _build_oil_page(report, args.output.parent)
     horizon_suffix = ""
     if report.horizon_comparisons:
         all_h = next((c for c in report.horizon_comparisons if c.catalyst_family == "ALL"), None)
@@ -752,7 +753,29 @@ def _cmd_build(argv: Sequence[str]) -> int:
         f"UNC={report.overall_decomposition.uncertainty:.4f}) | "
         f"ECE={report.overall_ece:.4f}{horizon_suffix} -> {args.output.name}"
     )
+    if oil_note:
+        print(oil_note)
     return 0
+
+
+def _build_oil_page(report: CalibrationReport, out_dir: Path) -> str:
+    """Score the oil study and the FOMC limit case from the committed data files; write oil.html and oil_summary.json."""
+    from macro_cal.oil import fomc_surprise_count, run_oil_study
+    from macro_cal.render_oil import render_oil_page
+
+    study = run_oil_study()
+    fomc = fomc_surprise_count()
+    fomc_brier = next((s.brier for s in report.catalyst_scorecards if s.catalyst_family == "FOMC"), None)
+    render_oil_page(study, fomc, out_dir / "oil.html", fomc_brier_7d=fomc_brier)
+    with (out_dir / "oil_summary.json").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps({"oil_study": study, "fomc_limit_case": fomc}, indent=2) + "\n")
+    if not study:
+        return "macro-cal: oil data files absent, oil.html written without scores"
+    f3 = next(r for r in study["futures_vs_steo"] if r["h"] == 3)
+    return (
+        f"macro-cal: oil study ({study['evidence_tier']}) | {study['n_vintages']} STEO vintages | "
+        f"futures/STEO MSFE at 3 months = {f3['usd']['ratio']:.3f} (DM p={f3['usd']['dm_p']:.3f}, n={f3['n']}) -> oil.html"
+    )
 
 
 def _cmd_fetch_fred(

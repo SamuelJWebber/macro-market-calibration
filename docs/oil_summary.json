@@ -1,0 +1,1366 @@
+{
+  "oil_study": {
+    "evidence_tier": "seen on the data",
+    "spec": "docs/SPEC-oil-experts-vs-futures.md",
+    "n_vintages": 269,
+    "first_vintage": "2004-08",
+    "last_vintage": "2026-12",
+    "last_spot_date": "2026-12-08",
+    "last_futures_date": "2024-04-05",
+    "late_window_vintages": [],
+    "steo_vs_nochange": [
+      {
+        "a": "steo",
+        "b": "nochange",
+        "h": 1,
+        "n": 267,
+        "first_origin": "2004-08",
+        "last_origin": "2026-10",
+        "usd": {
+          "n": 267,
+          "dropped_nonpositive": 0,
+          "msfe_a": 84.29155355563181,
+          "msfe_b": 70.26228639125087,
+          "ratio": 1.199669949341812,
+          "dm_stat": -2.17503159374611,
+          "dm_p": 0.030508754594026258
+        },
+        "log": {
+          "n": 267,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.01921043660865953,
+          "msfe_b": 0.017244326220708612,
+          "ratio": 1.1140149149805474,
+          "dm_stat": -1.1395337501280054,
+          "dm_p": 0.2555057018509429
+        },
+        "bias_steo": -0.5987272014378568,
+        "rmse_steo": 9.18104316271478,
+        "bias_nochange": -0.1389687744715643,
+        "rmse_nochange": 8.382260219728977
+      },
+      {
+        "a": "steo",
+        "b": "nochange",
+        "h": 3,
+        "n": 265,
+        "first_origin": "2004-08",
+        "last_origin": "2026-08",
+        "usd": {
+          "n": 265,
+          "dropped_nonpositive": 0,
+          "msfe_a": 252.92510450614148,
+          "msfe_b": 218.49789211848403,
+          "ratio": 1.1575631327783644,
+          "dm_stat": -1.6170094793333665,
+          "dm_p": 0.10707046085721861
+        },
+        "log": {
+          "n": 265,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.05529531132626425,
+          "msfe_b": 0.04948975352158285,
+          "ratio": 1.1173082788167363,
+          "dm_stat": -1.7798969685156598,
+          "dm_p": 0.07624301819889494
+        },
+        "bias_steo": -1.134046962780562,
+        "rmse_steo": 15.90361922664591,
+        "bias_nochange": -0.48156620806358064,
+        "rmse_nochange": 14.781674198766662
+      },
+      {
+        "a": "steo",
+        "b": "nochange",
+        "h": 6,
+        "n": 262,
+        "first_origin": "2004-08",
+        "last_origin": "2026-05",
+        "usd": {
+          "n": 262,
+          "dropped_nonpositive": 0,
+          "msfe_a": 446.5255177807228,
+          "msfe_b": 396.20393426616005,
+          "ratio": 1.127009297895457,
+          "dm_stat": -1.3259659236527042,
+          "dm_p": 0.18601024062408666
+        },
+        "log": {
+          "n": 262,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.08995171183407308,
+          "msfe_b": 0.08301248747534709,
+          "ratio": 1.0835925361324317,
+          "dm_stat": -1.0665016629060537,
+          "dm_p": 0.28718245888189065
+        },
+        "bias_steo": -1.6393127169986297,
+        "rmse_steo": 21.131150413092108,
+        "bias_nochange": -0.8982432513497742,
+        "rmse_nochange": 19.904872123833403
+      },
+      {
+        "a": "steo",
+        "b": "nochange",
+        "h": 12,
+        "n": 256,
+        "first_origin": "2004-08",
+        "last_origin": "2025-11",
+        "usd": {
+          "n": 256,
+          "dropped_nonpositive": 0,
+          "msfe_a": 575.5039000119315,
+          "msfe_b": 617.7748330847326,
+          "ratio": 0.9315755016083614,
+          "dm_stat": 0.8311632588135376,
+          "dm_p": 0.40665898595721117
+        },
+        "log": {
+          "n": 256,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.12378605281058028,
+          "msfe_b": 0.1333031582744788,
+          "ratio": 0.9286055515331282,
+          "dm_stat": 0.691643861740743,
+          "dm_p": 0.48979023777016906
+        },
+        "bias_steo": -1.5767576742272615,
+        "rmse_steo": 23.98966235718901,
+        "bias_nochange": -1.5131783773522614,
+        "rmse_nochange": 24.85507660589145
+      }
+    ],
+    "futures_vs_nochange": [
+      {
+        "a": "futures",
+        "b": "nochange",
+        "h": 1,
+        "n": 223,
+        "first_origin": "2004-08",
+        "last_origin": "2024-03",
+        "usd": {
+          "n": 223,
+          "dropped_nonpositive": 0,
+          "msfe_a": 70.26090186335682,
+          "msfe_b": 70.92097543496405,
+          "ratio": 0.9906928300469792,
+          "dm_stat": 1.7965395156758917,
+          "dm_p": 0.07376819744007708
+        },
+        "log": {
+          "n": 223,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.0183840006827971,
+          "msfe_b": 0.018484374343439476,
+          "ratio": 0.9945698102203822,
+          "dm_stat": 2.071667526872641,
+          "dm_p": 0.03945194958701109
+        },
+        "bias_futures": -0.03315825097988149,
+        "rmse_futures": 8.38217763253421,
+        "bias_nochange": -0.016978878782572086,
+        "rmse_nochange": 8.42145922242482
+      },
+      {
+        "a": "futures",
+        "b": "nochange",
+        "h": 2,
+        "n": 228,
+        "first_origin": "2004-08",
+        "last_origin": "2024-03",
+        "usd": {
+          "n": 228,
+          "dropped_nonpositive": 0,
+          "msfe_a": 138.46541509833273,
+          "msfe_b": 143.16746335998457,
+          "ratio": 0.9671570051511713,
+          "dm_stat": 2.236117856205421,
+          "dm_p": 0.026316763629268096
+        },
+        "log": {
+          "n": 228,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.03379655709644981,
+          "msfe_b": 0.0356517313150844,
+          "ratio": 0.9479639795823981,
+          "dm_stat": 2.1863288828576244,
+          "dm_p": 0.029813532620877152
+        },
+        "bias_futures": 0.13423283156989346,
+        "rmse_futures": 11.767132832526908,
+        "bias_nochange": -0.16036365965817573,
+        "rmse_nochange": 11.96526068917784
+      },
+      {
+        "a": "futures",
+        "b": "nochange",
+        "h": 3,
+        "n": 227,
+        "first_origin": "2004-08",
+        "last_origin": "2024-03",
+        "usd": {
+          "n": 227,
+          "dropped_nonpositive": 0,
+          "msfe_a": 211.58119255646898,
+          "msfe_b": 220.0907152950968,
+          "ratio": 0.9613362938676523,
+          "dm_stat": 1.8107634515656141,
+          "dm_p": 0.07150537756409692
+        },
+        "log": {
+          "n": 227,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.0481960115396975,
+          "msfe_b": 0.05193638870453211,
+          "ratio": 0.9279815701836001,
+          "dm_stat": 2.1846245835324654,
+          "dm_p": 0.029944579999491697
+        },
+        "bias_futures": 0.16247826441290386,
+        "rmse_futures": 14.545830761990494,
+        "bias_nochange": -0.3036098413139673,
+        "rmse_nochange": 14.835454670993295
+      },
+      {
+        "a": "futures",
+        "b": "nochange",
+        "h": 4,
+        "n": 227,
+        "first_origin": "2004-08",
+        "last_origin": "2024-03",
+        "usd": {
+          "n": 227,
+          "dropped_nonpositive": 0,
+          "msfe_a": 277.6559057775593,
+          "msfe_b": 291.9179702067943,
+          "ratio": 0.9511435886624872,
+          "dm_stat": 1.7355024051535661,
+          "dm_p": 0.08401492073652943
+        },
+        "log": {
+          "n": 227,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.060150849761815714,
+          "msfe_b": 0.06580137224622327,
+          "ratio": 0.9141275889617655,
+          "dm_stat": 2.20847263205216,
+          "dm_p": 0.02821598582759994
+        },
+        "bias_futures": 0.040062767307852104,
+        "rmse_futures": 16.663010105546938,
+        "bias_nochange": -0.48211344414589175,
+        "rmse_nochange": 17.085607106766627
+      }
+    ],
+    "futures_vs_steo": [
+      {
+        "a": "futures",
+        "b": "steo",
+        "h": 1,
+        "n": 223,
+        "first_origin": "2004-08",
+        "last_origin": "2024-03",
+        "usd": {
+          "n": 223,
+          "dropped_nonpositive": 0,
+          "msfe_a": 70.26090186335682,
+          "msfe_b": 85.57401467362973,
+          "ratio": 0.8210541731777397,
+          "dm_stat": 2.0579586338234623,
+          "dm_p": 0.04076207869873402
+        },
+        "log": {
+          "n": 223,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.0183840006827971,
+          "msfe_b": 0.02023527894154692,
+          "ratio": 0.9085123430174818,
+          "dm_stat": 0.9176524987372704,
+          "dm_p": 0.35979668389912656
+        },
+        "bias_futures": -0.03315825097988149,
+        "rmse_futures": 8.38217763253421,
+        "bias_steo": -0.3582591478408685,
+        "rmse_steo": 9.250622393851655
+      },
+      {
+        "a": "futures",
+        "b": "steo",
+        "h": 2,
+        "n": 228,
+        "first_origin": "2004-08",
+        "last_origin": "2024-03",
+        "usd": {
+          "n": 228,
+          "dropped_nonpositive": 0,
+          "msfe_a": 138.46541509833273,
+          "msfe_b": 165.2222048797079,
+          "ratio": 0.8380557274316984,
+          "dm_stat": 1.7917233658849596,
+          "dm_p": 0.07450921358183876
+        },
+        "log": {
+          "n": 228,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.03379655709644981,
+          "msfe_b": 0.039533746168295456,
+          "ratio": 0.8548786890212128,
+          "dm_stat": 2.440282910009941,
+          "dm_p": 0.015442179712759714
+        },
+        "bias_futures": 0.13423283156989346,
+        "rmse_futures": 11.767132832526908,
+        "bias_steo": -0.4674890982546675,
+        "rmse_steo": 12.85387898183688
+      },
+      {
+        "a": "futures",
+        "b": "steo",
+        "h": 3,
+        "n": 227,
+        "first_origin": "2004-08",
+        "last_origin": "2024-03",
+        "usd": {
+          "n": 227,
+          "dropped_nonpositive": 0,
+          "msfe_a": 211.58119255646898,
+          "msfe_b": 248.70330367066668,
+          "ratio": 0.8507373622854851,
+          "dm_stat": 1.7026736608509543,
+          "dm_p": 0.09000403780935251
+        },
+        "log": {
+          "n": 227,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.0481960115396975,
+          "msfe_b": 0.055542862704441684,
+          "ratio": 0.8677264583239302,
+          "dm_stat": 2.1943977750789982,
+          "dm_p": 0.029225401588282563
+        },
+        "bias_futures": 0.16247826441290386,
+        "rmse_futures": 14.545830761990494,
+        "bias_steo": -0.5474750395518532,
+        "rmse_steo": 15.770329852944316
+      },
+      {
+        "a": "futures",
+        "b": "steo",
+        "h": 4,
+        "n": 227,
+        "first_origin": "2004-08",
+        "last_origin": "2024-03",
+        "usd": {
+          "n": 227,
+          "dropped_nonpositive": 0,
+          "msfe_a": 277.6559057775593,
+          "msfe_b": 334.24836166231773,
+          "ratio": 0.8306874097951982,
+          "dm_stat": 1.8414652669346818,
+          "dm_p": 0.06686393300283833
+        },
+        "log": {
+          "n": 227,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.060150849761815714,
+          "msfe_b": 0.06931435853190945,
+          "ratio": 0.8677978276914264,
+          "dm_stat": 2.036760367090189,
+          "dm_p": 0.04283990916288709
+        },
+        "bias_futures": 0.040062767307852104,
+        "rmse_futures": 16.663010105546938,
+        "bias_steo": -0.720435030048976,
+        "rmse_steo": 18.28246049256822
+      }
+    ],
+    "brent_steo_vs_nochange": [
+      {
+        "a": "brent_steo",
+        "b": "brent_nochange",
+        "h": 1,
+        "n": 172,
+        "first_origin": "2012-07",
+        "last_origin": "2026-10",
+        "usd": {
+          "n": 172,
+          "dropped_nonpositive": 0,
+          "msfe_a": 92.21665244343872,
+          "msfe_b": 86.08643899477714,
+          "ratio": 1.0712099782525968,
+          "dm_stat": -0.832846149559435,
+          "dm_p": 0.4060932037178836
+        },
+        "log": {
+          "n": 172,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.02148635790121083,
+          "msfe_b": 0.02187876447345809,
+          "ratio": 0.9820645003641177,
+          "dm_stat": 0.1348498641238051,
+          "dm_p": 0.8928891745759346
+        },
+        "bias_brent_steo": -0.824864197811432,
+        "rmse_brent_steo": 9.602950194780702,
+        "bias_brent_nochange": -0.14066652339282762,
+        "rmse_brent_nochange": 9.278277803276701
+      },
+      {
+        "a": "brent_steo",
+        "b": "brent_nochange",
+        "h": 3,
+        "n": 170,
+        "first_origin": "2012-07",
+        "last_origin": "2026-08",
+        "usd": {
+          "n": 170,
+          "dropped_nonpositive": 0,
+          "msfe_a": 234.08197158347735,
+          "msfe_b": 216.6373055688653,
+          "ratio": 1.0805247552761255,
+          "dm_stat": -0.8463086916633061,
+          "dm_p": 0.39857730997443197
+        },
+        "log": {
+          "n": 170,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.056404196211349775,
+          "msfe_b": 0.054729557230676906,
+          "ratio": 1.0305984383102995,
+          "dm_stat": -0.2994263835444555,
+          "dm_p": 0.7649826576441967
+        },
+        "bias_brent_steo": -1.3891580638618723,
+        "rmse_brent_steo": 15.299737631197385,
+        "bias_brent_nochange": -0.12532276974422546,
+        "rmse_brent_nochange": 14.718604063187014
+      },
+      {
+        "a": "brent_steo",
+        "b": "brent_nochange",
+        "h": 6,
+        "n": 167,
+        "first_origin": "2012-07",
+        "last_origin": "2026-05",
+        "usd": {
+          "n": 167,
+          "dropped_nonpositive": 0,
+          "msfe_a": 375.0897437845716,
+          "msfe_b": 320.0581964896606,
+          "ratio": 1.1719423151741992,
+          "dm_stat": -1.1727533097459595,
+          "dm_p": 0.24257490049075148
+        },
+        "log": {
+          "n": 167,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.0827189023635295,
+          "msfe_b": 0.07629163720281165,
+          "ratio": 1.0842459985965667,
+          "dm_stat": -0.58347049877664,
+          "dm_p": 0.5603685135311309
+        },
+        "bias_brent_steo": -1.520319939297781,
+        "rmse_brent_steo": 19.367233766972806,
+        "bias_brent_nochange": 0.31291359363635024,
+        "rmse_brent_nochange": 17.890170387384817
+      },
+      {
+        "a": "brent_steo",
+        "b": "brent_nochange",
+        "h": 12,
+        "n": 161,
+        "first_origin": "2012-07",
+        "last_origin": "2025-11",
+        "usd": {
+          "n": 161,
+          "dropped_nonpositive": 0,
+          "msfe_a": 642.2297216613046,
+          "msfe_b": 637.6196278321805,
+          "ratio": 1.00723016298102,
+          "dm_stat": -0.05564520575710202,
+          "dm_p": 0.9556938761999076
+        },
+        "log": {
+          "n": 161,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.13992202136840415,
+          "msfe_b": 0.1489822241106944,
+          "ratio": 0.9391860150002964,
+          "dm_stat": 0.3397370938523322,
+          "dm_p": 0.7345000827116178
+        },
+        "bias_brent_steo": 0.29079139524769065,
+        "rmse_brent_steo": 25.342251708585497,
+        "bias_brent_nochange": 1.1283193455582492,
+        "rmse_brent_nochange": 25.251131218861868
+      }
+    ],
+    "steo_vs_nochange_futures_sample": [
+      {
+        "a": "steo",
+        "b": "nochange",
+        "h": 1,
+        "n": 223,
+        "first_origin": "2004-08",
+        "last_origin": "2024-03",
+        "usd": {
+          "n": 223,
+          "dropped_nonpositive": 0,
+          "msfe_a": 85.57401467362973,
+          "msfe_b": 70.92097543496405,
+          "ratio": 1.2066107967184239,
+          "dm_stat": -1.9702017214703262,
+          "dm_p": 0.05005830809622952
+        },
+        "log": {
+          "n": 223,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.02023527894154692,
+          "msfe_b": 0.018484374343439476,
+          "ratio": 1.0947234981057867,
+          "dm_stat": -0.8689445050513088,
+          "dm_p": 0.3858159353849364
+        },
+        "bias_steo": -0.3582591478408685,
+        "rmse_steo": 9.250622393851655,
+        "bias_nochange": -0.016978878782572086,
+        "rmse_nochange": 8.42145922242482
+      },
+      {
+        "a": "steo",
+        "b": "nochange",
+        "h": 2,
+        "n": 228,
+        "first_origin": "2004-08",
+        "last_origin": "2024-03",
+        "usd": {
+          "n": 228,
+          "dropped_nonpositive": 0,
+          "msfe_a": 165.2222048797079,
+          "msfe_b": 143.16746335998457,
+          "ratio": 1.1540485596526093,
+          "dm_stat": -1.440049145137755,
+          "dm_p": 0.15123120228229636
+        },
+        "log": {
+          "n": 228,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.039533746168295456,
+          "msfe_b": 0.0356517313150844,
+          "ratio": 1.1088871342292586,
+          "dm_stat": -1.8251896190238999,
+          "dm_p": 0.06928654815734032
+        },
+        "bias_steo": -0.4674890982546675,
+        "rmse_steo": 12.85387898183688,
+        "bias_nochange": -0.16036365965817573,
+        "rmse_nochange": 11.96526068917784
+      },
+      {
+        "a": "steo",
+        "b": "nochange",
+        "h": 3,
+        "n": 227,
+        "first_origin": "2004-08",
+        "last_origin": "2024-03",
+        "usd": {
+          "n": 227,
+          "dropped_nonpositive": 0,
+          "msfe_a": 248.70330367066668,
+          "msfe_b": 220.0907152950968,
+          "ratio": 1.1300036139062306,
+          "dm_stat": -1.225181591985279,
+          "dm_p": 0.22178215380890154
+        },
+        "log": {
+          "n": 227,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.055542862704441684,
+          "msfe_b": 0.05193638870453211,
+          "ratio": 1.0694402150374167,
+          "dm_stat": -1.1567264063740277,
+          "dm_p": 0.24860536043794135
+        },
+        "bias_steo": -0.5474750395518532,
+        "rmse_steo": 15.770329852944316,
+        "bias_nochange": -0.3036098413139673,
+        "rmse_nochange": 14.835454670993295
+      },
+      {
+        "a": "steo",
+        "b": "nochange",
+        "h": 4,
+        "n": 227,
+        "first_origin": "2004-08",
+        "last_origin": "2024-03",
+        "usd": {
+          "n": 227,
+          "dropped_nonpositive": 0,
+          "msfe_a": 334.24836166231773,
+          "msfe_b": 291.9179702067943,
+          "ratio": 1.145007830198109,
+          "dm_stat": -1.2578576076629597,
+          "dm_p": 0.20974135837615704
+        },
+        "log": {
+          "n": 227,
+          "dropped_nonpositive": 0,
+          "msfe_a": 0.06931435853190945,
+          "msfe_b": 0.06580137224622327,
+          "ratio": 1.0533877359356714,
+          "dm_stat": -0.7671330829216088,
+          "dm_p": 0.44380305041494694
+        },
+        "bias_steo": -0.720435030048976,
+        "rmse_steo": 18.28246049256822,
+        "bias_nochange": -0.48211344414589175,
+        "rmse_nochange": 17.085607106766627
+      }
+    ],
+    "subperiods": [
+      {
+        "h": 1,
+        "pair": "futures / nochange",
+        "to_2014": {
+          "n": 116,
+          "ratio": 0.9943187978295764
+        },
+        "from_2015": {
+          "n": 107,
+          "ratio": 0.9848376472109964
+        }
+      },
+      {
+        "h": 1,
+        "pair": "steo / nochange",
+        "to_2014": {
+          "n": 125,
+          "ratio": 1.2948734689524188
+        },
+        "from_2015": {
+          "n": 142,
+          "ratio": 1.0930338743557575
+        }
+      },
+      {
+        "h": 1,
+        "pair": "futures / steo",
+        "to_2014": {
+          "n": 116,
+          "ratio": 0.7673726712986133
+        },
+        "from_2015": {
+          "n": 107,
+          "ratio": 0.9267501680362564
+        }
+      },
+      {
+        "h": 3,
+        "pair": "futures / nochange",
+        "to_2014": {
+          "n": 120,
+          "ratio": 0.9725390668521344
+        },
+        "from_2015": {
+          "n": 107,
+          "ratio": 0.9371788158303038
+        }
+      },
+      {
+        "h": 3,
+        "pair": "steo / nochange",
+        "to_2014": {
+          "n": 125,
+          "ratio": 1.1951351507727173
+        },
+        "from_2015": {
+          "n": 140,
+          "ratio": 1.10139924888177
+        }
+      },
+      {
+        "h": 3,
+        "pair": "futures / steo",
+        "to_2014": {
+          "n": 120,
+          "ratio": 0.8133126732693045
+        },
+        "from_2015": {
+          "n": 107,
+          "ratio": 0.9483935842486306
+        }
+      }
+    ],
+    "events": {
+      "n": 91,
+      "by_class": {
+        "SPR": 23,
+        "OPEC": 62,
+        "CHINA_QUOTA": 6
+      },
+      "first": "2003-01-12",
+      "last": "2026-10-23"
+    },
+    "overlay": [
+      {
+        "h": 1,
+        "flag": "flag_any",
+        "n": 223,
+        "test_log": {
+          "n": 223,
+          "n_flagged": 72,
+          "n_unflagged": 151,
+          "coef": -0.001029174345496147,
+          "stat": -0.17016532790657501,
+          "p_one_sided": 0.5674821038764711,
+          "mean_flagged": 0.0011543933880326992,
+          "mean_unflagged": 0.002183567733528846
+        },
+        "test_usd": {
+          "n": 223,
+          "n_flagged": 72,
+          "n_unflagged": 151,
+          "coef": 24.926475648840487,
+          "stat": 1.142638908424139,
+          "p_one_sided": 0.12721245508049678,
+          "mean_flagged": 32.19157838415144,
+          "mean_unflagged": 7.265102735310956
+        },
+        "flagged": {
+          "n": 72,
+          "ratio_usd": 0.7740584262215366,
+          "msfe_steo_usd": 142.4774460308726,
+          "msfe_futures_usd": 110.28586764672119,
+          "ratio_log": 0.9703034422896732,
+          "msfe_steo_log": 0.03887296969881662,
+          "msfe_futures_log": 0.03771857631078393
+        },
+        "unflagged": {
+          "n": 151,
+          "ratio_usd": 0.8756853695049768,
+          "msfe_steo_usd": 58.44125270196424,
+          "msfe_futures_usd": 51.17614996665328,
+          "ratio_log": 0.8075886133220442,
+          "msfe_steo_log": 0.011348433017550768,
+          "msfe_futures_log": 0.009164865284021927
+        }
+      },
+      {
+        "h": 1,
+        "flag": "flag_SPR",
+        "n": 223,
+        "test_log": {
+          "n": 223,
+          "n_flagged": 26,
+          "n_unflagged": 197,
+          "coef": -0.012600203708467528,
+          "stat": -0.8564755908212861,
+          "p_one_sided": 0.8036687597678647,
+          "mean_flagged": -0.009279843402990552,
+          "mean_unflagged": 0.0033203603054769767
+        },
+        "test_usd": {
+          "n": 223,
+          "n_flagged": 26,
+          "n_unflagged": 197,
+          "coef": 4.952841115838279,
+          "stat": 0.14661997408747773,
+          "p_one_sided": 0.4417828231858211,
+          "mean_flagged": 19.688492630094167,
+          "mean_unflagged": 14.735651514255888
+        },
+        "flagged": {
+          "n": 26,
+          "ratio_usd": 0.8709045687291365,
+          "msfe_steo_usd": 152.51114959122356,
+          "msfe_futures_usd": 132.82265696112938,
+          "ratio_log": 1.2038541158443126,
+          "msfe_steo_log": 0.04552198205346875,
+          "msfe_futures_log": 0.054801825456459285
+        },
+        "unflagged": {
+          "n": 197,
+          "ratio_usd": 0.807978700829225,
+          "msfe_steo_usd": 76.73967199415034,
+          "msfe_futures_usd": 62.00402047989445,
+          "ratio_log": 0.8035051125330033,
+          "msfe_steo_log": 0.01689794756636942,
+          "msfe_futures_log": 0.013577587260892449
+        }
+      },
+      {
+        "h": 1,
+        "flag": "flag_OPEC",
+        "n": 223,
+        "test_log": {
+          "n": 223,
+          "n_flagged": 49,
+          "n_unflagged": 174,
+          "coef": 0.00017272395896148428,
+          "stat": 0.019666619912686575,
+          "p_one_sided": 0.49216353159596876,
+          "mean_flagged": 0.0019860494195538493,
+          "mean_unflagged": 0.001813325460592365
+        },
+        "test_usd": {
+          "n": 223,
+          "n_flagged": 49,
+          "n_unflagged": 174,
+          "coef": 44.76636655966875,
+          "stat": 1.4750601727063966,
+          "p_one_sided": 0.07080978091385581,
+          "mean_flagged": 50.24292348911758,
+          "mean_unflagged": 5.476556929448834
+        },
+        "flagged": {
+          "n": 49,
+          "ratio_usd": 0.7152496124743162,
+          "msfe_steo_usd": 176.44549644233862,
+          "msfe_futures_usd": 126.20257295322104,
+          "ratio_log": 0.9611282418096428,
+          "msfe_steo_log": 0.051092348584493054,
+          "msfe_futures_log": 0.0491062991649392
+        },
+        "unflagged": {
+          "n": 174,
+          "ratio_usd": 0.9086993540585511,
+          "msfe_steo_usd": 59.983769807728955,
+          "msfe_futures_usd": 54.50721287828012,
+          "ratio_log": 0.8429428969208498,
+          "msfe_steo_log": 0.011545644386924155,
+          "msfe_futures_log": 0.009732318926331796
+        }
+      },
+      {
+        "h": 3,
+        "flag": "flag_any",
+        "n": 227,
+        "test_log": {
+          "n": 227,
+          "n_flagged": 122,
+          "n_unflagged": 105,
+          "coef": 0.0031025590117752166,
+          "stat": 0.502275205266528,
+          "p_one_sided": 0.30798257405765034,
+          "mean_flagged": 0.00878195555345079,
+          "mean_unflagged": 0.005679396541675573
+        },
+        "test_usd": {
+          "n": 227,
+          "n_flagged": 122,
+          "n_unflagged": 105,
+          "coef": 28.14898396853421,
+          "stat": 0.700623926140824,
+          "p_one_sided": 0.2421308096010552,
+          "mean_flagged": 50.14256625382809,
+          "mean_unflagged": 21.993582285293883
+        },
+        "flagged": {
+          "n": 122,
+          "ratio_usd": 0.8593608297795274,
+          "msfe_steo_usd": 356.5334335748871,
+          "msfe_futures_usd": 306.39086732105903,
+          "ratio_log": 0.8959539833735808,
+          "msfe_steo_log": 0.08440453405326134,
+          "msfe_futures_log": 0.07562257849981055
+        },
+        "unflagged": {
+          "n": 105,
+          "ratio_usd": 0.8217916054676542,
+          "msfe_steo_usd": 123.41496225814394,
+          "msfe_futures_usd": 101.42137997285006,
+          "ratio_log": 0.7419435480096278,
+          "msfe_steo_log": 0.022008349327717894,
+          "msfe_futures_log": 0.016328952786042322
+        }
+      },
+      {
+        "h": 3,
+        "flag": "flag_SPR",
+        "n": 227,
+        "test_log": {
+          "n": 227,
+          "n_flagged": 50,
+          "n_unflagged": 177,
+          "coef": 0.007758829543650206,
+          "stat": 0.8831341428129549,
+          "p_one_sided": 0.18905319870052606,
+          "mean_flagged": 0.01339668741684149,
+          "mean_unflagged": 0.005637857873191284
+        },
+        "test_usd": {
+          "n": 227,
+          "n_flagged": 50,
+          "n_unflagged": 177,
+          "coef": 52.03673815999715,
+          "stat": 0.8744711396289324,
+          "p_one_sided": 0.19139708884950607,
+          "mean_flagged": 77.69701267507656,
+          "mean_unflagged": 25.660274515079415
+        },
+        "flagged": {
+          "n": 50,
+          "ratio_usd": 0.8513787370591024,
+          "msfe_steo_usd": 522.7853076849069,
+          "msfe_futures_usd": 445.08829500983023,
+          "ratio_log": 0.8868166901634206,
+          "msfe_steo_log": 0.11836274655851986,
+          "msfe_futures_log": 0.10496605914167838
+        },
+        "unflagged": {
+          "n": 177,
+          "ratio_usd": 0.8501843588298371,
+          "msfe_steo_usd": 171.27900875138982,
+          "msfe_futures_usd": 145.61873423631042,
+          "ratio_log": 0.850839006686001,
+          "msfe_steo_log": 0.03779713280215972,
+          "msfe_futures_log": 0.03215927492896844
+        }
+      },
+      {
+        "h": 3,
+        "flag": "flag_OPEC",
+        "n": 227,
+        "test_log": {
+          "n": 227,
+          "n_flagged": 86,
+          "n_unflagged": 141,
+          "coef": 0.009731228518154836,
+          "stat": 1.209888694468762,
+          "p_one_sided": 0.11379560339693268,
+          "mean_flagged": 0.013391358746505566,
+          "mean_unflagged": 0.00366013022835073
+        },
+        "test_usd": {
+          "n": 227,
+          "n_flagged": 86,
+          "n_unflagged": 141,
+          "coef": 60.721254298712566,
+          "stat": 1.111814705378534,
+          "p_one_sided": 0.1337021985746914,
+          "mean_flagged": 74.8388373526051,
+          "mean_unflagged": 14.117583053892531
+        },
+        "flagged": {
+          "n": 86,
+          "ratio_usd": 0.8315189315068572,
+          "msfe_steo_usd": 444.1973096558982,
+          "msfe_futures_usd": 369.35847230329307,
+          "ratio_log": 0.8782003140274425,
+          "msfe_steo_log": 0.10994575757381442,
+          "msfe_futures_log": 0.09655439882730887
+        },
+        "unflagged": {
+          "n": 141,
+          "ratio_usd": 0.8909551376123009,
+          "msfe_steo_usd": 129.46582484279503,
+          "msfe_futures_usd": 115.34824178890248,
+          "ratio_log": 0.8363160161828223,
+          "msfe_steo_log": 0.02236095519546257,
+          "msfe_futures_log": 0.01870082496711184
+        }
+      }
+    ],
+    "case_2026": {
+      "monthly": [
+        {
+          "month": "2026-01",
+          "brent": 66.60238095238095,
+          "wti": 60.037,
+          "diesel_per_bbl": 94.8444,
+          "diesel_crack": 28.24201904761904
+        },
+        {
+          "month": "2026-02",
+          "brent": 70.887,
+          "wti": 64.50842105263159,
+          "diesel_per_bbl": 105.04863157894737,
+          "diesel_crack": 34.161631578947365
+        },
+        {
+          "month": "2026-03",
+          "brent": 103.13454545454546,
+          "wti": 91.38363636363637,
+          "diesel_per_bbl": 166.10236363636363,
+          "diesel_crack": 62.967818181818174
+        },
+        {
+          "month": "2026-04",
+          "brent": 117.2875,
+          "wti": 100.31666666666668,
+          "diesel_per_bbl": 167.516,
+          "diesel_crack": 50.2285
+        },
+        {
+          "month": "2026-05",
+          "brent": 107.13947368421053,
+          "wti": 102.134,
+          "diesel_per_bbl": 166.698,
+          "diesel_crack": 59.55852631578948
+        },
+        {
+          "month": "2026-06",
+          "brent": 85.3990909090909,
+          "wti": 84.80714285714286,
+          "diesel_per_bbl": 142.844,
+          "diesel_crack": 57.44490909090909
+        },
+        {
+          "month": "2026-07",
+          "brent": 83.75869565217391,
+          "wti": 80.45636363636363,
+          "diesel_per_bbl": 164.34981818181816,
+          "diesel_crack": 80.59112252964425
+        },
+        {
+          "month": "2026-08",
+          "brent": 91.076,
+          "wti": 83.89761904761905,
+          "diesel_per_bbl": 178.626,
+          "diesel_crack": 87.55000000000001
+        },
+        {
+          "month": "2026-09",
+          "brent": 114.1590909090909,
+          "wti": 97.30809523809523,
+          "diesel_per_bbl": 208.13199999999998,
+          "diesel_crack": 93.97290909090907
+        },
+        {
+          "month": "2026-10",
+          "brent": 123.92727272727274,
+          "wti": 102.06636363636363,
+          "diesel_per_bbl": 207.90190909090907,
+          "diesel_crack": 83.97463636363634
+        },
+        {
+          "month": "2026-11",
+          "brent": 95.66238095238096,
+          "wti": 89.3795,
+          "diesel_per_bbl": 175.71959999999999,
+          "diesel_crack": 80.05721904761903
+        }
+      ],
+      "vintages": [
+        {
+          "vintage": "2026-01",
+          "release_date": "2026-01-13",
+          "brent_spot_window": 63.406000000000006,
+          "steo_h1": 59.0,
+          "actual_h1": 70.887,
+          "target_h1": "2026-02",
+          "steo_h3": 56.0,
+          "actual_h3": 117.2875,
+          "target_h3": "2026-04",
+          "steo_path_max": 61.0
+        },
+        {
+          "vintage": "2026-02",
+          "release_date": "2026-02-10",
+          "brent_spot_window": 70.534,
+          "steo_h1": 62.0,
+          "actual_h1": 103.13454545454546,
+          "target_h1": "2026-03",
+          "steo_h3": 57.0,
+          "actual_h3": 107.13947368421053,
+          "target_h3": "2026-05",
+          "steo_path_max": 65.0
+        },
+        {
+          "vintage": "2026-03",
+          "release_date": "2026-03-10",
+          "brent_spot_window": 88.704,
+          "steo_h1": 97.0,
+          "actual_h1": 117.2875,
+          "target_h1": "2026-04",
+          "steo_h3": 84.0,
+          "actual_h3": 85.3990909090909,
+          "target_h3": "2026-06",
+          "steo_path_max": 99.0
+        },
+        {
+          "vintage": "2026-04",
+          "release_date": "2026-04-07",
+          "brent_spot_window": 123.44200000000001,
+          "steo_h1": 112.0,
+          "actual_h1": 107.13947368421053,
+          "target_h1": "2026-05",
+          "steo_h3": 104.0,
+          "actual_h3": 83.75869565217391,
+          "target_h3": "2026-07",
+          "steo_path_max": 124.0
+        },
+        {
+          "vintage": "2026-05",
+          "release_date": "2026-05-12",
+          "brent_spot_window": 105.924,
+          "steo_h1": 105.0,
+          "actual_h1": 85.3990909090909,
+          "target_h1": "2026-06",
+          "steo_h3": 99.0,
+          "actual_h3": 91.076,
+          "target_h3": "2026-08",
+          "steo_path_max": 107.0
+        },
+        {
+          "vintage": "2026-06",
+          "release_date": "2026-06-09",
+          "brent_spot_window": 98.782,
+          "steo_h1": 105.0,
+          "actual_h1": 83.75869565217391,
+          "target_h1": "2026-07",
+          "steo_h3": 97.0,
+          "actual_h3": 114.1590909090909,
+          "target_h3": "2026-09",
+          "steo_path_max": 105.0
+        },
+        {
+          "vintage": "2026-07",
+          "release_date": "2026-07-07",
+          "brent_spot_window": 69.29400000000001,
+          "steo_h1": 75.0,
+          "actual_h1": 91.076,
+          "target_h1": "2026-08",
+          "steo_h3": 71.0,
+          "actual_h3": 123.92727272727274,
+          "target_h3": "2026-10",
+          "steo_path_max": 75.0
+        },
+        {
+          "vintage": "2026-08",
+          "release_date": "2026-08-11",
+          "brent_spot_window": 88.626,
+          "steo_h1": 85.0,
+          "actual_h1": 114.1590909090909,
+          "target_h1": "2026-09",
+          "steo_h3": 78.0,
+          "actual_h3": 95.66238095238096,
+          "target_h3": "2026-11",
+          "steo_path_max": 87.0
+        },
+        {
+          "vintage": "2026-09",
+          "release_date": "2026-09-09",
+          "brent_spot_window": 102.188,
+          "steo_h1": 92.0,
+          "actual_h1": 123.92727272727274,
+          "target_h1": "2026-10",
+          "steo_h3": 89.0,
+          "actual_h3": null,
+          "target_h3": "2026-12",
+          "steo_path_max": 93.0
+        },
+        {
+          "vintage": "2026-10",
+          "release_date": "2026-10-06",
+          "brent_spot_window": 121.14200000000001,
+          "steo_h1": 104.0,
+          "actual_h1": 95.66238095238096,
+          "target_h1": "2026-11",
+          "steo_h3": 97.0,
+          "actual_h3": null,
+          "target_h3": "2027-01",
+          "steo_path_max": 111.0
+        },
+        {
+          "vintage": "2026-11",
+          "release_date": "2026-11-10",
+          "brent_spot_window": 97.138,
+          "steo_h1": 99.0,
+          "actual_h1": null,
+          "target_h1": "2026-12",
+          "steo_h3": 95.0,
+          "actual_h3": null,
+          "target_h3": "2027-02",
+          "steo_path_max": 104.0
+        },
+        {
+          "vintage": "2026-12",
+          "release_date": "2026-12-07",
+          "brent_spot_window": 99.126,
+          "steo_h1": 93.0,
+          "actual_h1": null,
+          "target_h1": "2027-01",
+          "steo_h3": 91.0,
+          "actual_h3": null,
+          "target_h3": "2027-03",
+          "steo_path_max": 95.0
+        }
+      ],
+      "diesel_crack_2025_mean": 28.845426916352142,
+      "brent_minus_wti_2025_mean": 3.643651867096375,
+      "diesel_peak": {
+        "date": "2026-09-16",
+        "usd_per_bbl": 225.33
+      },
+      "days_diesel_above_200": 32,
+      "brent_peak": {
+        "date": "2026-04-07",
+        "usd": 138.21
+      },
+      "wti_peak": {
+        "date": "2026-04-07",
+        "usd": 114.58
+      },
+      "brent_prewar": {
+        "date": "2026-02-27",
+        "usd": 71.32
+      },
+      "brent_latest": {
+        "date": "2026-12-08",
+        "usd": 101.36
+      },
+      "days_brent_above_150": 0
+    }
+  },
+  "fomc_limit_case": {
+    "evidence_tier": "seen on the data",
+    "window": "2025-01-29 to 2026-10-28",
+    "n_meetings": 15,
+    "n_priced_80_or_more_and_happened": 14,
+    "n_no_outcome_at_80": 1,
+    "n_against_80": 0,
+    "meetings": [
+      {
+        "date": "2025-01-29",
+        "decision": "hold at 4.25-4.50%",
+        "prob": 0.995,
+        "prob_measured": "2025-01-29",
+        "prob_source": "CoinGape (citing CME FedWatch)",
+        "prob_source_url": "https://coingape.com/us-fomc-meeting-2025-live-updates-will-federal-reserve-interest-rate-remain-unchanged-this-year"
+      },
+      {
+        "date": "2025-03-19",
+        "decision": "hold at 4.25-4.50%",
+        "prob": 0.99,
+        "prob_measured": "2025-03-18",
+        "prob_source": "Fox Business (citing CME FedWatch)",
+        "prob_source_url": "https://www.foxbusiness.com/economy/how-many-rate-cuts-does-market-expect-year"
+      },
+      {
+        "date": "2025-05-07",
+        "decision": "hold at 4.25-4.50%",
+        "prob": 0.99,
+        "prob_measured": null,
+        "prob_source": "Fortune (citing CME FedWatch)",
+        "prob_source_url": "https://fortune.com/2025/05/07/federal-reserve-interest-rates-trump-tariff-uncertainty/"
+      },
+      {
+        "date": "2025-06-18",
+        "decision": "hold at 4.25-4.50%",
+        "prob": 0.999,
+        "prob_measured": "2025-06-18",
+        "prob_source": "CBS News (citing CME FedWatch)",
+        "prob_source_url": "https://www.cbsnews.com/news/fed-rate-decision-wednesday-june-powell"
+      },
+      {
+        "date": "2025-07-30",
+        "decision": "hold at 4.25-4.50% (Bowman and Waller dissented for a 25 bp cut)",
+        "prob": 0.969,
+        "prob_measured": "2025-07-29",
+        "prob_source": "Stocktwits News (citing CME FedWatch)",
+        "prob_source_url": "https://stocktwits.com/news-articles/markets/equity/fed-meeting-will-jerome-powell-announce-rate-cuts/choaGkxR5yf"
+      },
+      {
+        "date": "2025-09-17",
+        "decision": "-25 bp to 4.00-4.25% (Miran dissented for 50 bp)",
+        "prob": 0.9,
+        "prob_measured": "2025-09-17",
+        "prob_source": "MNI Markets",
+        "prob_source_url": "https://www.mnimarkets.com/articles/fed-cut-pricing-for-today-inches-higher-but-still-less10percent-odds-of-50bp-cut-1758105476069"
+      },
+      {
+        "date": "2025-10-29",
+        "decision": "-25 bp to 3.75-4.00% (Miran for 50 bp, Schmid for no change)",
+        "prob": 0.99,
+        "prob_measured": "2025-10-28",
+        "prob_source": "Decrypt (citing CME FedWatch)",
+        "prob_source_url": "https://decrypt.co/346555/bitcoin-ethereum-fed-interest-rate-cut"
+      },
+      {
+        "date": "2025-12-10",
+        "decision": "-25 bp to 3.50-3.75% (Miran for 50 bp; Goolsbee and Schmid for no change)",
+        "prob": 0.9,
+        "prob_measured": "2025-12-10",
+        "prob_source": "Fortune (citing CME FedWatch)",
+        "prob_source_url": "https://fortune.com/2025/12/10/fed-cut-interest-rates-2026/"
+      },
+      {
+        "date": "2026-01-28",
+        "decision": "hold at 3.50-3.75% (Miran and Waller for a 25 bp cut)",
+        "prob": 0.972,
+        "prob_measured": "2026-01-26",
+        "prob_source": "Stocktwits News (citing CME FedWatch)",
+        "prob_source_url": "https://stocktwits.com/news-articles/markets/equity/will-fed-cut-rates-this-week-january-2026-cme-fedwatch-experts/cmy7uWFR4h7"
+      },
+      {
+        "date": "2026-03-18",
+        "decision": "hold at 3.50-3.75% (Miran for a 25 bp cut)",
+        "prob": 0.99,
+        "prob_measured": null,
+        "prob_source": "Stocktwits News (citing CME FedWatch)",
+        "prob_source_url": "https://stocktwits.com/news-articles/markets/equity/fed-holds-benchmark-interest-rates-steady-amid-iran-war-uncertainty-inflation-concerns/cZ37lVTRIWP"
+      },
+      {
+        "date": "2026-04-29",
+        "decision": "hold at 3.50-3.75% (Miran for a cut; Hammack, Kashkari and Logan dissented against the easing bias)",
+        "prob": 1.0,
+        "prob_measured": "2026-04-28",
+        "prob_source": "CBS News (citing CME FedWatch)",
+        "prob_source_url": "https://www.cbsnews.com/news/fed-rate-decision-april-2026-powell-final-meeting/"
+      },
+      {
+        "date": "2026-06-17",
+        "decision": "hold at 3.50-3.75% (12-0)",
+        "prob": 0.996,
+        "prob_measured": null,
+        "prob_source": "Fortune (citing CME FedWatch)",
+        "prob_source_url": "https://fortune.com/2026/06/17/kevin-warsh-first-fed-meeting-rates-steady-forward-guidance-dropped/"
+      },
+      {
+        "date": "2026-07-29",
+        "decision": "hold at 3.50-3.75% (Hammack, Kashkari and Logan for a 25 bp hike)",
+        "prob": 0.685,
+        "prob_measured": "2026-07-28",
+        "prob_source": "economy.ac (citing CME FedWatch)",
+        "prob_source_url": "https://economy.ac/news/2026/07/202607289652"
+      },
+      {
+        "date": "2026-09-16",
+        "decision": "+25 bp to 3.75-4.00% (12-0)",
+        "prob": 0.94,
+        "prob_measured": "2026-09-15",
+        "prob_source": "Bloomberg News via Bloomberg Government (interest-rate swaps)",
+        "prob_source_url": "https://news.bgov.com/banking-law/history-shows-fed-will-deliver-rate-hike-markets-locked-in-1"
+      },
+      {
+        "date": "2026-10-28",
+        "decision": "hold at 3.75-4.00% (Cook and Hammack for a 25 bp hike)",
+        "prob": 0.9,
+        "prob_measured": "2026-10-28",
+        "prob_source": "WealthManagement.com (citing fed funds futures)",
+        "prob_source_url": "https://www.wealthmanagement.com/fixed-income/fed-holds-rates-says-more-data-will-help-next-decision"
+      }
+    ],
+    "earlier_cases": [
+      {
+        "date": "2022-06-15",
+        "decision": "+75 bp to 1.50-1.75%",
+        "prob": 0.96,
+        "prob_measured": "2022-06-13",
+        "note": "Not a contradiction one or two days before, but whether it counts depends on the measurement day. FedWatch put 75 bp at 3.6% on 2022-06-09 (6 days before) and 21% on 2022-06-10 after the CPI release (Inman, https://www.inman.com/2022/06/10/mortgage-rates-under-pressure-again-with-inflation-at-40-year-high/, fetched). On 2022-06-13 a Wall Street Journal report said the Fed was considering 75 bp, and by that evening FedWatch showed 96% for it. Measured 6-7 days ahead, this is a true case of going against 80%+ pricing (about 96% for 50 bp); measured 1-2 days ahead it is not. The price moved because of Fed-sourced press guidance, which supports the hypothesis about where the information comes from.",
+        "prob_source_url": "https://www.cnbc.com/2022/06/13/fed-reportedly-may-hike-rates-by-three-quarters-of-a-point-this-week.html"
+      },
+      {
+        "date": "2024-09-18",
+        "decision": "-50 bp to 4.75-5.00% (Bowman for 25 bp)",
+        "prob": 0.6,
+        "prob_measured": "2024-09-16",
+        "note": "Source says nearly 60% for 50 bp. Pricing was split, so neither outcome was at 80%; not a contradiction.",
+        "prob_source_url": "https://www.kitco.com/news/off-the-wire/2024-09-16/us-interest-rate-futures-see-higher-odds-super-sized-fed-move"
+      }
+    ],
+    "cme_terms": "CME's Data Terms of Use allow CME data on its website to be used only in the form presented there and only for personal, non-commercial use; uses such as AI/ML training or building financial products need CME's prior written consent, the website licence is personal, non-transferable and non-sublicensable, and redistribution of market data is handled through CME's paid Information License Agreement. Nothing found grants a right to republish a historical FedWatch probability series in a public repository, so the safe reading is that it is not allowed without a licence; the FedWatch page itself asks media to attribute any probability they report to CME FedWatch, which supports citing single probabilities as reported by news outlets. The CME pages timed out when fetched, so this rests on search-result text of the pages, not a full read."
+  }
+}

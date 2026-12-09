@@ -5,6 +5,15 @@
   "files": [
     {
       "fetched": "2026-12-09",
+      "file": "EER_EPD2DXL0_PF4_Y35NY_DPGd.xls",
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/EER_EPD2DXL0_PF4_Y35NY_DPGd.xls",
+      "bytes": 300032,
+      "sha256": "2abef8bd3e94627864cb185feb76ee2b5b65e793b3bb31aea05c99d17ec96e2c",
+      "series": "EER_EPD2DXL0_PF4_Y35NY_DPG",
+      "description": "New York Harbor ultra-low sulfur No 2 diesel spot price (dollars per gallon)"
+    },
+    {
+      "fetched": "2026-12-09",
       "file": "RBRTEd.xls",
       "url": "https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls",
       "bytes": 454144,

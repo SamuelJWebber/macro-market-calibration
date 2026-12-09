@@ -93,4 +93,8 @@ from the CSVs with the standard library only.
 
 ## Amendments
 
-None.
+- 2026-12-09, after scoring, no change to any score. (a) The sentence under "Snapshot window" saying EIA starts
+  its price forecast from a five-day futures average was written from memory and was not checked against an EIA
+  document; read it as an assumption. What is certain is only that the window ends before the release date.
+  (b) One more EIA daily series, New York Harbor ultra-low-sulfur diesel, was added for the 2026 case study. It is
+  described, not scored. (c) The archive holds 269 workbooks; the raw cache is about 280 MB.

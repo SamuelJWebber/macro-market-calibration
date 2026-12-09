@@ -1136,6 +1136,7 @@ def render_dashboard(report: CalibrationReport, output_path: Path = DEFAULT_OUTP
         <a href="#calendar-section">Upcoming Macro Calendar</a>
         <a href="#registry-section">52-Event Audit Registry</a>
         <a href="#notices-section">FRED &amp; Provenance Notices</a>
+        <a href="oil.html">Oil: Experts vs Futures</a>
       </nav>
     </div>
   </header>
