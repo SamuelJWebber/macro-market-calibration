@@ -6,11 +6,13 @@ Rewritten 2026-12-09 on branch `claude/oil-experts-vs-futures-2026-12-09`. The r
 
 ## Open findings and parked branches (as of 2026-12-09)
 
-- **Parked, not merged: `claude/oil-experts-vs-futures-2026-12-09`** (off `main` at `8b97846`). Adds the oil study,
-  the policy-response overlay, the 2026 Iran case study, the FOMC limit case, `docs/oil.html`, a README section and
-  11 tests. On the branch, 2026-12-09: `python -m pytest` 52 passed; `python -m macro_cal.pipeline` rebuilds
-  `docs/index.html` (one new nav link), `docs/summary.json` (unchanged), `docs/oil.html` and
-  `docs/oil_summary.json`, byte-identical on a second run. Merging is Sam's call.
+- **Merged to `main` on 2026-12-09 with Sam's yes: `claude/oil-experts-vs-futures-2026-12-09`.** It added the oil
+  study, the policy-response overlay, the 2026 Iran case study, the FOMC limit case, `docs/oil.html`, a README section
+  and 11 tests. Before the merge: `python -m pytest` 52 passed. `python -m macro_cal.pipeline` rebuilds
+  `docs/index.html`, `docs/summary.json`, `docs/oil.html` and `docs/oil_summary.json`.
+- **Kalshi's Developer Agreement v1.1 was read on 2026-12-09** (kalshi.com/developer-agreement): API data may be stored
+  only for one's own trading and not shared without written authorization. This repository holds no Kalshi prices, so
+  nothing here changes; keep it that way.
 - **The $210-220 analyst figure from The Argument (2026-12-03) is unsourced.** No published source gives it. Closest
   published: FGE $150-200 (2026-03-31) and about $250 (2026-04-27), Wood Mackenzie "approaching $200" (2026-05-20),
   Yglesias $150 against $100 (Slow Boring, 2026-03-24). The page says so.
@@ -63,7 +65,7 @@ note added after, no score changed).
 
 ## Next steps (each waits on Sam)
 
-1. Read `docs/oil.html` and decide whether the branch merges to `main`.
+1. Read `docs/oil.html`; say if anything on it should change.
 2. Decide on a futures source for 2024-04 onward (and Brent, and 6 to 12 months), or accept the gap.
 3. If the study continues: re-open the 41 `snippet` policy events; extend the FOMC count before 2025 from the
    Gurkaynak-Sack-Swanson or Bauer-Swanson data appendices; ask the podcast hosts where $210-220 came from.
